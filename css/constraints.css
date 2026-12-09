@@ -1,19 +1,55 @@
 /* LOCALPLAN © 2026 project team. All rights reserved. */
-.constraint-panel{margin:14px 0;padding:12px;border:1px solid #74a7ae;border-radius:8px;background:color-mix(in srgb,var(--panel) 94%,#167b8b 6%)}
-.constraint-panel h3{margin:0 0 6px;font-size:15px}
-.con-help{font-size:12px;line-height:1.55;margin:6px 0 10px;color:var(--muted)}
-.con-locks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
-.con-locks label{display:flex;gap:5px;align-items:center;font-size:12px}
-.con-locks input{width:auto;accent-color:#167b8b}
-.constraint-panel details>summary{cursor:pointer;font-size:13px;font-weight:600;padding:6px 0}
-.constraint-panel details>label{margin:8px 0}
-.constraint-panel details>.fieldgrid{margin-top:10px}
-.con-status{font-size:12px;line-height:1.5;color:#176979;min-height:18px;margin:8px 0 0}
+:root{--con-accent:#23758b;--con-label-ink:#245b69;--con-label-border:#bacbd0;--con-disabled:#b7c3c7;--con-reference:#778ca7}
+body.dark{--con-accent:#89c9d9;--con-label-ink:#b9e0e9;--con-label-border:#46636c;--con-disabled:#617176;--con-reference:#9aaec8}
+.constraint-panel{margin:16px 0 12px;padding:14px 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.constraint-panel .con-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.constraint-panel h3{margin:0;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:0}
+.con-mode{font-size:11px;color:var(--muted);white-space:nowrap}
+.con-measure{display:flex;justify-content:space-between;align-items:baseline;padding:0 0 11px;gap:8px;color:var(--muted);font-size:12px}
+.con-measure strong{color:var(--ink);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.con-measure small{font-size:12px;color:var(--muted);font-weight:400}
+.constraint-panel .fieldgrid{gap:10px}
+.constraint-panel label{font-size:12px;line-height:1.4;min-width:0}
+.constraint-panel label>input,.constraint-panel label>select,.con-input-unit{margin-top:4px}
+.constraint-panel input[type=number],.constraint-panel select{height:34px;min-height:34px;padding:6px 9px;background:var(--panel);border:1px solid var(--line);border-radius:2px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.constraint-panel input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.constraint-panel input::-webkit-inner-spin-button,.constraint-panel input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.constraint-panel :is(input,select,button):focus-visible{outline:1.5px solid var(--con-accent);outline-offset:1px}
+.con-input-unit{position:relative}
+.constraint-panel .con-input-unit input{margin:0;padding-right:27px}
+.con-input-unit>span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+.constraint-panel .con-locks{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;row-gap:7px;padding:12px 0;margin:0}
+.constraint-panel .con-locks label{display:flex;align-items:center;gap:7px;min-height:22px;color:var(--ink);font-size:12px;cursor:pointer}
+.constraint-panel .con-locks input{flex:none;width:13px;height:13px;min-height:0;padding:0;margin:0;accent-color:var(--con-accent)}
+.constraint-panel .con-locks label:has(input:disabled){opacity:.5;cursor:default}
+.constraint-panel details>summary{cursor:pointer;font-size:12px;font-weight:500;list-style:none;display:flex;align-items:center;gap:7px;min-height:32px;color:var(--ink)}
+.constraint-panel details>summary::-webkit-details-marker{display:none}
+.constraint-panel details>summary:before{content:'';width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg);margin:0 2px}
+.constraint-panel details[open]>summary:before{transform:rotate(45deg);margin-bottom:3px}
+.con-relation{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.con-relation>summary>span{margin-left:auto;color:var(--muted);font-size:11px;font-weight:400}
+.constraint-panel .con-relation>label{display:block;margin:8px 0}
+.constraint-panel .con-relation>.fieldgrid{margin:10px 0}
+.constraint-panel .con-relation>.row{margin:9px 0 12px}
+.constraint-panel button{min-height:34px;font-size:12px;padding:6px 9px;border-radius:2px}
+.constraint-panel button.primary{background:var(--con-accent);border-color:var(--con-accent);color:var(--panel)}
+#conPick{width:100%;border-style:dashed;background:var(--panel)}
+.con-help{font-size:11px;line-height:1.6;margin:8px 0;color:var(--muted)}
+.con-tips{margin-top:3px}
+.constraint-panel .con-tips>summary{min-height:28px;font-size:11px;color:var(--muted)}
+.con-status{font-size:11px;line-height:1.5;color:var(--con-label-ink);margin:8px 0 0}
+.con-status:empty{display:none}
+.con-error{color:#b54731}
 .con-handle{cursor:grab;touch-action:none}
 .con-handle:active{cursor:grabbing}
-.con-handle.locked{cursor:not-allowed}
+.con-handle.locked{cursor:not-allowed;opacity:.55}
 .con-dimension{cursor:pointer}
-.con-dimension:focus{outline:none;filter:drop-shadow(0 0 2px #167b8b)}
+.con-dimension.locked{cursor:default;opacity:.65}
+.con-dimension:focus{outline:none}
+.con-dimension:focus-visible>g>rect,.con-dimension:hover>g>rect{stroke:var(--con-accent);stroke-width:1.2}
 #constraintOverlay{font-family:inherit}
-.dark .con-status{color:#88ced7}
-@media(max-width:760px){.con-handle{stroke-width:2.5}.constraint-panel{padding:10px}}
+#scene.constraint-editing .plan-flow{opacity:.16;pointer-events:none}
+#scene.constraint-editing .plan-flow .flow-label{display:none}
+#scene.constraint-editing .plan-flow .flow{animation:none}
+@media(max-width:760px){.constraint-panel{margin-top:12px}.constraint-panel input[type=number],.constraint-panel select{height:40px;min-height:40px}.constraint-panel .con-locks label{min-height:30px}.constraint-panel .con-locks input{width:16px;height:16px;min-height:0}.constraint-panel button{min-height:40px}}
+.mobile-ui #inspector .constraint-panel input[type=checkbox]{width:16px;height:16px;min-height:0}

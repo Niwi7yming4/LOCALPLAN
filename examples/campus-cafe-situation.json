@@ -1,0 +1,5256 @@
+{
+  "version": 2,
+  "s": {
+    "name": "校園咖啡廳・活動情境",
+    "id": "情境乙",
+    "type": "cafe",
+    "W": 20,
+    "D": 7.4,
+    "units": [
+      {
+        "id": "campus_wall_n",
+        "model": "wall_segment",
+        "name": "外牆",
+        "x": 10,
+        "z": 0.06,
+        "w": 20,
+        "d": 0.12,
+        "h": 2.7,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": true,
+        "tone": "default",
+        "quiet": true,
+        "structure": true,
+        "dimensionLocks": {
+          "w": 20,
+          "d": 0.12
+        }
+      },
+      {
+        "id": "campus_wall_s",
+        "model": "wall_segment",
+        "name": "外牆",
+        "x": 10,
+        "z": 7.34,
+        "w": 20,
+        "d": 0.12,
+        "h": 2.7,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": true,
+        "tone": "default",
+        "quiet": true,
+        "structure": true,
+        "dimensionLocks": {
+          "w": 20,
+          "d": 0.12
+        }
+      },
+      {
+        "id": "campus_wall_wn",
+        "model": "wall_segment",
+        "name": "外牆",
+        "x": 0.06,
+        "z": 1.61,
+        "w": 0.12,
+        "d": 2.98,
+        "h": 2.7,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": true,
+        "tone": "default",
+        "quiet": true,
+        "structure": true,
+        "dimensionLocks": {
+          "w": 0.12,
+          "d": 2.98
+        }
+      },
+      {
+        "id": "campus_wall_ws",
+        "model": "wall_segment",
+        "name": "外牆",
+        "x": 0.06,
+        "z": 6.09,
+        "w": 0.12,
+        "d": 2.38,
+        "h": 2.7,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": true,
+        "tone": "default",
+        "quiet": true,
+        "structure": true,
+        "dimensionLocks": {
+          "w": 0.12,
+          "d": 2.38
+        }
+      },
+      {
+        "id": "campus_wall_en",
+        "model": "wall_segment",
+        "name": "外牆",
+        "x": 19.94,
+        "z": 1.61,
+        "w": 0.12,
+        "d": 2.98,
+        "h": 2.7,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": true,
+        "tone": "default",
+        "quiet": true,
+        "structure": true,
+        "dimensionLocks": {
+          "w": 0.12,
+          "d": 2.98
+        }
+      },
+      {
+        "id": "campus_wall_es",
+        "model": "wall_segment",
+        "name": "外牆",
+        "x": 19.94,
+        "z": 6.09,
+        "w": 0.12,
+        "d": 2.38,
+        "h": 2.7,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": true,
+        "tone": "default",
+        "quiet": true,
+        "structure": true,
+        "dimensionLocks": {
+          "w": 0.12,
+          "d": 2.38
+        }
+      },
+      {
+        "id": "campus_entry_a",
+        "model": "door",
+        "name": "入口 A",
+        "x": 0.12,
+        "z": 4,
+        "w": 1.8,
+        "d": 0.16,
+        "h": 2.2,
+        "clear": 0,
+        "side": 0,
+        "work": 0,
+        "rot": 1,
+        "locked": true,
+        "tone": "default",
+        "quiet": true,
+        "doorOpen": true,
+        "dimensionLocks": {
+          "w": 1.8,
+          "d": 0.16
+        }
+      },
+      {
+        "id": "campus_entry_b",
+        "model": "door",
+        "name": "入口 B",
+        "x": 19.88,
+        "z": 4,
+        "w": 1.8,
+        "d": 0.16,
+        "h": 2.2,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 1,
+        "locked": true,
+        "tone": "default",
+        "quiet": true,
+        "doorOpen": true,
+        "dimensionLocks": {
+          "w": 1.8,
+          "d": 0.16
+        }
+      },
+      {
+        "id": "campus_window_table_0",
+        "model": "wall_desk",
+        "name": "窗邊桌 1",
+        "x": 2,
+        "z": 0.95,
+        "w": 0.75,
+        "d": 0.65,
+        "h": 0.78,
+        "clear": 0,
+        "side": 2,
+        "work": 0.78,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.75,
+          "d": 0.65
+        }
+      },
+      {
+        "id": "campus_window_chair_0",
+        "model": "cafe_stool",
+        "name": "窗邊座位 1",
+        "x": 2,
+        "z": 1.67,
+        "w": 0.45,
+        "d": 0.45,
+        "h": 0.48,
+        "clear": 0,
+        "side": -1,
+        "work": 0.48,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.45,
+          "d": 0.45
+        }
+      },
+      {
+        "id": "campus_window_table_1",
+        "model": "wall_desk",
+        "name": "窗邊桌 2",
+        "x": 4.5,
+        "z": 0.95,
+        "w": 0.75,
+        "d": 0.65,
+        "h": 0.78,
+        "clear": 0,
+        "side": 2,
+        "work": 0.78,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.75,
+          "d": 0.65
+        }
+      },
+      {
+        "id": "campus_window_chair_1",
+        "model": "cafe_stool",
+        "name": "窗邊座位 2",
+        "x": 4.5,
+        "z": 1.67,
+        "w": 0.45,
+        "d": 0.45,
+        "h": 0.48,
+        "clear": 0,
+        "side": -1,
+        "work": 0.48,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.45,
+          "d": 0.45
+        }
+      },
+      {
+        "id": "campus_window_table_2",
+        "model": "wall_desk",
+        "name": "窗邊桌 3",
+        "x": 7,
+        "z": 0.95,
+        "w": 0.75,
+        "d": 0.65,
+        "h": 0.78,
+        "clear": 0,
+        "side": 2,
+        "work": 0.78,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.75,
+          "d": 0.65
+        }
+      },
+      {
+        "id": "campus_window_chair_2",
+        "model": "cafe_stool",
+        "name": "窗邊座位 3",
+        "x": 7,
+        "z": 1.67,
+        "w": 0.45,
+        "d": 0.45,
+        "h": 0.48,
+        "clear": 0,
+        "side": -1,
+        "work": 0.48,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.45,
+          "d": 0.45
+        }
+      },
+      {
+        "id": "campus_window_table_3",
+        "model": "wall_desk",
+        "name": "窗邊桌 4",
+        "x": 9.5,
+        "z": 0.95,
+        "w": 0.75,
+        "d": 0.65,
+        "h": 0.78,
+        "clear": 0,
+        "side": 2,
+        "work": 0.78,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.75,
+          "d": 0.65
+        }
+      },
+      {
+        "id": "campus_window_chair_3",
+        "model": "cafe_stool",
+        "name": "窗邊座位 4",
+        "x": 9.5,
+        "z": 1.67,
+        "w": 0.45,
+        "d": 0.45,
+        "h": 0.48,
+        "clear": 0,
+        "side": -1,
+        "work": 0.48,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.45,
+          "d": 0.45
+        }
+      },
+      {
+        "id": "campus_window_table_4",
+        "model": "wall_desk",
+        "name": "窗邊桌 5",
+        "x": 12,
+        "z": 0.95,
+        "w": 0.75,
+        "d": 0.65,
+        "h": 0.78,
+        "clear": 0,
+        "side": 2,
+        "work": 0.78,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.75,
+          "d": 0.65
+        }
+      },
+      {
+        "id": "campus_window_chair_4",
+        "model": "cafe_stool",
+        "name": "窗邊座位 5",
+        "x": 12,
+        "z": 1.67,
+        "w": 0.45,
+        "d": 0.45,
+        "h": 0.48,
+        "clear": 0,
+        "side": -1,
+        "work": 0.48,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.45,
+          "d": 0.45
+        }
+      },
+      {
+        "id": "campus_window_table_5",
+        "model": "wall_desk",
+        "name": "窗邊桌 6",
+        "x": 14.5,
+        "z": 0.95,
+        "w": 0.75,
+        "d": 0.65,
+        "h": 0.78,
+        "clear": 0,
+        "side": 2,
+        "work": 0.78,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.75,
+          "d": 0.65
+        }
+      },
+      {
+        "id": "campus_window_chair_5",
+        "model": "cafe_stool",
+        "name": "窗邊座位 6",
+        "x": 14.5,
+        "z": 1.67,
+        "w": 0.45,
+        "d": 0.45,
+        "h": 0.48,
+        "clear": 0,
+        "side": -1,
+        "work": 0.48,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.45,
+          "d": 0.45
+        }
+      },
+      {
+        "id": "campus_sofa_1",
+        "model": "campus_sofa",
+        "name": "沙發座位 1",
+        "x": 6,
+        "z": 2.75,
+        "w": 2.35,
+        "d": 0.9,
+        "h": 0.9,
+        "clear": 0,
+        "side": 2,
+        "work": 0.45,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 2.35,
+          "d": 0.9
+        }
+      },
+      {
+        "id": "campus_coffee_table_0",
+        "model": "round_table",
+        "name": "沙發小桌 1",
+        "x": 6,
+        "z": 3.6,
+        "w": 0.48,
+        "d": 0.48,
+        "h": 0.45,
+        "clear": 0,
+        "side": -1,
+        "work": 0.45,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.48,
+          "d": 0.48
+        }
+      },
+      {
+        "id": "campus_sofa_2",
+        "model": "campus_sofa",
+        "name": "沙發座位 2",
+        "x": 8.5,
+        "z": 2.75,
+        "w": 2.35,
+        "d": 0.9,
+        "h": 0.9,
+        "clear": 0,
+        "side": 2,
+        "work": 0.45,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 2.35,
+          "d": 0.9
+        }
+      },
+      {
+        "id": "campus_coffee_table_1",
+        "model": "round_table",
+        "name": "沙發小桌 2",
+        "x": 8.5,
+        "z": 3.6,
+        "w": 0.48,
+        "d": 0.48,
+        "h": 0.45,
+        "clear": 0,
+        "side": -1,
+        "work": 0.45,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.48,
+          "d": 0.48
+        }
+      },
+      {
+        "id": "campus_sofa_3",
+        "model": "campus_sofa",
+        "name": "沙發座位 3",
+        "x": 11,
+        "z": 2.75,
+        "w": 2.35,
+        "d": 0.9,
+        "h": 0.9,
+        "clear": 0,
+        "side": 2,
+        "work": 0.45,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 2.35,
+          "d": 0.9
+        }
+      },
+      {
+        "id": "campus_coffee_table_2",
+        "model": "round_table",
+        "name": "沙發小桌 3",
+        "x": 11,
+        "z": 3.6,
+        "w": 0.48,
+        "d": 0.48,
+        "h": 0.45,
+        "clear": 0,
+        "side": -1,
+        "work": 0.45,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.48,
+          "d": 0.48
+        }
+      },
+      {
+        "id": "campus_long_table",
+        "model": "long_table",
+        "name": "共用長桌",
+        "x": 17.2,
+        "z": 2.3,
+        "w": 2.4,
+        "d": 0.7,
+        "h": 0.75,
+        "clear": 0,
+        "side": 2,
+        "work": 0.75,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 2.4,
+          "d": 0.7
+        }
+      },
+      {
+        "id": "campus_long_chair_0",
+        "model": "cafe_chair",
+        "name": "長桌座位 1",
+        "x": 16.5,
+        "z": 3.15,
+        "w": 0.5,
+        "d": 0.5,
+        "h": 0.9,
+        "clear": 0,
+        "side": 2,
+        "work": 0.5,
+        "rot": 2,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.5,
+          "d": 0.5
+        }
+      },
+      {
+        "id": "campus_long_chair_1",
+        "model": "cafe_chair",
+        "name": "長桌座位 2",
+        "x": 17.2,
+        "z": 3.15,
+        "w": 0.5,
+        "d": 0.5,
+        "h": 0.9,
+        "clear": 0,
+        "side": 2,
+        "work": 0.5,
+        "rot": 2,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.5,
+          "d": 0.5
+        }
+      },
+      {
+        "id": "campus_long_chair_2",
+        "model": "cafe_chair",
+        "name": "長桌座位 3",
+        "x": 17.9,
+        "z": 3.15,
+        "w": 0.5,
+        "d": 0.5,
+        "h": 0.9,
+        "clear": 0,
+        "side": 2,
+        "work": 0.5,
+        "rot": 2,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 0.5,
+          "d": 0.5
+        }
+      },
+      {
+        "id": "campus_goods",
+        "model": "rack_low",
+        "name": "① 商品櫃",
+        "x": 3.2,
+        "z": 5.65,
+        "w": 2.5,
+        "d": 0.5,
+        "h": 1,
+        "clear": 0,
+        "side": 0,
+        "work": 0,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 2.5,
+          "d": 0.5
+        }
+      },
+      {
+        "id": "campus_pastry",
+        "model": "campus_pastry",
+        "name": "② 糕點櫃",
+        "x": 5.25,
+        "z": 5.65,
+        "w": 1.2,
+        "d": 0.85,
+        "h": 1.15,
+        "clear": 0,
+        "side": 0,
+        "work": 0.85,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 1.2,
+          "d": 0.85
+        }
+      },
+      {
+        "id": "campus_order",
+        "model": "cashier_counter",
+        "name": "③ 點餐收銀",
+        "x": 6.7,
+        "z": 5.65,
+        "w": 1.5,
+        "d": 0.85,
+        "h": 1.41,
+        "clear": 0,
+        "side": 0,
+        "work": 1,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 1.5,
+          "d": 0.85
+        }
+      },
+      {
+        "id": "campus_prep",
+        "model": "prep_table",
+        "name": "備料台",
+        "x": 8.3,
+        "z": 5.65,
+        "w": 1.5,
+        "d": 0.85,
+        "h": 1.1,
+        "clear": 0,
+        "side": 2,
+        "work": 0.85,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 1.5,
+          "d": 0.85
+        }
+      },
+      {
+        "id": "campus_make",
+        "model": "bar_counter",
+        "name": "④ 製作吧台",
+        "x": 10,
+        "z": 5.65,
+        "w": 1.7,
+        "d": 0.85,
+        "h": 1.25,
+        "clear": 0,
+        "side": 2,
+        "work": 1,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 1.7,
+          "d": 0.85
+        }
+      },
+      {
+        "id": "campus_make_2",
+        "model": "bar_counter",
+        "name": "製作吧台 2",
+        "x": 11.7,
+        "z": 5.65,
+        "w": 1.6,
+        "d": 0.85,
+        "h": 1.25,
+        "clear": 0,
+        "side": 2,
+        "work": 1,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 1.6,
+          "d": 0.85
+        }
+      },
+      {
+        "id": "campus_delivery",
+        "model": "prep_table",
+        "name": "交付準備台",
+        "x": 13.3,
+        "z": 5.65,
+        "w": 1.5,
+        "d": 0.85,
+        "h": 1.1,
+        "clear": 0,
+        "side": 2,
+        "work": 0.85,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 1.5,
+          "d": 0.85
+        }
+      },
+      {
+        "id": "campus_pickup",
+        "model": "pickup_shelf",
+        "name": "⑤ 取餐架",
+        "x": 15.2,
+        "z": 5.65,
+        "w": 1.2,
+        "d": 0.85,
+        "h": 1,
+        "clear": 0,
+        "side": 0,
+        "work": 0,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "dimensionLocks": {
+          "w": 1.2,
+          "d": 0.85
+        }
+      },
+      {
+        "id": "campus_coffee_machine_0",
+        "model": "espresso_machine",
+        "name": "咖啡機 1",
+        "x": 10,
+        "z": 5.65,
+        "w": 0.7,
+        "d": 0.8,
+        "h": 0.55,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "baseY": 1.25,
+        "dimensionLocks": {
+          "w": 0.7,
+          "d": 0.8
+        }
+      },
+      {
+        "id": "campus_coffee_machine_1",
+        "model": "espresso_machine",
+        "name": "咖啡機 2",
+        "x": 11.65,
+        "z": 5.65,
+        "w": 0.7,
+        "d": 0.8,
+        "h": 0.55,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "baseY": 1.25,
+        "dimensionLocks": {
+          "w": 0.7,
+          "d": 0.8
+        }
+      },
+      {
+        "id": "campus_customer_entry",
+        "model": "standing_person",
+        "name": "進店顧客",
+        "x": 2.5,
+        "z": 4.05,
+        "w": 0.62,
+        "d": 0.32,
+        "h": 1.74,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "campusRole": "customer",
+        "dimensionLocks": {
+          "w": 0.62,
+          "d": 0.32
+        }
+      },
+      {
+        "id": "campus_customer_queue",
+        "model": "standing_person",
+        "name": "準備點餐的顧客",
+        "x": 5.2,
+        "z": 4.3,
+        "w": 0.62,
+        "d": 0.32,
+        "h": 1.74,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "campusRole": "customer",
+        "dimensionLocks": {
+          "w": 0.62,
+          "d": 0.32
+        }
+      },
+      {
+        "id": "campus_customer_order",
+        "model": "standing_person",
+        "name": "點餐顧客",
+        "x": 7.1,
+        "z": 4.95,
+        "w": 0.62,
+        "d": 0.32,
+        "h": 1.74,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "campusRole": "customer",
+        "dimensionLocks": {
+          "w": 0.62,
+          "d": 0.32
+        }
+      },
+      {
+        "id": "campus_customer_wait",
+        "model": "standing_person",
+        "name": "等候顧客",
+        "x": 13.7,
+        "z": 4.35,
+        "w": 0.62,
+        "d": 0.32,
+        "h": 1.74,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "campusRole": "customer",
+        "dimensionLocks": {
+          "w": 0.62,
+          "d": 0.32
+        }
+      },
+      {
+        "id": "campus_customer_pickup",
+        "model": "standing_person",
+        "name": "取餐顧客",
+        "x": 15.65,
+        "z": 4.9,
+        "w": 0.62,
+        "d": 0.32,
+        "h": 1.74,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "campusRole": "customer",
+        "dimensionLocks": {
+          "w": 0.62,
+          "d": 0.32
+        }
+      },
+      {
+        "id": "campus_customer_leave",
+        "model": "standing_person",
+        "name": "離店顧客",
+        "x": 17.6,
+        "z": 4.3,
+        "w": 0.62,
+        "d": 0.32,
+        "h": 1.74,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 0,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "campusRole": "customer",
+        "dimensionLocks": {
+          "w": 0.62,
+          "d": 0.32
+        }
+      },
+      {
+        "id": "campus_staff_prep",
+        "model": "standing_person",
+        "name": "備料店員",
+        "x": 6.2,
+        "z": 6.7,
+        "w": 0.62,
+        "d": 0.32,
+        "h": 1.74,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 2,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "campusRole": "staff",
+        "dimensionLocks": {
+          "w": 0.62,
+          "d": 0.32
+        }
+      },
+      {
+        "id": "campus_staff_make",
+        "model": "standing_person",
+        "name": "製作店員",
+        "x": 9.7,
+        "z": 6.7,
+        "w": 0.62,
+        "d": 0.32,
+        "h": 1.74,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 2,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "campusRole": "staff",
+        "dimensionLocks": {
+          "w": 0.62,
+          "d": 0.32
+        }
+      },
+      {
+        "id": "campus_staff_handoff",
+        "model": "standing_person",
+        "name": "交付店員",
+        "x": 13.8,
+        "z": 6.7,
+        "w": 0.62,
+        "d": 0.32,
+        "h": 1.74,
+        "clear": 0,
+        "side": 2,
+        "work": 0,
+        "rot": 2,
+        "locked": false,
+        "tone": "default",
+        "quiet": true,
+        "campusRole": "staff",
+        "dimensionLocks": {
+          "w": 0.62,
+          "d": 0.32
+        }
+      }
+    ],
+    "links": [
+      {
+        "a": "campus_entry_a",
+        "b": "campus_order",
+        "role": "customer",
+        "f": 0,
+        "frequencyStatus": "unknown",
+        "frequencyUnit": "次/h",
+        "frequencyNote": "箭頭僅呈現假設的活動順序；活動頻率尚未量測。"
+      },
+      {
+        "a": "campus_order",
+        "b": "campus_customer_wait",
+        "role": "customer",
+        "f": 0,
+        "frequencyStatus": "unknown",
+        "frequencyUnit": "次/h",
+        "frequencyNote": "箭頭僅呈現假設的活動順序；活動頻率尚未量測。"
+      },
+      {
+        "a": "campus_customer_wait",
+        "b": "campus_pickup",
+        "role": "customer",
+        "f": 0,
+        "frequencyStatus": "unknown",
+        "frequencyUnit": "次/h",
+        "frequencyNote": "箭頭僅呈現假設的活動順序；活動頻率尚未量測。"
+      },
+      {
+        "a": "campus_pickup",
+        "b": "campus_entry_b",
+        "role": "customer",
+        "f": 0,
+        "frequencyStatus": "unknown",
+        "frequencyUnit": "次/h",
+        "frequencyNote": "箭頭僅呈現假設的活動順序；活動頻率尚未量測。"
+      },
+      {
+        "a": "campus_pickup",
+        "b": "campus_sofa_3",
+        "role": "customer",
+        "f": 0,
+        "frequencyStatus": "unknown",
+        "frequencyUnit": "次/h",
+        "frequencyNote": "箭頭僅呈現假設的活動順序；活動頻率尚未量測。"
+      },
+      {
+        "a": "campus_staff_prep",
+        "b": "campus_staff_make",
+        "role": "staff",
+        "f": 0,
+        "frequencyStatus": "unknown",
+        "frequencyUnit": "次/h",
+        "frequencyNote": "箭頭僅呈現假設的活動順序；活動頻率尚未量測。"
+      },
+      {
+        "a": "campus_staff_make",
+        "b": "campus_staff_handoff",
+        "role": "staff",
+        "f": 0,
+        "frequencyStatus": "unknown",
+        "frequencyUnit": "次/h",
+        "frequencyNote": "箭頭僅呈現假設的活動順序；活動頻率尚未量測。"
+      }
+    ],
+    "constraints": [],
+    "meta": {
+      "campusStory": true,
+      "fineNavigation": true,
+      "workHeightStatus": "unknown",
+      "dataStatus": "公開照片參考、假設尺度與活動位置",
+      "scaleNote": "跟著顧客看：進店 → 點餐 → 等候 → 取餐 → 入座／離店。位置與活動為假設示意。"
+    },
+    "planning": {
+      "version": 1,
+      "service": "以校園咖啡廳為例，說明顧客點餐、等候、取餐、入座或離店，同時有店員備料、製作與交付。",
+      "demand": "6位顧客與3位店員僅為圖中的位置示意，非實測尖峰人數；活動頻率尚未提供。",
+      "route": "藍色：顧客進店→點餐→等候→取餐→入座／離店。棕色：店員備料→製作→交付。圖中箭頭依假設節點與當前可達路徑呈現，不表示實測軌跡。",
+      "support": "20×7.4m為假設尺度。外牆及左右入口固定，設備可選取與移動；家具形狀為可操作的幾何示意。",
+      "time": "下課後的活動情境示意；尚無抵達分布、服務時間或尖峰量測，不據此估算等候時間。",
+      "source": "本研究依原稿文獻[4]所列公開照片與情境概念整理，再以LOCALPLAN建立。不是官方平面圖，未經現場丈量。",
+      "relationships": [
+        {
+          "a": "campus_order",
+          "b": "campus_pickup",
+          "rating": "I",
+          "reason": "顧客點餐後仍需找到取餐位置。"
+        },
+        {
+          "a": "campus_make",
+          "b": "campus_pickup",
+          "rating": "E",
+          "reason": "製作完成後需交付飲品。"
+        }
+      ]
+    }
+  },
+  "baseline": null,
+  "models": {
+    "bar_counter": {
+      "id": "bar_counter",
+      "name": "吧台",
+      "category": "咖啡廳",
+      "note": "",
+      "defaults": [
+        2.5,
+        0.85,
+        1.25,
+        0,
+        2,
+        1
+      ],
+      "cubes": [
+        [
+          0.02,
+          0,
+          0,
+          0.98,
+          0.8,
+          0.7058823529411765
+        ],
+        [
+          0,
+          0.76,
+          0.058823529411764705,
+          1,
+          0.84,
+          1
+        ],
+        [
+          0.02,
+          0.84,
+          0.058823529411764705,
+          0.98,
+          1,
+          0.11764705882352941
+        ],
+        [
+          0.06,
+          0.21600000000000003,
+          0.11764705882352941,
+          0.94,
+          0.264,
+          0.7058823529411765
+        ],
+        [
+          0.02,
+          0.14400000000000002,
+          0.7411764705882353,
+          0.98,
+          0.17600000000000002,
+          0.788235294117647
+        ],
+        [
+          0.09,
+          0.14,
+          0.5941176470588235,
+          0.11,
+          0.18,
+          0.888235294117647
+        ],
+        [
+          0.89,
+          0.14,
+          0.5941176470588235,
+          0.91,
+          0.18,
+          0.888235294117647
+        ],
+        [
+          0.08,
+          0.32,
+          0.7000000000000001,
+          0.28,
+          0.64,
+          0.7588235294117647
+        ],
+        [
+          0.4,
+          0.32,
+          0.7000000000000001,
+          0.6,
+          0.64,
+          0.7588235294117647
+        ],
+        [
+          0.72,
+          0.32,
+          0.7000000000000001,
+          0.92,
+          0.64,
+          0.7588235294117647
+        ],
+        [
+          0.73,
+          0.84,
+          0.7352941176470589,
+          0.75,
+          1,
+          0.7941176470588235
+        ],
+        [
+          0.68,
+          0.8079999999999999,
+          0.6470588235294118,
+          0.8,
+          0.84,
+          0.8823529411764706
+        ]
+      ],
+      "rawSize": [
+        25,
+        12.5,
+        8.5
+      ]
+    },
+    "cafe_chair": {
+      "id": "cafe_chair",
+      "name": "桌椅元件 — 椅子",
+      "category": "咖啡廳",
+      "note": "",
+      "defaults": [
+        0.5,
+        0.5,
+        0.9,
+        0,
+        2,
+        0.5
+      ],
+      "cubes": [
+        [
+          0,
+          0.49444444444444446,
+          0,
+          1,
+          0.5722222222222223,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0.12000000000000002,
+          0.5,
+          0.12000000000000002
+        ],
+        [
+          0,
+          0,
+          0.8800000000000001,
+          0.12000000000000002,
+          0.5,
+          1
+        ],
+        [
+          0,
+          0.5555555555555556,
+          0,
+          0.12000000000000002,
+          1,
+          0.12000000000000002
+        ],
+        [
+          0.8800000000000001,
+          0,
+          0,
+          1,
+          0.5,
+          0.12000000000000002
+        ],
+        [
+          0.8800000000000001,
+          0,
+          0.8800000000000001,
+          1,
+          0.5,
+          1
+        ],
+        [
+          0.8800000000000001,
+          0.5555555555555556,
+          0,
+          1,
+          1,
+          0.12000000000000002
+        ],
+        [
+          0.05,
+          0.6944444444444444,
+          0.009999999999999964,
+          0.95,
+          0.75,
+          0.11000000000000001
+        ],
+        [
+          0.05,
+          0.9166666666666666,
+          0.009999999999999964,
+          0.95,
+          0.9722222222222222,
+          0.11000000000000001
+        ],
+        [
+          0.1,
+          0.14444444444444446,
+          0.020000000000000018,
+          0.9,
+          0.18888888888888888,
+          0.1
+        ],
+        [
+          0.1,
+          0.14444444444444446,
+          0.9,
+          0.9,
+          0.18888888888888888,
+          0.9800000000000001
+        ]
+      ],
+      "rawSize": [
+        5,
+        9,
+        5
+      ]
+    },
+    "cafe_table": {
+      "id": "cafe_table",
+      "name": "桌椅元件 — 桌子",
+      "category": "咖啡廳",
+      "note": "",
+      "defaults": [
+        0.8,
+        0.8,
+        0.8,
+        0,
+        -1,
+        0.8
+      ],
+      "cubes": [
+        [
+          0,
+          0.925,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0.012500000000000011,
+          0,
+          0.012500000000000011,
+          0.11249999999999999,
+          0.925,
+          0.11249999999999999
+        ],
+        [
+          0.012500000000000011,
+          0,
+          0.8875,
+          0.11249999999999999,
+          0.925,
+          0.9875
+        ],
+        [
+          0.8875,
+          0,
+          0.012500000000000011,
+          0.9875,
+          0.925,
+          0.11249999999999999
+        ],
+        [
+          0.8875,
+          0,
+          0.8875,
+          0.9875,
+          0.925,
+          0.9875
+        ],
+        [
+          0.0625,
+          0.8125,
+          0.04375000000000001,
+          0.9375,
+          0.8875,
+          0.10625000000000001
+        ],
+        [
+          0.0625,
+          0.8125,
+          0.89375,
+          0.9375,
+          0.8875,
+          0.95625
+        ],
+        [
+          0.04375000000000001,
+          0.8125,
+          0.0625,
+          0.10625000000000001,
+          0.8875,
+          0.9375
+        ],
+        [
+          0.89375,
+          0.8125,
+          0.0625,
+          0.95625,
+          0.8875,
+          0.9375
+        ],
+        [
+          0.09999999999999998,
+          0.225,
+          0.09999999999999998,
+          0.9,
+          0.275,
+          0.9
+        ]
+      ],
+      "rawSize": [
+        8,
+        8,
+        8
+      ]
+    },
+    "cashier_counter": {
+      "id": "cashier_counter",
+      "name": "收銀台",
+      "category": "咖啡廳",
+      "note": "",
+      "defaults": [
+        1.7,
+        0.85,
+        1.41,
+        0,
+        2,
+        1
+      ],
+      "cubes": [
+        [
+          0.14705882352941177,
+          0,
+          0,
+          0.9705882352941176,
+          0.7092198581560284,
+          0.7058823529411765
+        ],
+        [
+          0.11764705882352941,
+          0.6737588652482269,
+          0.058823529411764705,
+          1,
+          0.7446808510638298,
+          1
+        ],
+        [
+          0.20588235294117646,
+          0.1914893617021277,
+          0.11764705882352941,
+          0.9117647058823529,
+          0.23404255319148937,
+          0.7058823529411765
+        ],
+        [
+          0.5441176470588235,
+          0.7092198581560284,
+          0.7352941176470589,
+          0.5735294117647058,
+          0.851063829787234,
+          0.7941176470588235
+        ],
+        [
+          0.4411764705882353,
+          0.7872340425531915,
+          0.7352941176470589,
+          0.6764705882352942,
+          1,
+          0.7941176470588235
+        ],
+        [
+          0.47058823529411764,
+          0.7411347517730497,
+          0.8117647058823529,
+          0.6470588235294118,
+          0.7624113475177305,
+          0.9529411764705882
+        ],
+        [
+          0.7647058823529411,
+          0.7446808510638298,
+          0.7647058823529411,
+          0.8235294117647058,
+          0.7801418439716312,
+          0.8823529411764706
+        ],
+        [
+          0.2647058823529412,
+          0.7234042553191489,
+          0.6764705882352942,
+          0.38235294117647056,
+          0.8085106382978724,
+          0.8529411764705882
+        ],
+        [
+          0,
+          0.425531914893617,
+          0.7058823529411765,
+          0.17647058823529413,
+          0.5673758865248227,
+          0.776470588235294
+        ],
+        [
+          0.23529411764705882,
+          0.425531914893617,
+          0.7058823529411765,
+          0.4117647058823529,
+          0.5673758865248227,
+          0.776470588235294
+        ]
+      ],
+      "rawSize": [
+        17,
+        14.1,
+        8.5
+      ]
+    },
+    "cnc_large": {
+      "id": "cnc_large",
+      "name": "CNC／加工機（雙工位／大型）",
+      "category": "CNC／加工機",
+      "note": "",
+      "defaults": [
+        3.26,
+        2,
+        2.2,
+        0,
+        2,
+        0.6
+      ],
+      "cubes": [
+        [
+          0,
+          0,
+          0,
+          0.9815950920245399,
+          0.09090909090909091,
+          1
+        ],
+        [
+          0.03067484662576687,
+          0.09090909090909091,
+          0,
+          0.950920245398773,
+          0.9090909090909091,
+          0.8
+        ],
+        [
+          0,
+          0.9090909090909091,
+          0,
+          0.9815950920245399,
+          0.9545454545454546,
+          1
+        ],
+        [
+          0.4754601226993865,
+          0.1590909090909091,
+          0.8,
+          0.5061349693251533,
+          0.8409090909090909,
+          0.85
+        ],
+        [
+          0.06134969325153374,
+          0.20454545454545456,
+          0.8150000000000001,
+          0.42944785276073616,
+          0.7954545454545454,
+          0.845
+        ],
+        [
+          0.03067484662576687,
+          0.1590909090909091,
+          0.8,
+          0.06134969325153374,
+          0.8409090909090909,
+          0.85
+        ],
+        [
+          0.42944785276073616,
+          0.1590909090909091,
+          0.8,
+          0.460122699386503,
+          0.8409090909090909,
+          0.85
+        ],
+        [
+          0.046012269938650305,
+          0.8181818181818182,
+          0.8,
+          0.4447852760736196,
+          0.8636363636363636,
+          0.85
+        ],
+        [
+          0.09202453987730061,
+          0.25,
+          0.175,
+          0.3987730061349693,
+          0.29545454545454547,
+          0.625
+        ],
+        [
+          0.06134969325153374,
+          0.09090909090909091,
+          0.625,
+          0.42944785276073616,
+          0.13636363636363635,
+          0.775
+        ],
+        [
+          0.5521472392638036,
+          0.20454545454545456,
+          0.8150000000000001,
+          0.920245398773006,
+          0.7954545454545454,
+          0.845
+        ],
+        [
+          0.5214723926380368,
+          0.1590909090909091,
+          0.8,
+          0.5521472392638036,
+          0.8409090909090909,
+          0.85
+        ],
+        [
+          0.920245398773006,
+          0.1590909090909091,
+          0.8,
+          0.950920245398773,
+          0.8409090909090909,
+          0.85
+        ],
+        [
+          0.5368098159509203,
+          0.8181818181818182,
+          0.8,
+          0.9355828220858895,
+          0.8636363636363636,
+          0.85
+        ],
+        [
+          0.5828220858895705,
+          0.25,
+          0.175,
+          0.8895705521472392,
+          0.29545454545454547,
+          0.625
+        ],
+        [
+          0.5521472392638036,
+          0.09090909090909091,
+          0.625,
+          0.920245398773006,
+          0.13636363636363635,
+          0.775
+        ],
+        [
+          0.950920245398773,
+          0.5454545454545454,
+          0.55,
+          0.9877300613496933,
+          0.8181818181818182,
+          0.75
+        ],
+        [
+          0.9877300613496933,
+          0.6704545454545454,
+          0.5875,
+          1,
+          0.7840909090909091,
+          0.7125
+        ],
+        [
+          0.3987730061349693,
+          0.9090909090909091,
+          0.375,
+          0.5828220858895705,
+          1,
+          0.625
+        ],
+        [
+          0.950920245398773,
+          0.34545454545454546,
+          0.2,
+          0.9631901840490796,
+          0.38181818181818183,
+          0.5
+        ],
+        [
+          0.950920245398773,
+          0.4818181818181818,
+          0.2,
+          0.9631901840490796,
+          0.5181818181818182,
+          0.5
+        ],
+        [
+          0.950920245398773,
+          0.6181818181818182,
+          0.2,
+          0.9631901840490796,
+          0.6545454545454545,
+          0.5
+        ]
+      ],
+      "rawSize": [
+        32.6,
+        22,
+        20
+      ]
+    },
+    "cnc_small": {
+      "id": "cnc_small",
+      "name": "CNC／加工機（小型）",
+      "category": "CNC／加工機",
+      "note": "",
+      "defaults": [
+        2.08,
+        1.68,
+        1.8,
+        0,
+        2,
+        0.6
+      ],
+      "cubes": [
+        [
+          0,
+          0,
+          0,
+          0.9615384615384615,
+          0.1111111111111111,
+          0.9523809523809523
+        ],
+        [
+          0.04807692307692307,
+          0.1111111111111111,
+          0,
+          0.9134615384615384,
+          0.9444444444444444,
+          0.9523809523809523
+        ],
+        [
+          0,
+          0.9444444444444444,
+          0,
+          0.9615384615384615,
+          1,
+          0.9523809523809523
+        ],
+        [
+          0.04807692307692307,
+          0.16666666666666666,
+          0.9345238095238094,
+          0.09615384615384615,
+          0.8888888888888888,
+          0.9940476190476192
+        ],
+        [
+          0.8653846153846153,
+          0.16666666666666666,
+          0.9345238095238094,
+          0.9134615384615384,
+          0.8888888888888888,
+          0.9940476190476192
+        ],
+        [
+          0.04807692307692307,
+          0.8611111111111112,
+          0.9345238095238094,
+          0.9134615384615384,
+          0.9166666666666666,
+          0.9940476190476192
+        ],
+        [
+          0.08173076923076927,
+          0.2222222222222222,
+          0.9642857142857142,
+          0.46634615384615385,
+          0.8333333333333334,
+          1
+        ],
+        [
+          0.4951923076923077,
+          0.2222222222222222,
+          0.9642857142857142,
+          0.8798076923076923,
+          0.8333333333333334,
+          1
+        ],
+        [
+          0.28846153846153844,
+          0.3055555555555556,
+          0.23809523809523808,
+          0.673076923076923,
+          0.3611111111111111,
+          0.7142857142857143
+        ],
+        [
+          0.09615384615384615,
+          0.1111111111111111,
+          0.7440476190476191,
+          0.8653846153846153,
+          0.16666666666666666,
+          0.9226190476190476
+        ],
+        [
+          0.9230769230769231,
+          0.5277777777777778,
+          0.6547619047619048,
+          0.9807692307692306,
+          0.8055555555555556,
+          0.8928571428571428
+        ],
+        [
+          0.9807692307692306,
+          0.6666666666666666,
+          0.6994047619047619,
+          1,
+          0.7777777777777778,
+          0.8482142857142857
+        ],
+        [
+          0.9134615384615384,
+          0.3111111111111111,
+          0.2976190476190476,
+          0.9326923076923076,
+          0.35555555555555557,
+          0.6547619047619048
+        ],
+        [
+          0.9134615384615384,
+          0.4222222222222222,
+          0.2976190476190476,
+          0.9326923076923076,
+          0.4666666666666667,
+          0.6547619047619048
+        ],
+        [
+          0.9134615384615384,
+          0.5333333333333333,
+          0.2976190476190476,
+          0.9326923076923076,
+          0.5777777777777778,
+          0.6547619047619048
+        ]
+      ],
+      "rawSize": [
+        20.8,
+        18,
+        16.8
+      ]
+    },
+    "column": {
+      "id": "column",
+      "name": "建築 — 柱",
+      "category": "建築",
+      "note": "",
+      "defaults": [
+        0.4,
+        0.4,
+        2.6,
+        0,
+        -1,
+        0
+      ],
+      "cubes": [
+        [
+          0.125,
+          0.038461538461538464,
+          0.125,
+          0.875,
+          0.9615384615384616,
+          0.875
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0.038461538461538464,
+          1
+        ],
+        [
+          0.0625,
+          0.032692307692307694,
+          0.0625,
+          0.9375,
+          0.051923076923076926,
+          0.9375
+        ],
+        [
+          0,
+          0.9615384615384616,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0.0625,
+          0.948076923076923,
+          0.0625,
+          0.9375,
+          0.9673076923076922,
+          0.9375
+        ],
+        [
+          0.09999999999999998,
+          0.49230769230769234,
+          0.09999999999999998,
+          0.9,
+          0.5076923076923077,
+          0.9
+        ],
+        [
+          0.2,
+          0.038461538461538464,
+          0.09999999999999998,
+          0.3,
+          0.8846153846153846,
+          0.2
+        ],
+        [
+          0.2,
+          0.038461538461538464,
+          0.8,
+          0.3,
+          0.8846153846153846,
+          0.9
+        ],
+        [
+          0.7,
+          0.038461538461538464,
+          0.09999999999999998,
+          0.8,
+          0.8846153846153846,
+          0.2
+        ],
+        [
+          0.7,
+          0.038461538461538464,
+          0.8,
+          0.8,
+          0.8846153846153846,
+          0.9
+        ]
+      ],
+      "rawSize": [
+        4,
+        26,
+        4
+      ]
+    },
+    "conveyor_straight": {
+      "id": "conveyor_straight",
+      "name": "輸送帶（直線段）",
+      "category": "輸送帶",
+      "note": "",
+      "defaults": [
+        3,
+        0.72,
+        0.99,
+        0,
+        2,
+        0.83
+      ],
+      "cubes": [
+        [
+          0,
+          0.7537688442211056,
+          0,
+          1,
+          0.8542713567839196,
+          0.08333333333333334
+        ],
+        [
+          0,
+          0.7537688442211056,
+          0.75,
+          1,
+          0.8542713567839196,
+          0.8333333333333333
+        ],
+        [
+          0.016666666666666666,
+          0.8140703517587939,
+          0.06944444444444445,
+          0.9833333333333333,
+          0.8542713567839196,
+          0.7638888888888888
+        ],
+        [
+          0.05333333333333332,
+          0,
+          0.041666666666666706,
+          0.08000000000000002,
+          0.7537688442211056,
+          0.1527777777777778
+        ],
+        [
+          0.05333333333333332,
+          0,
+          0.6805555555555556,
+          0.08000000000000002,
+          0.7537688442211056,
+          0.7916666666666666
+        ],
+        [
+          0.05333333333333332,
+          0.31155778894472363,
+          0.06944444444444445,
+          0.08000000000000002,
+          0.3919597989949749,
+          0.7638888888888888
+        ],
+        [
+          0.48666666666666664,
+          0,
+          0.041666666666666706,
+          0.5133333333333333,
+          0.7537688442211056,
+          0.1527777777777778
+        ],
+        [
+          0.48666666666666664,
+          0,
+          0.6805555555555556,
+          0.5133333333333333,
+          0.7537688442211056,
+          0.7916666666666666
+        ],
+        [
+          0.48666666666666664,
+          0.31155778894472363,
+          0.06944444444444445,
+          0.5133333333333333,
+          0.3919597989949749,
+          0.7638888888888888
+        ],
+        [
+          0.92,
+          0,
+          0.041666666666666706,
+          0.9466666666666667,
+          0.7537688442211056,
+          0.1527777777777778
+        ],
+        [
+          0.92,
+          0,
+          0.6805555555555556,
+          0.9466666666666667,
+          0.7537688442211056,
+          0.7916666666666666
+        ],
+        [
+          0.92,
+          0.31155778894472363,
+          0.06944444444444445,
+          0.9466666666666667,
+          0.3919597989949749,
+          0.7638888888888888
+        ],
+        [
+          0,
+          0.8492462311557789,
+          0,
+          1,
+          1,
+          0.05555555555555554
+        ],
+        [
+          0,
+          0.8492462311557789,
+          0.7777777777777777,
+          1,
+          1,
+          0.8333333333333333
+        ],
+        [
+          0.0033333333333333214,
+          0.7236180904522613,
+          0.06944444444444445,
+          0.030000000000000013,
+          0.884422110552764,
+          0.7638888888888888
+        ],
+        [
+          0.9700000000000001,
+          0.7236180904522613,
+          0.06944444444444445,
+          0.9966666666666666,
+          0.884422110552764,
+          0.7638888888888888
+        ],
+        [
+          0.8833333333333333,
+          0.5025125628140704,
+          0.7222222222222222,
+          0.9833333333333333,
+          0.8040201005025126,
+          1
+        ]
+      ],
+      "rawSize": [
+        30,
+        9.95,
+        7.2
+      ]
+    },
+    "door": {
+      "id": "door",
+      "name": "建築 — 門",
+      "category": "建築",
+      "note": "",
+      "defaults": [
+        1,
+        0.24,
+        2.2,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0.1,
+          0.045454545454545456,
+          0.20833333333333334,
+          0.9,
+          0.9545454545454546,
+          0.625
+        ],
+        [
+          0,
+          0,
+          0,
+          0.1,
+          1,
+          0.8333333333333334
+        ],
+        [
+          0.9,
+          0,
+          0,
+          1,
+          1,
+          0.8333333333333334
+        ],
+        [
+          0,
+          0.9545454545454546,
+          0,
+          1,
+          1,
+          0.8333333333333334
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0.022727272727272728,
+          0.8333333333333334
+        ],
+        [
+          0.2,
+          0.09090909090909091,
+          0.625,
+          0.8,
+          0.45454545454545453,
+          0.75
+        ],
+        [
+          0.2,
+          0.5,
+          0.625,
+          0.8,
+          0.8636363636363636,
+          0.75
+        ],
+        [
+          0.75,
+          0.4318181818181818,
+          0.625,
+          0.85,
+          0.4772727272727273,
+          0.7916666666666666
+        ],
+        [
+          0.775,
+          0.42045454545454547,
+          0.6666666666666667,
+          0.825,
+          0.48863636363636365,
+          1
+        ],
+        [
+          0.09500000000000001,
+          0.75,
+          0.625,
+          0.14500000000000002,
+          0.7954545454545454,
+          0.7916666666666666
+        ],
+        [
+          0.09500000000000001,
+          0.20454545454545456,
+          0.625,
+          0.14500000000000002,
+          0.25,
+          0.7916666666666666
+        ]
+      ],
+      "rawSize": [
+        10,
+        22,
+        2.4
+      ]
+    },
+    "espresso_machine": {
+      "id": "espresso_machine",
+      "name": "咖啡機",
+      "category": "咖啡廳",
+      "note": "",
+      "defaults": [
+        0.7,
+        0.8,
+        0.55,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.18181818181818182,
+          0.625
+        ],
+        [
+          0.07142857142857142,
+          0.18181818181818182,
+          0.006249999999999978,
+          0.9285714285714286,
+          0.9090909090909091,
+          0.56875
+        ],
+        [
+          0,
+          0.9090909090909091,
+          0,
+          1,
+          1,
+          0.625
+        ],
+        [
+          0.35714285714285715,
+          0.3181818181818182,
+          0.53125,
+          0.6428571428571429,
+          0.5909090909090909,
+          0.71875
+        ],
+        [
+          0.4571428571428572,
+          0.4,
+          0.625,
+          0.5428571428571428,
+          0.509090909090909,
+          1
+        ],
+        [
+          0.8928571428571429,
+          0.18181818181818182,
+          0.60625,
+          0.9642857142857143,
+          0.7272727272727273,
+          0.66875
+        ],
+        [
+          0.14285714285714285,
+          0.18181818181818182,
+          0.5625,
+          0.8571428571428571,
+          0.2545454545454545,
+          0.8125
+        ],
+        [
+          0.14285714285714285,
+          0.2545454545454545,
+          0.625,
+          0.2857142857142857,
+          0.43636363636363634,
+          0.75
+        ],
+        [
+          0.7142857142857143,
+          0.2545454545454545,
+          0.625,
+          0.8571428571428571,
+          0.43636363636363634,
+          0.75
+        ],
+        [
+          0.17142857142857146,
+          0.6727272727272727,
+          0.5625,
+          0.2571428571428572,
+          0.7818181818181817,
+          0.6125
+        ],
+        [
+          0.4571428571428572,
+          0.6727272727272727,
+          0.5625,
+          0.5428571428571428,
+          0.7818181818181817,
+          0.6125
+        ],
+        [
+          0.7428571428571429,
+          0.6727272727272727,
+          0.5625,
+          0.8285714285714285,
+          0.7818181818181817,
+          0.6125
+        ]
+      ],
+      "rawSize": [
+        7,
+        5.5,
+        8
+      ]
+    },
+    "inspect_pack_bench": {
+      "id": "inspect_pack_bench",
+      "name": "品檢／包裝台（單人台）",
+      "category": "品檢／包裝台",
+      "note": "",
+      "defaults": [
+        1.2,
+        0.7,
+        1.18,
+        0,
+        2,
+        0.85
+      ],
+      "cubes": [
+        [
+          0,
+          0.6808510638297872,
+          0,
+          1,
+          0.7659574468085106,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0.08333333333333333,
+          0.6808510638297872,
+          0.14285714285714285
+        ],
+        [
+          0,
+          0,
+          0.8571428571428571,
+          0.08333333333333333,
+          0.6808510638297872,
+          1
+        ],
+        [
+          0.9166666666666666,
+          0,
+          0,
+          1,
+          0.6808510638297872,
+          0.14285714285714285
+        ],
+        [
+          0.9166666666666666,
+          0,
+          0.8571428571428571,
+          1,
+          0.6808510638297872,
+          1
+        ],
+        [
+          0.08333333333333333,
+          0.22978723404255322,
+          0.14285714285714285,
+          0.9166666666666666,
+          0.2808510638297872,
+          0.8571428571428571
+        ],
+        [
+          0,
+          0.7659574468085106,
+          0,
+          1,
+          0.9361702127659575,
+          0.07142857142857142
+        ],
+        [
+          0.375,
+          0.7659574468085106,
+          0.07142857142857142,
+          0.625,
+          0.9361702127659575,
+          0.12857142857142856
+        ],
+        [
+          0.24583333333333335,
+          0.7659574468085106,
+          0.03571428571428571,
+          0.28750000000000003,
+          0.9787234042553191,
+          0.10714285714285714
+        ],
+        [
+          0.7125,
+          0.7659574468085106,
+          0.03571428571428571,
+          0.7541666666666668,
+          0.9787234042553191,
+          0.10714285714285714
+        ],
+        [
+          0.25,
+          0.9574468085106383,
+          0.07142857142857142,
+          0.75,
+          1,
+          0.35714285714285715
+        ],
+        [
+          0.125,
+          0.723404255319149,
+          0.5,
+          0.375,
+          0.8936170212765957,
+          0.7857142857142857
+        ],
+        [
+          0.625,
+          0.723404255319149,
+          0.5,
+          0.875,
+          0.8936170212765957,
+          0.7857142857142857
+        ]
+      ],
+      "rawSize": [
+        12,
+        11.75,
+        7
+      ]
+    },
+    "pallet_jack": {
+      "id": "pallet_jack",
+      "name": "棧板車／推車",
+      "category": "棧板車／推車",
+      "note": "",
+      "defaults": [
+        0.62,
+        1.25,
+        0.84,
+        0,
+        2,
+        0.4
+      ],
+      "cubes": [
+        [
+          0.01612903225806453,
+          0.02976190476190476,
+          0,
+          0.9838709677419354,
+          0.20833333333333331,
+          0.24
+        ],
+        [
+          0.08064516129032258,
+          0.03571428571428571,
+          0.2,
+          0.33870967741935487,
+          0.10714285714285714,
+          1
+        ],
+        [
+          0.6612903225806451,
+          0.03571428571428571,
+          0.2,
+          0.9193548387096774,
+          0.10714285714285714,
+          1
+        ],
+        [
+          0,
+          0,
+          0.04,
+          0.19354838709677422,
+          0.14285714285714285,
+          0.12
+        ],
+        [
+          0.8064516129032258,
+          0,
+          0.04,
+          1,
+          0.14285714285714285,
+          0.12
+        ],
+        [
+          0.41935483870967744,
+          0.11904761904761904,
+          0,
+          0.5806451612903226,
+          0.9523809523809523,
+          0.08
+        ],
+        [
+          0.1774193548387097,
+          0.9047619047619047,
+          0.007999999999999972,
+          0.8225806451612903,
+          1,
+          0.07200000000000002
+        ],
+        [
+          0.1774193548387097,
+          0.3273809523809524,
+          0.06,
+          0.8225806451612903,
+          0.38690476190476186,
+          0.1
+        ],
+        [
+          0.09677419354838711,
+          0.041666666666666664,
+          0.196,
+          0.9032258064516128,
+          0.10119047619047618,
+          0.23600000000000002
+        ],
+        [
+          0.14516129032258063,
+          0,
+          0.9279999999999999,
+          0.2741935483870968,
+          0.09523809523809523,
+          0.992
+        ],
+        [
+          0.7258064516129032,
+          0,
+          0.9279999999999999,
+          0.8548387096774195,
+          0.09523809523809523,
+          0.992
+        ]
+      ],
+      "rawSize": [
+        6.2,
+        8.4,
+        12.5
+      ]
+    },
+    "pallet_rack_large": {
+      "id": "pallet_rack_large",
+      "name": "供料架／棧板（大型）",
+      "category": "供料架／棧板",
+      "note": "",
+      "defaults": [
+        1.9,
+        1.2,
+        1.7,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0,
+          0,
+          0,
+          0.05263157894736842,
+          1,
+          0.08333333333333333
+        ],
+        [
+          0,
+          0,
+          0.9166666666666666,
+          0.05263157894736842,
+          1,
+          1
+        ],
+        [
+          0.47368421052631576,
+          0,
+          0,
+          0.5263157894736842,
+          1,
+          0.08333333333333333
+        ],
+        [
+          0.47368421052631576,
+          0,
+          0.9166666666666666,
+          0.5263157894736842,
+          1,
+          1
+        ],
+        [
+          0.9473684210526315,
+          0,
+          0,
+          1,
+          1,
+          0.08333333333333333
+        ],
+        [
+          0.9473684210526315,
+          0,
+          0.9166666666666666,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0.041176470588235294,
+          0.041666666666666664,
+          1,
+          0.07647058823529412,
+          0.9583333333333334
+        ],
+        [
+          0,
+          0.3647058823529412,
+          0.041666666666666664,
+          1,
+          0.39999999999999997,
+          0.9583333333333334
+        ],
+        [
+          0,
+          0.6882352941176471,
+          0.041666666666666664,
+          1,
+          0.723529411764706,
+          0.9583333333333334
+        ],
+        [
+          0.04210526315789478,
+          0.07647058823529412,
+          0.3333333333333333,
+          0.30526315789473685,
+          0.31176470588235294,
+          0.6666666666666666
+        ],
+        [
+          0.3684210526315789,
+          0.07647058823529412,
+          0.3333333333333333,
+          0.631578947368421,
+          0.31176470588235294,
+          0.6666666666666666
+        ],
+        [
+          0.6947368421052631,
+          0.07647058823529412,
+          0.3333333333333333,
+          0.9578947368421052,
+          0.31176470588235294,
+          0.6666666666666666
+        ],
+        [
+          0.04210526315789478,
+          0.39999999999999997,
+          0.3333333333333333,
+          0.30526315789473685,
+          0.6352941176470589,
+          0.6666666666666666
+        ],
+        [
+          0.3684210526315789,
+          0.39999999999999997,
+          0.3333333333333333,
+          0.631578947368421,
+          0.6352941176470589,
+          0.6666666666666666
+        ],
+        [
+          0.6947368421052631,
+          0.39999999999999997,
+          0.3333333333333333,
+          0.9578947368421052,
+          0.6352941176470589,
+          0.6666666666666666
+        ],
+        [
+          0.04210526315789478,
+          0.723529411764706,
+          0.3333333333333333,
+          0.30526315789473685,
+          0.9588235294117647,
+          0.6666666666666666
+        ],
+        [
+          0.3684210526315789,
+          0.723529411764706,
+          0.3333333333333333,
+          0.631578947368421,
+          0.9588235294117647,
+          0.6666666666666666
+        ],
+        [
+          0.6947368421052631,
+          0.723529411764706,
+          0.3333333333333333,
+          0.9578947368421052,
+          0.9588235294117647,
+          0.6666666666666666
+        ]
+      ],
+      "rawSize": [
+        19,
+        17,
+        12
+      ]
+    },
+    "pallet_rack_small": {
+      "id": "pallet_rack_small",
+      "name": "供料架／棧板（小型）",
+      "category": "供料架／棧板",
+      "note": "",
+      "defaults": [
+        1.2,
+        0.8,
+        1.2,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0,
+          0,
+          0,
+          0.08333333333333333,
+          1,
+          0.125
+        ],
+        [
+          0,
+          0,
+          0.875,
+          0.08333333333333333,
+          1,
+          1
+        ],
+        [
+          0.9166666666666666,
+          0,
+          0,
+          1,
+          1,
+          0.125
+        ],
+        [
+          0.9166666666666666,
+          0,
+          0.875,
+          1,
+          1,
+          1
+        ],
+        [
+          0.041666666666666664,
+          0.05833333333333333,
+          0.0625,
+          0.9583333333333334,
+          0.10833333333333334,
+          0.9375
+        ],
+        [
+          0.041666666666666664,
+          0.47500000000000003,
+          0.0625,
+          0.9583333333333334,
+          0.525,
+          0.9375
+        ],
+        [
+          0.041666666666666664,
+          0.8916666666666666,
+          0.0625,
+          0.9583333333333334,
+          0.9416666666666668,
+          0.9375
+        ],
+        [
+          0.08333333333333333,
+          0.10833333333333334,
+          0.3125,
+          0.4166666666666667,
+          0.425,
+          0.6875
+        ],
+        [
+          0.5833333333333334,
+          0.10833333333333334,
+          0.3125,
+          0.9166666666666666,
+          0.425,
+          0.6875
+        ],
+        [
+          0.09166666666666663,
+          0.525,
+          0.3125,
+          0.325,
+          0.8416666666666667,
+          0.6875
+        ],
+        [
+          0.3833333333333333,
+          0.525,
+          0.3125,
+          0.6166666666666667,
+          0.8416666666666667,
+          0.6875
+        ],
+        [
+          0.6749999999999999,
+          0.525,
+          0.3125,
+          0.9083333333333333,
+          0.8416666666666667,
+          0.6875
+        ]
+      ],
+      "rawSize": [
+        12,
+        12,
+        8
+      ]
+    },
+    "pickup_shelf": {
+      "id": "pickup_shelf",
+      "name": "取餐架",
+      "category": "咖啡廳",
+      "note": "",
+      "defaults": [
+        1.2,
+        0.4,
+        1.62,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0,
+          0,
+          0,
+          0.04999999999999997,
+          0.9846153846153847,
+          0.15000000000000002
+        ],
+        [
+          0,
+          0,
+          0.85,
+          0.04999999999999997,
+          0.9846153846153847,
+          1
+        ],
+        [
+          0.9500000000000001,
+          0,
+          0,
+          1,
+          0.9846153846153847,
+          0.15000000000000002
+        ],
+        [
+          0.9500000000000001,
+          0,
+          0.85,
+          1,
+          0.9846153846153847,
+          1
+        ],
+        [
+          0.041666666666666664,
+          0.046153846153846156,
+          0.0625,
+          0.9583333333333334,
+          0.07692307692307693,
+          0.9375
+        ],
+        [
+          0.041666666666666664,
+          0.3230769230769231,
+          0.0625,
+          0.9583333333333334,
+          0.35384615384615387,
+          0.9375
+        ],
+        [
+          0.041666666666666664,
+          0.6,
+          0.0625,
+          0.9583333333333334,
+          0.6307692307692307,
+          0.9375
+        ],
+        [
+          0.041666666666666664,
+          0.8769230769230769,
+          0.0625,
+          0.9583333333333334,
+          0.9076923076923077,
+          0.9375
+        ],
+        [
+          0.18333333333333335,
+          0.07692307692307693,
+          0.3,
+          0.31666666666666665,
+          0.16923076923076924,
+          0.7
+        ],
+        [
+          0.43333333333333335,
+          0.07692307692307693,
+          0.3,
+          0.5666666666666667,
+          0.16923076923076924,
+          0.7
+        ],
+        [
+          0.6833333333333332,
+          0.07692307692307693,
+          0.3,
+          0.8166666666666668,
+          0.16923076923076924,
+          0.7
+        ],
+        [
+          0.18333333333333335,
+          0.35384615384615387,
+          0.3,
+          0.31666666666666665,
+          0.4461538461538462,
+          0.7
+        ],
+        [
+          0.6,
+          0.6307692307692307,
+          0.3,
+          0.7333333333333334,
+          0.7230769230769231,
+          0.7
+        ],
+        [
+          0.35000000000000003,
+          0.9076923076923077,
+          0.3,
+          0.48333333333333334,
+          1,
+          0.7
+        ]
+      ],
+      "rawSize": [
+        12,
+        16.25,
+        4
+      ]
+    },
+    "prep_table": {
+      "id": "prep_table",
+      "name": "備料台",
+      "category": "咖啡廳",
+      "note": "",
+      "defaults": [
+        1.5,
+        0.7,
+        1.1,
+        0,
+        2,
+        0.85
+      ],
+      "cubes": [
+        [
+          0,
+          0.7272727272727273,
+          0,
+          1,
+          0.8181818181818182,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0.06666666666666667,
+          0.7272727272727273,
+          0.14285714285714285
+        ],
+        [
+          0,
+          0,
+          0.8571428571428571,
+          0.06666666666666667,
+          0.7272727272727273,
+          1
+        ],
+        [
+          0.9333333333333333,
+          0,
+          0,
+          1,
+          0.7272727272727273,
+          0.14285714285714285
+        ],
+        [
+          0.9333333333333333,
+          0,
+          0.8571428571428571,
+          1,
+          0.7272727272727273,
+          1
+        ],
+        [
+          0.06666666666666667,
+          0.24545454545454548,
+          0.14285714285714285,
+          0.9333333333333333,
+          0.3,
+          0.8571428571428571
+        ],
+        [
+          0,
+          0.8181818181818182,
+          0,
+          1,
+          1,
+          0.07142857142857142
+        ],
+        [
+          0.1,
+          0.8227272727272728,
+          0.42857142857142855,
+          0.36666666666666664,
+          0.85,
+          0.8571428571428571
+        ],
+        [
+          0.5666666666666667,
+          0.8227272727272728,
+          0.42857142857142855,
+          0.8333333333333334,
+          0.85,
+          0.8571428571428571
+        ],
+        [
+          0.23333333333333334,
+          0.7954545454545454,
+          0.14285714285714285,
+          0.36666666666666664,
+          0.9318181818181818,
+          0.42857142857142855
+        ],
+        [
+          0.43333333333333335,
+          0.7954545454545454,
+          0.14285714285714285,
+          0.5666666666666667,
+          0.9318181818181818,
+          0.42857142857142855
+        ],
+        [
+          0.6333333333333333,
+          0.7954545454545454,
+          0.14285714285714285,
+          0.7666666666666667,
+          0.9318181818181818,
+          0.42857142857142855
+        ]
+      ],
+      "rawSize": [
+        15,
+        11,
+        7
+      ]
+    },
+    "rack_high": {
+      "id": "rack_high",
+      "name": "倉儲貨架（高架）",
+      "category": "倉儲貨架",
+      "note": "",
+      "defaults": [
+        2.3,
+        0.8,
+        2.7,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0,
+          0,
+          0,
+          0.043478260869565216,
+          1,
+          0.125
+        ],
+        [
+          0,
+          0,
+          0.875,
+          0.043478260869565216,
+          1,
+          1
+        ],
+        [
+          0.4782608695652174,
+          0,
+          0,
+          0.5217391304347826,
+          1,
+          0.125
+        ],
+        [
+          0.4782608695652174,
+          0,
+          0.875,
+          0.5217391304347826,
+          1,
+          1
+        ],
+        [
+          0.9565217391304348,
+          0,
+          0,
+          1,
+          1,
+          0.125
+        ],
+        [
+          0.9565217391304348,
+          0,
+          0.875,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0.025925925925925925,
+          0.0625,
+          1,
+          0.04814814814814815,
+          0.9375
+        ],
+        [
+          0,
+          0.2851851851851852,
+          0.0625,
+          1,
+          0.3074074074074074,
+          0.9375
+        ],
+        [
+          0,
+          0.5444444444444444,
+          0.0625,
+          1,
+          0.5666666666666667,
+          0.9375
+        ],
+        [
+          0,
+          0.8037037037037037,
+          0.0625,
+          1,
+          0.825925925925926,
+          0.9375
+        ],
+        [
+          0.05652173913043481,
+          0.04814814814814815,
+          0.3125,
+          0.27391304347826084,
+          0.1962962962962963,
+          0.6875
+        ],
+        [
+          0.391304347826087,
+          0.04814814814814815,
+          0.3125,
+          0.6086956521739131,
+          0.1962962962962963,
+          0.6875
+        ],
+        [
+          0.726086956521739,
+          0.04814814814814815,
+          0.3125,
+          0.9434782608695652,
+          0.1962962962962963,
+          0.6875
+        ],
+        [
+          0.05652173913043481,
+          0.3074074074074074,
+          0.3125,
+          0.27391304347826084,
+          0.4555555555555556,
+          0.6875
+        ],
+        [
+          0.391304347826087,
+          0.3074074074074074,
+          0.3125,
+          0.6086956521739131,
+          0.4555555555555556,
+          0.6875
+        ],
+        [
+          0.726086956521739,
+          0.3074074074074074,
+          0.3125,
+          0.9434782608695652,
+          0.4555555555555556,
+          0.6875
+        ],
+        [
+          0.05652173913043481,
+          0.5666666666666667,
+          0.3125,
+          0.27391304347826084,
+          0.7148148148148148,
+          0.6875
+        ],
+        [
+          0.391304347826087,
+          0.5666666666666667,
+          0.3125,
+          0.6086956521739131,
+          0.7148148148148148,
+          0.6875
+        ],
+        [
+          0.726086956521739,
+          0.5666666666666667,
+          0.3125,
+          0.9434782608695652,
+          0.7148148148148148,
+          0.6875
+        ],
+        [
+          0.05652173913043481,
+          0.825925925925926,
+          0.3125,
+          0.27391304347826084,
+          0.9740740740740741,
+          0.6875
+        ],
+        [
+          0.391304347826087,
+          0.825925925925926,
+          0.3125,
+          0.6086956521739131,
+          0.9740740740740741,
+          0.6875
+        ],
+        [
+          0.726086956521739,
+          0.825925925925926,
+          0.3125,
+          0.9434782608695652,
+          0.9740740740740741,
+          0.6875
+        ],
+        [
+          0,
+          0.17592592592592593,
+          0.006249999999999978,
+          1,
+          0.19444444444444445,
+          0.06874999999999998
+        ],
+        [
+          0,
+          0.4351851851851852,
+          0.006249999999999978,
+          1,
+          0.4537037037037037,
+          0.06874999999999998
+        ],
+        [
+          0,
+          0.6944444444444444,
+          0.006249999999999978,
+          1,
+          0.7129629629629629,
+          0.06874999999999998
+        ]
+      ],
+      "rawSize": [
+        23,
+        27,
+        8
+      ]
+    },
+    "rack_low": {
+      "id": "rack_low",
+      "name": "倉儲貨架（低架）",
+      "category": "倉儲貨架",
+      "note": "",
+      "defaults": [
+        2,
+        0.6,
+        1.3,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0,
+          0,
+          0,
+          0.05,
+          1,
+          0.16666666666666666
+        ],
+        [
+          0,
+          0,
+          0.8333333333333334,
+          0.05,
+          1,
+          1
+        ],
+        [
+          0.95,
+          0,
+          0,
+          1,
+          1,
+          0.16666666666666666
+        ],
+        [
+          0.95,
+          0,
+          0.8333333333333334,
+          1,
+          1,
+          1
+        ],
+        [
+          0.025,
+          0.057692307692307696,
+          0.08333333333333333,
+          0.975,
+          0.09615384615384616,
+          0.9166666666666666
+        ],
+        [
+          0.025,
+          0.36538461538461536,
+          0.08333333333333333,
+          0.975,
+          0.40384615384615385,
+          0.9166666666666666
+        ],
+        [
+          0.025,
+          0.6730769230769231,
+          0.08333333333333333,
+          0.975,
+          0.7115384615384616,
+          0.9166666666666666
+        ],
+        [
+          0.1,
+          0.09615384615384616,
+          0.25,
+          0.4,
+          0.3269230769230769,
+          0.75
+        ],
+        [
+          0.6,
+          0.09615384615384616,
+          0.25,
+          0.9,
+          0.3269230769230769,
+          0.75
+        ],
+        [
+          0.1,
+          0.40384615384615385,
+          0.25,
+          0.4,
+          0.6346153846153846,
+          0.75
+        ],
+        [
+          0.6,
+          0.40384615384615385,
+          0.25,
+          0.9,
+          0.6346153846153846,
+          0.75
+        ],
+        [
+          0.1,
+          0.7115384615384616,
+          0.25,
+          0.4,
+          0.9423076923076923,
+          0.75
+        ],
+        [
+          0.6,
+          0.7115384615384616,
+          0.25,
+          0.9,
+          0.9423076923076923,
+          0.75
+        ]
+      ],
+      "rawSize": [
+        20,
+        13,
+        6
+      ]
+    },
+    "refrigerator": {
+      "id": "refrigerator",
+      "name": "冰箱",
+      "category": "咖啡廳",
+      "note": "",
+      "defaults": [
+        0.72,
+        0.78,
+        1.85,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0.0138888888888889,
+          0,
+          0.012820512820512832,
+          0.986111111111111,
+          0.972972972972973,
+          0.9102564102564102
+        ],
+        [
+          0,
+          0.972972972972973,
+          0,
+          1,
+          1,
+          0.923076923076923
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0.02702702702702703,
+          0.923076923076923
+        ],
+        [
+          0.041666666666666706,
+          0.4864864864864865,
+          0.8974358974358975,
+          0.9583333333333334,
+          0.918918918918919,
+          0.9487179487179488
+        ],
+        [
+          0.041666666666666706,
+          0.02702702702702703,
+          0.8974358974358975,
+          0.9583333333333334,
+          0.40540540540540543,
+          0.9487179487179488
+        ],
+        [
+          0.041666666666666706,
+          0.4486486486486487,
+          0.8974358974358975,
+          0.9583333333333334,
+          0.47027027027027024,
+          0.9487179487179488
+        ],
+        [
+          0.08333333333333334,
+          0.6216216216216216,
+          0.9487179487179488,
+          0.1388888888888889,
+          0.7837837837837838,
+          1
+        ],
+        [
+          0.08333333333333334,
+          0.16216216216216217,
+          0.9487179487179488,
+          0.1388888888888889,
+          0.2702702702702703,
+          1
+        ],
+        [
+          0.8611111111111112,
+          0.6216216216216216,
+          0.9487179487179488,
+          0.9166666666666666,
+          0.7837837837837838,
+          1
+        ],
+        [
+          0.8611111111111112,
+          0.16216216216216217,
+          0.9487179487179488,
+          0.9166666666666666,
+          0.2702702702702703,
+          1
+        ],
+        [
+          0.22222222222222224,
+          0.04054054054054054,
+          0.9038461538461539,
+          0.7777777777777777,
+          0.06756756756756757,
+          0.9423076923076923
+        ]
+      ],
+      "rawSize": [
+        7.2,
+        18.5,
+        7.8
+      ]
+    },
+    "robot_cell_small": {
+      "id": "robot_cell_small",
+      "name": "機械臂工作站（小型）",
+      "category": "機械臂工作站",
+      "note": "",
+      "defaults": [
+        1.8,
+        1.8,
+        1.8,
+        0,
+        2,
+        0.9
+      ],
+      "cubes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.05555555555555555,
+          1
+        ],
+        [
+          0.3611111111111111,
+          0.027777777777777776,
+          0.3611111111111111,
+          0.6388888888888888,
+          0.19444444444444445,
+          0.6388888888888888
+        ],
+        [
+          0.4166666666666667,
+          0.19444444444444445,
+          0.4166666666666667,
+          0.5833333333333334,
+          0.5277777777777778,
+          0.5833333333333334
+        ],
+        [
+          0.3888888888888889,
+          0.5,
+          0.3888888888888889,
+          0.6111111111111112,
+          0.6111111111111112,
+          0.6111111111111112
+        ],
+        [
+          0.4444444444444444,
+          0.5555555555555556,
+          0.4444444444444444,
+          0.5555555555555556,
+          0.8888888888888888,
+          0.5555555555555556
+        ],
+        [
+          0.4166666666666667,
+          0.8333333333333334,
+          0.4166666666666667,
+          0.5833333333333334,
+          0.9444444444444444,
+          0.5833333333333334
+        ],
+        [
+          0.4444444444444444,
+          0.8888888888888888,
+          0.4444444444444444,
+          0.8888888888888888,
+          1,
+          0.5555555555555556
+        ],
+        [
+          0.8333333333333334,
+          0.8888888888888888,
+          0.4444444444444444,
+          0.9444444444444444,
+          1,
+          0.5555555555555556
+        ],
+        [
+          0.9444444444444444,
+          0.7777777777777778,
+          0.4388888888888889,
+          0.9777777777777779,
+          0.9444444444444444,
+          0.4722222222222222
+        ],
+        [
+          0.9444444444444444,
+          0.7777777777777778,
+          0.5277777777777778,
+          0.9777777777777779,
+          0.9444444444444444,
+          0.5611111111111111
+        ],
+        [
+          0.03888888888888885,
+          0,
+          0.03888888888888885,
+          0.07222222222222222,
+          0.5555555555555556,
+          0.07222222222222222
+        ],
+        [
+          0.03888888888888885,
+          0,
+          0.9277777777777777,
+          0.07222222222222222,
+          0.5555555555555556,
+          0.9611111111111111
+        ],
+        [
+          0.9277777777777777,
+          0,
+          0.03888888888888885,
+          0.9611111111111111,
+          0.5555555555555556,
+          0.07222222222222222
+        ],
+        [
+          0.9277777777777777,
+          0,
+          0.9277777777777777,
+          0.9611111111111111,
+          0.5555555555555556,
+          0.9611111111111111
+        ],
+        [
+          0.05555555555555555,
+          0.5138888888888888,
+          0.041666666666666664,
+          0.9444444444444444,
+          0.5416666666666666,
+          0.06944444444444445
+        ],
+        [
+          0.05555555555555555,
+          0.5138888888888888,
+          0.9305555555555556,
+          0.9444444444444444,
+          0.5416666666666666,
+          0.9583333333333334
+        ],
+        [
+          0.041666666666666664,
+          0.5138888888888888,
+          0.05555555555555555,
+          0.06944444444444445,
+          0.5416666666666666,
+          0.9444444444444444
+        ],
+        [
+          0.9305555555555556,
+          0.5138888888888888,
+          0.05555555555555555,
+          0.9583333333333334,
+          0.5416666666666666,
+          0.9444444444444444
+        ],
+        [
+          0.5833333333333334,
+          0.1388888888888889,
+          0.5277777777777778,
+          0.8611111111111112,
+          0.19444444444444445,
+          0.8055555555555556
+        ]
+      ],
+      "rawSize": [
+        18,
+        18,
+        18
+      ]
+    },
+    "standing_person": {
+      "id": "standing_person",
+      "name": "站姿人員",
+      "category": "站姿人員",
+      "note": "人體尺度參考，非設備",
+      "defaults": [
+        0.62,
+        0.32,
+        1.74,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0.3064516129032258,
+          0.8218390804597703,
+          0.06250000000000006,
+          0.6935483870967741,
+          0.9597701149425287,
+          0.8125
+        ],
+        [
+          0.2741935483870968,
+          0.9540229885057473,
+          0,
+          0.7258064516129032,
+          1,
+          0.8749999999999999
+        ],
+        [
+          0.41935483870967744,
+          0.7758620689655173,
+          0.28125,
+          0.5806451612903226,
+          0.8333333333333334,
+          0.59375
+        ],
+        [
+          0.1774193548387097,
+          0.4885057471264368,
+          0.06250000000000006,
+          0.8225806451612903,
+          0.7758620689655173,
+          0.8125
+        ],
+        [
+          0.16935483870967746,
+          0.6666666666666667,
+          0.04687500000000004,
+          0.8306451612903226,
+          0.7126436781609197,
+          0.8281250000000001
+        ],
+        [
+          0.21774193548387097,
+          0.4166666666666667,
+          0.09375000000000001,
+          0.782258064516129,
+          0.5028735632183908,
+          0.78125
+        ],
+        [
+          0.22580645161290325,
+          0.02873563218390805,
+          0.18750000000000003,
+          0.4516129032258065,
+          0.4310344827586207,
+          0.6875
+        ],
+        [
+          0.20967741935483872,
+          0,
+          0.18750000000000003,
+          0.46774193548387094,
+          0.04597701149425288,
+          1
+        ],
+        [
+          0.5483870967741935,
+          0.02873563218390805,
+          0.18750000000000003,
+          0.7741935483870968,
+          0.4310344827586207,
+          0.6875
+        ],
+        [
+          0.5322580645161291,
+          0,
+          0.18750000000000003,
+          0.7903225806451614,
+          0.04597701149425288,
+          1
+        ],
+        [
+          0,
+          0.4885057471264368,
+          0.25,
+          0.19354838709677422,
+          0.7758620689655173,
+          0.625
+        ],
+        [
+          0,
+          0.4195402298850575,
+          0.25,
+          0.19354838709677422,
+          0.4885057471264368,
+          0.625
+        ],
+        [
+          0.8064516129032258,
+          0.4885057471264368,
+          0.25,
+          1,
+          0.7758620689655173,
+          0.625
+        ],
+        [
+          0.8064516129032258,
+          0.4195402298850575,
+          0.25,
+          1,
+          0.4885057471264368,
+          0.625
+        ]
+      ],
+      "rawSize": [
+        6.2,
+        17.4,
+        3.2
+      ]
+    },
+    "wall_segment": {
+      "id": "wall_segment",
+      "name": "建築 — 牆",
+      "category": "建築",
+      "note": "",
+      "defaults": [
+        2,
+        0.25,
+        2.56,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0,
+          0.0390625,
+          0.08163265306122455,
+          1,
+          0.9765625,
+          0.8979591836734694
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0390625,
+          0.979591836734694
+        ],
+        [
+          0,
+          0.341796875,
+          0.040816326530612276,
+          1,
+          0.361328125,
+          0.9387755102040815
+        ],
+        [
+          0,
+          0.96875,
+          0,
+          1,
+          1,
+          0.979591836734694
+        ],
+        [
+          0.025,
+          0.078125,
+          0.8775510204081634,
+          0.225,
+          0.3125,
+          1
+        ],
+        [
+          0.025,
+          0.5078125,
+          0.8775510204081634,
+          0.225,
+          0.8203125,
+          1
+        ],
+        [
+          0.275,
+          0.078125,
+          0.8775510204081634,
+          0.475,
+          0.3125,
+          1
+        ],
+        [
+          0.275,
+          0.5078125,
+          0.8775510204081634,
+          0.475,
+          0.8203125,
+          1
+        ],
+        [
+          0.525,
+          0.078125,
+          0.8775510204081634,
+          0.725,
+          0.3125,
+          1
+        ],
+        [
+          0.525,
+          0.5078125,
+          0.8775510204081634,
+          0.725,
+          0.8203125,
+          1
+        ],
+        [
+          0.775,
+          0.078125,
+          0.8775510204081634,
+          0.975,
+          0.3125,
+          1
+        ],
+        [
+          0.775,
+          0.5078125,
+          0.8775510204081634,
+          0.975,
+          0.8203125,
+          1
+        ]
+      ],
+      "rawSize": [
+        20,
+        25.6,
+        2.45
+      ]
+    },
+    "wash_station": {
+      "id": "wash_station",
+      "name": "洗滌台",
+      "category": "咖啡廳",
+      "note": "",
+      "defaults": [
+        1.2,
+        0.7,
+        1.16,
+        0,
+        2,
+        0.85
+      ],
+      "cubes": [
+        [
+          0,
+          0.6926406926406926,
+          0,
+          1,
+          0.7792207792207791,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0.08333333333333333,
+          0.6926406926406926,
+          0.14285714285714285
+        ],
+        [
+          0,
+          0,
+          0.8571428571428571,
+          0.08333333333333333,
+          0.6926406926406926,
+          1
+        ],
+        [
+          0.9166666666666666,
+          0,
+          0,
+          1,
+          0.6926406926406926,
+          0.14285714285714285
+        ],
+        [
+          0.9166666666666666,
+          0,
+          0.8571428571428571,
+          1,
+          0.6926406926406926,
+          1
+        ],
+        [
+          0.08333333333333333,
+          0.23376623376623376,
+          0.14285714285714285,
+          0.9166666666666666,
+          0.2857142857142857,
+          0.8571428571428571
+        ],
+        [
+          0,
+          0.7792207792207791,
+          0,
+          1,
+          0.9523809523809523,
+          0.07142857142857142
+        ],
+        [
+          0.25,
+          0.6926406926406926,
+          0.21428571428571427,
+          0.75,
+          0.7272727272727273,
+          0.7857142857142857
+        ],
+        [
+          0.25,
+          0.6709956709956709,
+          0.1857142857142857,
+          0.75,
+          0.7142857142857142,
+          0.24285714285714285
+        ],
+        [
+          0.25,
+          0.6709956709956709,
+          0.7571428571428571,
+          0.75,
+          0.7142857142857142,
+          0.8142857142857143
+        ],
+        [
+          0.2333333333333333,
+          0.6709956709956709,
+          0.21428571428571427,
+          0.26666666666666666,
+          0.7142857142857142,
+          0.7857142857142857
+        ],
+        [
+          0.7333333333333334,
+          0.6709956709956709,
+          0.21428571428571427,
+          0.7666666666666666,
+          0.7142857142857142,
+          0.7857142857142857
+        ],
+        [
+          0.4791666666666667,
+          0.7359307359307359,
+          0.25,
+          0.5208333333333334,
+          0.9956709956709956,
+          0.32142857142857145
+        ],
+        [
+          0.4791666666666667,
+          0.9567099567099567,
+          0.25,
+          0.6041666666666666,
+          1,
+          0.32142857142857145
+        ],
+        [
+          0.75,
+          0.7748917748917747,
+          0.35714285714285715,
+          1,
+          0.8181818181818181,
+          0.6428571428571429
+        ]
+      ],
+      "rawSize": [
+        12,
+        11.55,
+        7
+      ]
+    },
+    "window": {
+      "id": "window",
+      "name": "建築 — 窗",
+      "category": "建築",
+      "note": "",
+      "defaults": [
+        1.5,
+        0.3,
+        1.41,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0.03333333333333333,
+          0.007092198581560284,
+          0.16666666666666666,
+          0.1,
+          1,
+          0.8333333333333334
+        ],
+        [
+          0.9,
+          0.007092198581560284,
+          0.16666666666666666,
+          0.9666666666666667,
+          1,
+          0.8333333333333334
+        ],
+        [
+          0.03333333333333333,
+          0.007092198581560284,
+          0.16666666666666666,
+          0.9666666666666667,
+          0.07801418439716312,
+          0.8333333333333334
+        ],
+        [
+          0.03333333333333333,
+          0.9290780141843972,
+          0.16666666666666666,
+          0.9666666666666667,
+          1,
+          0.8333333333333334
+        ],
+        [
+          0.1,
+          0.07801418439716312,
+          0.45,
+          0.9,
+          0.9290780141843972,
+          0.5499999999999999
+        ],
+        [
+          0.26999999999999996,
+          0.07801418439716312,
+          0.48333333333333334,
+          0.30333333333333334,
+          0.9290780141843972,
+          0.65
+        ],
+        [
+          0.48333333333333334,
+          0.07801418439716312,
+          0.48333333333333334,
+          0.5166666666666667,
+          0.9290780141843972,
+          0.65
+        ],
+        [
+          0.6966666666666667,
+          0.07801418439716312,
+          0.48333333333333334,
+          0.73,
+          0.9290780141843972,
+          0.65
+        ],
+        [
+          0.1,
+          0.4858156028368794,
+          0.48333333333333334,
+          0.9,
+          0.5212765957446809,
+          0.65
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0425531914893617,
+          1
+        ]
+      ],
+      "rawSize": [
+        15,
+        14.1,
+        3
+      ]
+    },
+    "workbench_double": {
+      "id": "workbench_double",
+      "name": "加工／組裝工作台（雙人島式）",
+      "category": "加工／組裝工作台",
+      "note": "",
+      "defaults": [
+        3.2,
+        1.2,
+        1.3,
+        0,
+        2,
+        0.85
+      ],
+      "cubes": [
+        [
+          0,
+          0.6153846153846154,
+          0,
+          1,
+          0.6923076923076923,
+          1
+        ],
+        [
+          0.015625,
+          0,
+          0,
+          0.046875,
+          0.6153846153846154,
+          0.08333333333333333
+        ],
+        [
+          0.015625,
+          0,
+          0.9166666666666666,
+          0.046875,
+          0.6153846153846154,
+          1
+        ],
+        [
+          0.484375,
+          0,
+          0,
+          0.515625,
+          0.6153846153846154,
+          0.08333333333333333
+        ],
+        [
+          0.484375,
+          0,
+          0.9166666666666666,
+          0.515625,
+          0.6153846153846154,
+          1
+        ],
+        [
+          0.953125,
+          0,
+          0,
+          0.984375,
+          0.6153846153846154,
+          0.08333333333333333
+        ],
+        [
+          0.953125,
+          0,
+          0.9166666666666666,
+          0.984375,
+          0.6153846153846154,
+          1
+        ],
+        [
+          0.03125,
+          0.2076923076923077,
+          0.08333333333333333,
+          0.96875,
+          0.25384615384615383,
+          0.9166666666666666
+        ],
+        [
+          0,
+          0.6923076923076923,
+          0.4791666666666667,
+          1,
+          1,
+          0.5208333333333334
+        ],
+        [
+          0.125,
+          0.48846153846153845,
+          0.041666666666666664,
+          0.3125,
+          0.6807692307692308,
+          0.375
+        ],
+        [
+          0.125,
+          0.48846153846153845,
+          0.625,
+          0.3125,
+          0.6807692307692308,
+          0.9583333333333334
+        ],
+        [
+          0.6875,
+          0.48846153846153845,
+          0.041666666666666664,
+          0.875,
+          0.6807692307692308,
+          0.375
+        ],
+        [
+          0.6875,
+          0.48846153846153845,
+          0.625,
+          0.875,
+          0.6807692307692308,
+          0.9583333333333334
+        ],
+        [
+          0,
+          0.6076923076923078,
+          0,
+          1,
+          0.6538461538461539,
+          0.04999999999999997
+        ],
+        [
+          0,
+          0.6076923076923078,
+          0.9500000000000001,
+          1,
+          0.6538461538461539,
+          1
+        ]
+      ],
+      "rawSize": [
+        32,
+        13,
+        12
+      ]
+    },
+    "workbench_straight": {
+      "id": "workbench_straight",
+      "name": "加工／組裝工作台（直線台）",
+      "category": "加工／組裝工作台",
+      "note": "",
+      "defaults": [
+        2.4,
+        0.8,
+        1.2,
+        0,
+        2,
+        0.85
+      ],
+      "cubes": [
+        [
+          0,
+          0.6666666666666666,
+          0,
+          1,
+          0.75,
+          1
+        ],
+        [
+          0.020833333333333332,
+          0,
+          0,
+          0.0625,
+          0.6666666666666666,
+          0.125
+        ],
+        [
+          0.020833333333333332,
+          0,
+          0.875,
+          0.0625,
+          0.6666666666666666,
+          1
+        ],
+        [
+          0.9375,
+          0,
+          0,
+          0.9791666666666666,
+          0.6666666666666666,
+          0.125
+        ],
+        [
+          0.9375,
+          0,
+          0.875,
+          0.9791666666666666,
+          0.6666666666666666,
+          1
+        ],
+        [
+          0.041666666666666664,
+          0.225,
+          0.125,
+          0.9583333333333334,
+          0.27499999999999997,
+          0.875
+        ],
+        [
+          0,
+          0.75,
+          0,
+          1,
+          1,
+          0.0625
+        ],
+        [
+          0,
+          0.6583333333333333,
+          0.925,
+          1,
+          0.7083333333333334,
+          1
+        ],
+        [
+          0.08333333333333333,
+          0.5291666666666667,
+          0.1875,
+          0.3333333333333333,
+          0.7374999999999999,
+          0.8125
+        ],
+        [
+          0.6666666666666666,
+          0.5291666666666667,
+          0.1875,
+          0.9166666666666666,
+          0.7374999999999999,
+          0.8125
+        ]
+      ],
+      "rawSize": [
+        24,
+        12,
+        8
+      ]
+    },
+    "round_table": {
+      "id": "round_table",
+      "name": "圓桌",
+      "category": "咖啡廳",
+      "note": "LOCALPLAN 基本幾何元件",
+      "defaults": [
+        1.15,
+        1.15,
+        0.75,
+        0,
+        -1,
+        0.75
+      ],
+      "cubes": [
+        [
+          0.30017368652863663,
+          0.9,
+          0,
+          0.6998263134713634,
+          1,
+          0.08333333333333333
+        ],
+        [
+          0.16928108611692616,
+          0.9,
+          0.08333333333333333,
+          0.8307189138830738,
+          1,
+          0.16666666666666666
+        ],
+        [
+          0.09388356896629313,
+          0.9,
+          0.16666666666666666,
+          0.9061164310337069,
+          1,
+          0.25
+        ],
+        [
+          0.04547032855684524,
+          0.9,
+          0.25,
+          0.9545296714431548,
+          1,
+          0.3333333333333333
+        ],
+        [
+          0.015877081724072872,
+          0.9,
+          0.3333333333333333,
+          0.9841229182759271,
+          1,
+          0.4166666666666667
+        ],
+        [
+          0.0017391357041083855,
+          0.9,
+          0.4166666666666667,
+          0.9982608642958917,
+          1,
+          0.5
+        ],
+        [
+          0.0017391357041083855,
+          0.9,
+          0.5,
+          0.9982608642958917,
+          1,
+          0.5833333333333334
+        ],
+        [
+          0.015877081724072872,
+          0.9,
+          0.5833333333333334,
+          0.9841229182759271,
+          1,
+          0.6666666666666666
+        ],
+        [
+          0.04547032855684524,
+          0.9,
+          0.6666666666666666,
+          0.9545296714431548,
+          1,
+          0.75
+        ],
+        [
+          0.09388356896629313,
+          0.9,
+          0.75,
+          0.9061164310337069,
+          1,
+          0.8333333333333334
+        ],
+        [
+          0.16928108611692616,
+          0.9,
+          0.8333333333333334,
+          0.8307189138830738,
+          1,
+          0.9166666666666666
+        ],
+        [
+          0.30017368652863674,
+          0.9,
+          0.9166666666666666,
+          0.6998263134713633,
+          1,
+          1
+        ],
+        [
+          0.43,
+          0.06,
+          0.43,
+          0.57,
+          0.9,
+          0.57
+        ],
+        [
+          0.2,
+          0,
+          0.2,
+          0.8,
+          0.06,
+          0.8
+        ]
+      ],
+      "rawSize": [
+        1,
+        1,
+        1
+      ]
+    },
+    "cafe_stool": {
+      "id": "cafe_stool",
+      "name": "圓凳",
+      "category": "咖啡廳",
+      "note": "LOCALPLAN 基本幾何元件",
+      "defaults": [
+        0.45,
+        0.45,
+        0.48,
+        0,
+        -1,
+        0.48
+      ],
+      "cubes": [
+        [
+          0.25793854086203644,
+          0.83,
+          0,
+          0.7420614591379635,
+          1,
+          0.125
+        ],
+        [
+          0.1096876251001001,
+          0.83,
+          0.125,
+          0.8903123748998999,
+          1,
+          0.25
+        ],
+        [
+          0.036487594556521064,
+          0.83,
+          0.25,
+          0.9635124054434789,
+          1,
+          0.375
+        ],
+        [
+          0.003921629175389241,
+          0.83,
+          0.375,
+          0.9960783708246108,
+          1,
+          0.5
+        ],
+        [
+          0.003921629175389241,
+          0.83,
+          0.5,
+          0.9960783708246108,
+          1,
+          0.625
+        ],
+        [
+          0.036487594556521064,
+          0.83,
+          0.625,
+          0.9635124054434789,
+          1,
+          0.75
+        ],
+        [
+          0.1096876251001001,
+          0.83,
+          0.75,
+          0.8903123748998999,
+          1,
+          0.875
+        ],
+        [
+          0.25793854086203644,
+          0.83,
+          0.875,
+          0.7420614591379635,
+          1,
+          1
+        ],
+        [
+          0.15,
+          0,
+          0.15,
+          0.25,
+          0.83,
+          0.25
+        ],
+        [
+          0.75,
+          0,
+          0.15,
+          0.85,
+          0.83,
+          0.25
+        ],
+        [
+          0.15,
+          0,
+          0.75,
+          0.25,
+          0.83,
+          0.85
+        ],
+        [
+          0.75,
+          0,
+          0.75,
+          0.85,
+          0.83,
+          0.85
+        ]
+      ],
+      "rawSize": [
+        1,
+        1,
+        1
+      ]
+    },
+    "long_table": {
+      "id": "long_table",
+      "name": "長桌",
+      "category": "咖啡廳",
+      "note": "LOCALPLAN 基本幾何元件",
+      "defaults": [
+        1.05,
+        2.65,
+        0.75,
+        0,
+        -1,
+        0.75
+      ],
+      "cubes": [
+        [
+          0,
+          0.9,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0.06,
+          0,
+          0.04,
+          0.16,
+          0.9,
+          0.12
+        ],
+        [
+          0.84,
+          0,
+          0.04,
+          0.94,
+          0.9,
+          0.12
+        ],
+        [
+          0.06,
+          0,
+          0.88,
+          0.16,
+          0.9,
+          0.96
+        ],
+        [
+          0.84,
+          0,
+          0.88,
+          0.94,
+          0.9,
+          0.96
+        ]
+      ],
+      "rawSize": [
+        1,
+        1,
+        1
+      ]
+    },
+    "wall_desk": {
+      "id": "wall_desk",
+      "name": "靠窗桌",
+      "category": "咖啡廳",
+      "note": "LOCALPLAN 基本幾何元件",
+      "defaults": [
+        0.8,
+        0.65,
+        0.78,
+        0,
+        2,
+        0.78
+      ],
+      "cubes": [
+        [
+          0,
+          0.9,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0.05,
+          0,
+          0.05,
+          0.13,
+          0.9,
+          0.13
+        ],
+        [
+          0.87,
+          0,
+          0.05,
+          0.95,
+          0.9,
+          0.13
+        ],
+        [
+          0.05,
+          0,
+          0.87,
+          0.13,
+          0.9,
+          0.95
+        ],
+        [
+          0.87,
+          0,
+          0.87,
+          0.95,
+          0.9,
+          0.95
+        ]
+      ],
+      "rawSize": [
+        1,
+        1,
+        1
+      ]
+    },
+    "toilet_fixture": {
+      "id": "toilet_fixture",
+      "name": "馬桶",
+      "category": "咖啡廳",
+      "note": "LOCALPLAN 基本幾何元件",
+      "defaults": [
+        0.44,
+        0.7,
+        0.78,
+        0,
+        2,
+        0
+      ],
+      "cubes": [
+        [
+          0.08,
+          0.48,
+          0.01,
+          0.92,
+          1,
+          0.28
+        ],
+        [
+          0.19,
+          0,
+          0.21,
+          0.81,
+          0.33,
+          0.76
+        ],
+        [
+          0.07,
+          0.33,
+          0.2,
+          0.93,
+          0.56,
+          0.92
+        ],
+        [
+          0.2,
+          0.56,
+          0.29,
+          0.8,
+          0.59,
+          0.81
+        ]
+      ],
+      "rawSize": [
+        1,
+        1,
+        1
+      ]
+    },
+    "sink_counter": {
+      "id": "sink_counter",
+      "name": "洗手台",
+      "category": "咖啡廳",
+      "note": "LOCALPLAN 基本幾何元件",
+      "defaults": [
+        1.1,
+        0.6,
+        0.85,
+        0,
+        2,
+        0.85
+      ],
+      "cubes": [
+        [
+          0.06,
+          0,
+          0.1,
+          0.94,
+          0.83,
+          0.9
+        ],
+        [
+          0,
+          0.83,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0.16,
+          0.98,
+          0.24,
+          0.84,
+          1,
+          0.77
+        ],
+        [
+          0.45,
+          0.85,
+          0.1,
+          0.55,
+          1,
+          0.2
+        ]
+      ],
+      "rawSize": [
+        1,
+        1,
+        1
+      ]
+    },
+    "coffee_roaster": {
+      "id": "coffee_roaster",
+      "name": "烘豆機",
+      "category": "咖啡廳",
+      "note": "LOCALPLAN 基本幾何元件",
+      "defaults": [
+        1.4,
+        1.1,
+        1.7,
+        0,
+        2,
+        0.85
+      ],
+      "cubes": [
+        [
+          0.05,
+          0,
+          0.08,
+          0.95,
+          0.45,
+          0.92
+        ],
+        [
+          0.14,
+          0.45,
+          0.17,
+          0.86,
+          0.8,
+          0.83
+        ],
+        [
+          0.22,
+          0.8,
+          0.32,
+          0.78,
+          1,
+          0.68
+        ],
+        [
+          0.18,
+          0.5,
+          0.03,
+          0.82,
+          0.66,
+          0.2
+        ],
+        [
+          0.35,
+          0.8,
+          0.8,
+          0.65,
+          0.95,
+          0.98
+        ]
+      ],
+      "rawSize": [
+        1,
+        1,
+        1
+      ]
+    },
+    "campus_sofa": {
+      "id": "campus_sofa",
+      "name": "三人沙發（情境模型）",
+      "category": "咖啡廳",
+      "note": "LOCALPLAN 基本幾何重建；示意尺寸，非現場量測。",
+      "defaults": [
+        2.35,
+        0.9,
+        0.9,
+        0,
+        2,
+        0.45
+      ],
+      "rawSize": [
+        1,
+        1,
+        1
+      ],
+      "cubes": [
+        [
+          0.06,
+          0.12,
+          0.12,
+          0.94,
+          0.48,
+          0.96
+        ],
+        [
+          0.06,
+          0.48,
+          0.04,
+          0.94,
+          1,
+          0.18
+        ],
+        [
+          0,
+          0.2,
+          0.05,
+          0.09,
+          0.78,
+          1
+        ],
+        [
+          0.91,
+          0.2,
+          0.05,
+          1,
+          0.78,
+          1
+        ],
+        [
+          0.11,
+          0.48,
+          0.2,
+          0.36,
+          0.54,
+          0.94
+        ],
+        [
+          0.38,
+          0.48,
+          0.2,
+          0.63,
+          0.54,
+          0.94
+        ],
+        [
+          0.65,
+          0.48,
+          0.2,
+          0.89,
+          0.54,
+          0.94
+        ],
+        [
+          0.1,
+          0,
+          0.1,
+          0.19,
+          0.12,
+          0.22
+        ],
+        [
+          0.81,
+          0,
+          0.1,
+          0.9,
+          0.12,
+          0.22
+        ],
+        [
+          0.1,
+          0,
+          0.78,
+          0.19,
+          0.12,
+          0.9
+        ],
+        [
+          0.81,
+          0,
+          0.78,
+          0.9,
+          0.12,
+          0.9
+        ]
+      ]
+    },
+    "campus_pastry": {
+      "id": "campus_pastry",
+      "name": "糕點展示櫃（情境模型）",
+      "category": "咖啡廳",
+      "note": "LOCALPLAN 基本幾何重建；示意尺寸，非現場量測。",
+      "defaults": [
+        1.2,
+        0.85,
+        1.15,
+        0,
+        0,
+        0.85
+      ],
+      "rawSize": [
+        1,
+        1,
+        1
+      ],
+      "cubes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.55,
+          1
+        ],
+        [
+          0,
+          0.55,
+          0,
+          0.04,
+          1,
+          1
+        ],
+        [
+          0.96,
+          0.55,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0.96,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0.55,
+          0,
+          1,
+          0.59,
+          1
+        ],
+        [
+          0.04,
+          0.74,
+          0.1,
+          0.96,
+          0.77,
+          0.9
+        ]
+      ]
+    }
+  },
+  "view": "plan",
+  "source": "本研究參考原稿文獻[4]公開照片及原情境圖，以LOCALPLAN建立假設尺度與活動位置。非實測；活動頻率未知。"
+}
