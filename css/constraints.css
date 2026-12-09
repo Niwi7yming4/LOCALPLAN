@@ -1,0 +1,19 @@
+/* LOCALPLAN © 2026 project team. All rights reserved. */
+.constraint-panel{margin:14px 0;padding:12px;border:1px solid #74a7ae;border-radius:8px;background:color-mix(in srgb,var(--panel) 94%,#167b8b 6%)}
+.constraint-panel h3{margin:0 0 6px;font-size:15px}
+.con-help{font-size:12px;line-height:1.55;margin:6px 0 10px;color:var(--muted)}
+.con-locks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.con-locks label{display:flex;gap:5px;align-items:center;font-size:12px}
+.con-locks input{width:auto;accent-color:#167b8b}
+.constraint-panel details>summary{cursor:pointer;font-size:13px;font-weight:600;padding:6px 0}
+.constraint-panel details>label{margin:8px 0}
+.constraint-panel details>.fieldgrid{margin-top:10px}
+.con-status{font-size:12px;line-height:1.5;color:#176979;min-height:18px;margin:8px 0 0}
+.con-handle{cursor:grab;touch-action:none}
+.con-handle:active{cursor:grabbing}
+.con-handle.locked{cursor:not-allowed}
+.con-dimension{cursor:pointer}
+.con-dimension:focus{outline:none;filter:drop-shadow(0 0 2px #167b8b)}
+#constraintOverlay{font-family:inherit}
+.dark .con-status{color:#88ced7}
+@media(max-width:760px){.con-handle{stroke-width:2.5}.constraint-panel{padding:10px}}

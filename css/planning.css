@@ -1,0 +1,42 @@
+/* LOCALPLAN © 2026 project team. All rights reserved. */
+#planningPanel {font-size:14px;line-height:1.65}
+#planningPanel .planning-intro {margin-top:0;color:var(--ink)}
+.planning-steps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:14px 14px 14px 30px;margin:12px 0 18px;border:1px solid var(--line);background:var(--bg)}
+.planning-steps li {padding-left:2px}
+.planning-steps b,.planning-steps span {display:block}
+.planning-steps span {font-size:12px;color:var(--muted)}
+.planning-tabs {display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.planning-tabs button {flex:1;border-bottom:0;font-weight:600}
+.planning-tabs [aria-selected=true] {color:var(--bg);background:var(--ink);border-color:var(--ink)}
+#planningPanel [role=tabpanel][hidden] {display:none}
+.planning-scene {padding:10px 12px;background:var(--bg);border-left:3px solid var(--ink);display:grid;gap:3px;overflow-wrap:anywhere}
+.planning-context-fields {display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+#planningPanel label {font-size:14px;font-weight:600}
+#planningPanel textarea {display:block;width:100%;resize:vertical;min-height:80px;padding:9px 10px;font:400 14px/1.5 system-ui,'Noto Sans TC',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);margin-top:5px}
+#planningPanel textarea:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+#planningPanel [role=status]:empty {display:none}
+#planningPanel [role=status] {margin:8px 0;color:var(--ink)}
+.planning-method,.planning-matrix {border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+.planning-method summary,.planning-matrix summary {cursor:pointer;font-weight:600;min-height:36px}
+#planningPanel .muted {font-size:12px;line-height:1.7}
+.planning-rel-key {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 18px}
+.planning-rel-key span {border:1px solid var(--line);padding:6px 9px;background:var(--bg)}
+.planning-rel-key b {display:inline-block;min-width:1.5em}
+.planning-table-wrap {overflow-x:auto;max-width:100%}
+#planningPanel table {font-size:13px;line-height:1.6;margin:8px 0}
+#planningPanel caption {text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px}
+#planningPanel th {font-weight:600;background:var(--bg)}
+#planningPanel td,#planningPanel th {padding:9px 7px;overflow-wrap:anywhere}
+#planningPanel .planning-row-actions {white-space:nowrap;min-width:106px}
+.planning-row-actions button {font-size:12px;min-height:36px;padding:4px 7px;margin:0 3px 4px 0}
+.planning-rel-editor {border:1px solid var(--line);padding:12px 14px;margin-top:14px}
+.planning-rel-editor h3 {font-size:15px;margin:0 0 8px}
+.planning-rel-fields {display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.planning-rel-fields select {font-weight:400}
+.planning-empty {padding:12px;background:var(--bg);border:1px dashed var(--line)}
+.planning-metrics {display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.planning-metrics>div {padding:10px 12px;border:1px solid var(--line);display:grid;background:var(--bg)}
+.planning-metrics span {font-size:12px;color:var(--muted)}
+.planning-metrics b {font-size:19px;font-variant-numeric:tabular-nums}
+.planning-matrix td,.planning-matrix th {min-width:78px;text-align:center!important}
+@media(max-width:640px){.planning-steps{grid-template-columns:1fr 1fr}.planning-context-fields{grid-template-columns:1fr}.planning-tabs button{font-size:12px;padding:7px 5px}.planning-rel-key{grid-template-columns:1fr 1fr}.planning-rel-fields{grid-template-columns:1fr}.planning-metrics{grid-template-columns:1fr 1fr}.planning-metrics>div:first-child{grid-column:1/-1}#planningPanel .planning-row-actions{white-space:normal;min-width:56px}}
