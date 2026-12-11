@@ -5,38 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, noarchive">
   <title>LOCALPLAN Lab｜操作體驗實驗</title>
-  <link rel="stylesheet" href="/experiment/style.css?v=0411">
-  <link rel="stylesheet" href="/experiment/study-full.css?v=0411">
+  <link rel="stylesheet" href="/experiment/style.css?v=0412">
+  <link rel="stylesheet" href="/experiment/study-full.css?v=0412">
   <script>window.LOCALPLAN_LAB_SUBMIT_PATH = "/api/submit"; // 同源接收端點，未部署時自動提供離線下載</script>
-  <script defer src="/experiment/lpx-codec.js?v=0411"></script>
-  <script defer src="/experiment/study-full.js?v=0411"></script>
+  <script defer src="/experiment/lpx-codec.js?v=0412"></script>
+  <script defer src="/experiment/study-full.js?v=0412"></script>
 </head>
 <body>
 <div class="app-shell">
   <header class="app-header">
-    <div class="identity"><div class="logo-mark">L<span>↗</span></div><div><strong>LOCALPLAN <em>LAB</em></strong><span>操作體驗研究 · v0.4.1 完整版</span></div></div>
-    <div class="progress" aria-label="實驗進度"><span data-step="tutorial">引導教學</span><span data-step="practice">自由探索</span><span data-step="task">指定任務</span><span data-step="survey">使用性問卷</span><span data-step="finish">完成</span></div>
-    <div class="privacy">只有你同意後才會傳送實驗紀錄</div>
+    <div class="identity"><div class="logo-mark">L<span>↗</span></div><div><strong>LOCALPLAN <em>LAB</em></strong><span>操作體驗</span></div></div>
+    <div class="progress" aria-label="實驗進度"><span data-step="tutorial">教學</span><span data-step="practice">自由試用</span><span data-step="task">小任務</span><span data-step="survey">問卷</span><span data-step="finish">完成</span></div>
   </header>
   <main class="main-layout">
     <section class="intro-page" id="welcomePage">
-      <p class="eyebrow">LOCALPLAN / HUMAN FACTORS</p>
-      <h1>用真正的工具<br>試試空間規劃。</h1>
-      <p class="lead">你不需要學過設施規劃。先在完整的 LOCALPLAN 介面中熟悉基本操作，再自由探索所有功能、完成一項指定任務，最後回答十個使用性感受問題。</p>
-      <div class="intro-meta"><div><strong>引導＋自由探索</strong><small>先學基本操作，再自行嘗試</small></div><div><strong>單次任務與問卷</strong><small>只有一次正式任務與 SUS 十題</small></div><div><strong>自行決定是否提交</strong><small>不願意提供也能完成體驗</small></div></div>
-      <label class="field-label" for="nickname">暱稱（選填，可重複）</label>
+      <p class="eyebrow">LOCALPLAN LAB</p>
+      <h1>來試試 LOCALPLAN。</h1>
+      <p class="lead">先熟悉操作、自由試用，再完成一項小任務和十題問卷。</p>
+      <label class="field-label" for="nickname">暱稱（可不填）</label>
       <input id="nickname" maxlength="32" autocomplete="off" placeholder="例如：小明、匿名">
-      <p class="fineprint">本頁會記錄實驗內的點擊、圖形變化及問卷答案，不記錄其他網站活動；暱稱可留空。只有在實驗結束後按「同意並提交」，才會嘗試傳送實驗紀錄；也可選擇不提供。</p>
+      <p class="fineprint">會記錄這次的操作和問卷，結束時由你決定是否提交。</p>
+      <details class="privacy-details"><summary>資料怎麼使用？</summary><p>紀錄包含操作時間、點擊、配置修改、問卷答案及選填意見。只有你在最後按「同意並提交」才會上傳給研究團隊；選擇不提供則不傳送。</p></details>
       <button id="beginBtn" class="button solid large" disabled>開始體驗 <span aria-hidden="true">→</span></button>
     </section>
 
     <section id="studioPage" class="studio-page full-studio" hidden>
       <aside class="mission-rail full-mission">
         <div class="step-label" id="phaseTag">引導教學</div>
-        <h2 id="phaseTitle">用真正的 LOCALPLAN 試操作</h2>
+        <h2 id="phaseTitle">跟著試三個動作</h2>
         <p class="mission-desc" id="phaseDesc"></p>
         <div class="learning-banner" id="learningBanner"><strong id="learningHeadline"></strong><p id="learningDescription"></p></div>
-        <div class="practice-guide" id="practiceGuide" hidden><strong>全部功能都可以操作</strong><p>除了移動設備，你也可以試高度、約束、淨空、2D／2.5D／3D、物流關係、方案比較及其他工具。不需要全部試過，更沒有標準答案。</p><small id="practiceTimer">自由探索 0 秒</small></div>
+        <div class="practice-guide" id="practiceGuide" hidden><small id="practiceTimer">已試用 0 秒</small></div>
         <div class="instructions" id="instructionList"></div>
         <div class="subtle-panel" id="taskStatus" role="status" hidden></div>
         <div class="rail-actions">
@@ -50,24 +49,24 @@
       </aside>
       <section class="full-frame-wrap" aria-label="正式 LOCALPLAN 功能介面">
         <div class="full-frame-bar"><span id="fullConnection">正在開啟完整版 LOCALPLAN…</span><span id="timeReadout">正式任務尚未開始</span></div>
-        <iframe id="fullAppFrame" src="/experiment/full-app.html?v=0411" title="完整版 LOCALPLAN 設施規劃工具" allow="clipboard-write" loading="eager"></iframe>
-        <p class="frame-note">這裡是真正的 LOCALPLAN 功能介面，不是縮減版畫布。研究只記錄本次實驗中的操作，不會自動提交資料。</p>
+        <iframe id="fullAppFrame" src="/experiment/full-app.html?v=0412" title="完整版 LOCALPLAN 設施規劃工具" allow="clipboard-write" loading="eager"></iframe>
+        <p class="frame-note">右側工具可自由操作。</p>
       </section>
     </section>
 
     <section id="surveyPage" class="survey-page" hidden>
-      <div class="survey-intro"><p class="eyebrow">SYSTEM USABILITY SCALE · SUS</p><h1>剛剛操作起來如何？</h1><p>這十題沒有標準答案，只要依剛才的感受選擇同意程度。1 是非常不同意，5 是非常同意。</p><div class="survey-status" id="surveyStatus">已回答 0 / 10 題</div></div>
+      <div class="survey-intro"><p class="eyebrow">使用性問卷 · SUS</p><h1>操作感覺如何？</h1><p>依照剛才的感受作答。1 非常不同意，5 非常同意。</p><div class="survey-status" id="surveyStatus">已回答 0 / 10 題</div></div>
       <form id="susForm" class="sus-form" novalidate><div id="susItems"></div><div class="open-feedback"><label for="feedback">哪個地方讓你不知道下一步怎麼做？（選填）</label><textarea id="feedback" rows="3" maxlength="500" placeholder="可以留白"></textarea></div><div id="surveyError" class="survey-error" role="alert" hidden>請先完成全部十題。</div><button class="button solid large" type="submit">完成問卷 <span aria-hidden="true">→</span></button></form>
     </section>
 
     <section id="finishPage" class="finish-page" hidden>
-      <div class="finish-icon" aria-hidden="true">✓</div><p class="eyebrow">SESSION COMPLETE</p><h1>體驗結束，謝謝你。</h1><p>這次的實際工具操作紀錄和問卷答案已整理好，現在由你決定是否提供給研究團隊。</p>
-      <div class="result-consent"><strong>願意提供這份實驗紀錄嗎？</strong><p id="submitExplanation">選擇「同意並提交」後，系統會嘗試直接傳送到研究團隊的私人收件區；若尚未設定接收服務，仍可自行下載 LPX 檔。不同意則不傳送、不下載。</p><div class="consent-actions"><button id="shareYes" class="button solid">同意並提交</button><button id="shareNo" class="button">不提供，結束</button></div><p id="submissionStatus" class="submission-status" role="status" aria-live="polite"></p></div>
-      <div id="downloadPanel" class="download-panel" hidden><div class="file-preview"><div class="file-symbol">LPX</div><div><strong id="fileName">實驗_20261211_105023.lpx</strong><small>研究紀錄 · 自訂 LPX 封裝格式</small></div></div><button id="downloadBtn" class="button solid large">下載結果檔案 ↓</button><p id="downloadMessage" class="fineprint">備援下載。若線上提交未成功，可將 LPX 檔交給研究人員。</p></div>
-      <div id="noSharePanel" class="no-share" hidden>已選擇不提供。資料不會自動上傳，也不會另外存到本機。你可以直接關閉這個頁面。</div>
+      <div class="finish-icon" aria-hidden="true">✓</div><p class="eyebrow">SESSION COMPLETE</p><h1>完成，謝謝你！</h1>
+      <div class="result-consent"><strong>願意提供這次的結果嗎？</strong><p id="submitExplanation">只有同意後才會上傳；也可以下載備份。</p><div class="consent-actions"><button id="shareYes" class="button solid">同意並提交</button><button id="shareNo" class="button">不提供，結束</button></div><p id="submissionStatus" class="submission-status" role="status" aria-live="polite"></p></div>
+      <div id="downloadPanel" class="download-panel" hidden><div class="file-preview"><div class="file-symbol">LPX</div><div><strong id="fileName">實驗_20261211_105023.lpx</strong><small>實驗結果檔</small></div></div><button id="downloadBtn" class="button solid large">下載結果檔案 ↓</button><p id="downloadMessage" class="fineprint">提交失敗時，可下載檔案交給研究人員。</p></div>
+      <div id="noSharePanel" class="no-share" hidden>已結束，沒有傳送資料。</div>
     </section>
   </main>
-  <footer class="app-footer"><span>LOCALPLAN Lab · 實驗資料在同意後才可能傳送</span><span>© LOCALPLAN Project Team</span></footer>
+  <footer class="app-footer"><span>LOCALPLAN LAB</span><span>© LOCALPLAN Project Team</span></footer>
 </div>
 <div class="modal-backdrop" id="modalBackdrop" hidden><section class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button id="modalClose" class="close-square" aria-label="關閉對話框">×</button><h2 id="dialogTitle">提醒</h2><p id="dialogText"></p><button id="dialogOkay" class="button solid">了解</button></section></div>
 <script>

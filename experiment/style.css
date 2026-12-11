@@ -15,3 +15,21 @@
 .submission-status{font-size:13px;line-height:1.8;color:#375f53;margin:14px 0 0;white-space:normal;overflow-wrap:anywhere}
 .consent-actions[hidden]{display:none!important}
 @media(max-width:880px){.learning-banner,.practice-guide{margin-top:8px}.mission-rail{overflow:visible}}
+
+/* Lab copy-light layout — keep full functionality and informed consent. */
+.intro-page{width:min(100% - 36px,660px);padding:54px 0 70px}
+.intro-page h1{margin-bottom:16px}
+.intro-page .lead{max-width:550px;line-height:1.65;margin-bottom:28px}
+.intro-page .fineprint{margin:13px 0 4px;line-height:1.6}
+.privacy-details{max-width:570px;margin:4px 0 26px;font-size:12px;color:#606060}
+.privacy-details summary{cursor:pointer;width:max-content;padding:7px 0;text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:3px}
+.privacy-details p{padding:9px 12px;margin:4px 0 0;background:#fff;border:1px solid var(--line);border-radius:5px;line-height:1.7}
+.privacy-details summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.full-mission .learning-banner{padding:10px 12px}
+.full-mission .instruction{line-height:1.35;align-items:center}
+.full-mission .instructions{gap:6px;margin-top:10px;padding-top:10px}
+.full-mission .practice-guide{padding:8px 12px}
+.full-mission .practice-guide small{font-weight:500}
+.frame-note{font-size:11px}
+@media(max-width:550px){.intro-page{padding:33px 0 54px}.intro-page h1{font-size:34px;margin-bottom:12px}.intro-page .lead{font-size:15px;margin-bottom:22px}.intro-page .eyebrow{margin-bottom:12px}.app-header{padding:10px 14px}.progress{gap:3px}.progress span{padding:4px 3px}.full-mission{padding:12px 15px}.full-mission .rail-actions{padding-top:12px}.full-mission .mission-desc{line-height:1.6}}
+.progress span.current{border-color:#252525;color:#111;font-weight:700}

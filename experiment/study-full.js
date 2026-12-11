@@ -17,9 +17,9 @@
     '我需要先學很多東西，才能開始使用這個系統。'
   ];
   const guide=[
-    {title:'選取 CNC 1',body:'在右側正式工具的工廠畫布上，點選標示為「CNC 1」的設備。',test:s=>s?.selected==='u2'},
-    {title:'試著修改設備高度',body:'選取 CNC 1 後，在右側設備屬性找「高 m」，將數值改成另一個高度。',test:s=>{const a=s?.units?.find(x=>x.id==='u2');return !!a&&Math.abs(a.h-(state.tutorialOriginalHeight||0))>.09}},
-    {title:'切換 3D 視角',body:'按工具上方的「3D」切換視角，確認高度差異。',test:s=>!!s?.seen3D}
+    {title:'選取 CNC 1',body:'在畫布中點選 CNC 1。',test:s=>s?.selected==='u2'},
+    {title:'修改高度',body:'在設備屬性中找到「高 m」，改成其他數值。',test:s=>{const a=s?.units?.find(x=>x.id==='u2');return !!a&&Math.abs(a.h-(state.tutorialOriginalHeight||0))>.09}},
+    {title:'切換 3D',body:'按上方的「3D」看看。',test:s=>!!s?.seen3D}
   ];
   const now=()=>performance.now();
   const clone=x=>JSON.parse(JSON.stringify(x));
@@ -51,7 +51,7 @@
     if(location.protocol!=='file:'&&ev.origin!==location.origin)return;
     const msg=ev.data;if(!msg||msg.channel!==CHANNEL)return;
     if(msg.kind==='ready'){
-      state.ready=true;$('fullConnection').textContent='已連接完整版 LOCALPLAN（含 2D／3D、約束、淨空、REL 等功能）';$('fullConnection').classList.add('is-ready');$('beginBtn').disabled=false;
+      state.ready=true;$('fullConnection').textContent='LOCALPLAN 已載入';$('fullConnection').classList.add('is-ready');$('beginBtn').disabled=false;
       return;
     }
     if(msg.kind==='bridge-error'){$('fullConnection').textContent='工具回報：'+msg.message;return;}
@@ -98,13 +98,12 @@
     guide.forEach((step,i)=>{
       const d=document.createElement('div');d.className='instruction'+(i<state.tutorialStep?' complete':'');
       const mark=document.createElement('span');mark.className='number';mark.textContent=i<state.tutorialStep?'✓':String(i+1);
-      const t=document.createElement('div');t.innerHTML='<strong></strong><p></p>';
+      const t=document.createElement('div');t.innerHTML='<strong></strong>';
       t.querySelector('strong').textContent=step.title;
-      t.querySelector('p').textContent=step.body;
       d.append(mark,t);root.append(d);
     });
-    $('learningHeadline').textContent=state.tutorialStep>=guide.length?'你已完成教學，可繼續自由探索。':'教學 '+(state.tutorialStep+1)+' / '+guide.length+'：'+guide[state.tutorialStep].title;
-    $('learningDescription').textContent=state.tutorialStep>=guide.length?'教學不計成績，也可以直接開始自由探索。':guide[state.tutorialStep].body;
+    $('learningHeadline').textContent=state.tutorialStep>=guide.length?'教學完成':'第 '+(state.tutorialStep+1)+' 步 / '+guide.length;
+    $('learningDescription').textContent=state.tutorialStep>=guide.length?'可以開始自由試用。':guide[state.tutorialStep].body;
   }
   const taskChecks=s=>{
     const pick=s?.units?.find(u=>u.id==='cafe_pickup');
@@ -117,19 +116,20 @@
   function renderChecks(){
     if(state.stage!=='task')return;
     const checks=taskChecks(state.lastSnapshot),root=$('instructionList');root.replaceChildren();
-    for(const c of checks){const d=document.createElement('div');d.className='instruction'+(c.ok?' complete':'');d.innerHTML='<span class="number"></span><div><strong></strong></div>';
+    for(const c of checks.filter(c=>c.label!=='使用開店試排原案')){const d=document.createElement('div');d.className='instruction'+(c.ok?' complete':'');d.innerHTML='<span class="number"></span><div><strong></strong></div>';
       d.querySelector('.number').textContent=c.ok?'✓':'○';d.querySelector('strong').textContent=c.label;root.append(d)}
   }
   function renderStudio(){
     const phase=state.stage,tut=phase==='tutorial',practice=phase==='practice',task=phase==='task';
     if(!tut&&!practice&&!task)return;
-    $('phaseTag').textContent=tut?'引導教學｜不計分':practice?'自由探索｜不限時間':'正式任務｜計時中';
-    $('phaseTitle').textContent=tut?'先認識真正的操作方式':practice?'想試什麼都可以':'調整咖啡店的取餐架';
-    $('phaseDesc').textContent=tut?'只教三個基本動作。旁邊是完整版 LOCALPLAN，其餘功能也都可以自由嘗試。':practice?'完全不限制功能與順序。想試多久都可以，準備好再進入指定任務。':'使用完整 LOCALPLAN 介面，在八席咖啡店的原案中，把「取餐架」高度改成 1.8 m，至少切換 3D 看一次。其他功能一律保留，可自行選擇操作方式。';
+    $('phaseTag').textContent=tut?'教學':practice?'自由試用':'小任務 · 計時中';
+    $('phaseTitle').textContent=tut?'跟著做三個動作':practice?'隨意試試看':'調整取餐架';
+    $('phaseDesc').hidden=tut;
+    $('phaseDesc').textContent=tut?'':practice?'不限時間，想試什麼都可以。':'把取餐架調成 1.8 m 高，再切到 3D 看看。';
     $('learningBanner').hidden=!tut;$('practiceGuide').hidden=!practice;
     $('skipTutorialBtn').hidden=!tut;$('resetPracticeBtn').hidden=!practice;$('hintTaskBtn').hidden=!task;$('skipTaskBtn').hidden=!task;
     $('nextStageBtn').textContent=tut?'進入自由探索 →':practice?'開始正式任務 →':'檢查成果 →';
-    $('railHint').textContent=tut?'教學操作與正式任務分開記錄。':practice?'沒有必做步驟，正式任務會載入相同的初始案例。':'如無法完成，也可以提交問卷；不會將未完成記成成功。';
+    $('railHint').textContent=tut?'不計入任務時間。':practice?'準備好了再開始任務。':'做不到也可以繼續問卷。';
     $('taskStatus').hidden=true;
     if(tut)renderGuide();else if(task)renderChecks();else $('instructionList').replaceChildren();
   }
@@ -179,7 +179,7 @@
       const fieldset=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q;fieldset.append(legend);
       const opts=document.createElement('div');opts.className='rating-grid';
       for(let n=1;n<=5;n++){const label=document.createElement('label');label.className='rating-option';const inp=document.createElement('input');inp.type='radio';inp.name='q'+i;inp.value=String(n);
-        inp.addEventListener('change',()=>{state.answers[i]=n;log('sus_answer',{item:i+1,value:n});$('surveyStatus').textContent='已回答 '+state.answers.filter(v=>v!==null).length+' / 10 題';$('surveyError').hidden=true});
+        inp.addEventListener('change',()=>{state.answers[i]=n;log('sus_answer',{item:i+1,value:n});$('surveyStatus').textContent='已答 '+state.answers.filter(v=>v!==null).length+' / 10 題';$('surveyError').hidden=true});
         const badge=document.createElement('span');badge.textContent=String(n);label.append(inp,badge);opts.append(label)}
       fieldset.append(opts);const ends=document.createElement('div');ends.className='rating-endpoints';ends.innerHTML='<span>非常不同意</span><span>非常同意</span>';fieldset.append(ends);div.append(fieldset);root.append(div);
     });
@@ -207,29 +207,29 @@
   async function download(){if(!state.shared)return;try{
     log('export_requested',{kind:'lpx'});const blob=await window.LPXCodec.encode(payload());
     const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=state.downloadName;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),8000);
-    $('downloadMessage').textContent='已啟動下載；如果沒有完成線上上傳，請把 LPX 檔交給研究人員。';
+    $('downloadMessage').textContent='檔案已開始下載。';
   }catch(e){$('downloadMessage').textContent='下載失敗：'+e.message}}
   async function checkServer(){
     if(!['http:','https:'].includes(location.protocol)){state.serverChecked=true;return}
     try{const r=await fetch('/api/status',{headers:{Accept:'application/json'},cache:'no-store'});const d=r.ok?await r.json():null;state.serverReady=Boolean(d?.ready)}catch(_){}state.serverChecked=true;
   }
   async function upload(){
-    const msg=$('submissionStatus');if(!state.serverReady){msg.textContent='目前尚未啟用雲端收件，請下載 LPX 並提供給研究者。';return}
+    const msg=$('submissionStatus');if(!state.serverReady){msg.textContent='暫時無法線上提交，請下載 LPX 備份。';return}
     msg.textContent='正在傳送實驗紀錄…';
     try{const blob=await window.LPXCodec.encode(payload());if(blob.size>512000)throw Error('紀錄超過 512 KB 上傳限制');
       const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),15000);
       let r;try{r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-LPX-Name':encodeURIComponent(state.downloadName)},body:blob,signal:ac.signal})}finally{clearTimeout(timer)}
       const d=await r.json().catch(()=>({}));if(!r.ok||d.ok!==true)throw Error(d.message||'伺服器未確認收件');
-      state.uploadReceipt=String(d.receipt||'');log('submission_confirmed',{receipt:state.uploadReceipt});msg.textContent='已成功提交，收件編號：'+state.uploadReceipt+'。可選擇下載作為備份。';
-    }catch(e){log('submission_failed',{reason:String(e?.message||e)});msg.textContent='未成功繳交：'+String(e?.message||e)+'。請下載 LPX 備援。';}
+      state.uploadReceipt=String(d.receipt||'');log('submission_confirmed',{receipt:state.uploadReceipt});msg.textContent='提交成功！收件編號：'+state.uploadReceipt;
+    }catch(e){log('submission_failed',{reason:String(e?.message||e)});msg.textContent='提交未成功，請下載 LPX 備份。';}
   }
   async function consent(agreed){if(state.shared!==null)return;state.shared=agreed;log('submission_choice',{agreed});
     document.querySelector('.consent-actions').hidden=true;$('downloadPanel').hidden=!agreed;$('noSharePanel').hidden=agreed;
-    if(agreed)await upload();else $('submissionStatus').textContent='未上傳任何資料。';
+    if(agreed)await upload();else $('submissionStatus').textContent='未傳送資料。';
   }
   function clock(){
     if(state.stage==='task'&&state.taskStarted!==null)$('timeReadout').textContent='正式操作 '+((since()-state.taskStarted)/1000).toFixed(1)+' 秒';
-    if(state.stage==='practice'&&state.practiceStarted!==null)$('practiceTimer').textContent='自由探索 '+Math.floor((since()-state.practiceStarted)/1000)+' 秒（不限時間）';
+    if(state.stage==='practice'&&state.practiceStarted!==null)$('practiceTimer').textContent='已試用 '+Math.floor((since()-state.practiceStarted)/1000)+' 秒';
   }
   function setup(){
     window.addEventListener('message',onFrameMessage);
