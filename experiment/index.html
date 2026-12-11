@@ -14,7 +14,7 @@
 <body>
 <div class="app-shell">
   <header class="app-header">
-    <div class="identity"><div class="logo-mark">L<span>↗</span></div><div><strong>LOCALPLAN <em>LAB</em></strong><span>操作體驗研究 · v0.4 完整版</span></div></div>
+    <div class="identity"><div class="logo-mark">L<span>↗</span></div><div><strong>LOCALPLAN <em>LAB</em></strong><span>操作體驗研究 · v0.4.1 完整版</span></div></div>
     <div class="progress" aria-label="實驗進度"><span data-step="tutorial">引導教學</span><span data-step="practice">自由探索</span><span data-step="task">指定任務</span><span data-step="survey">使用性問卷</span><span data-step="finish">完成</span></div>
     <div class="privacy">只有你同意後才會傳送實驗紀錄</div>
   </header>
@@ -27,7 +27,7 @@
       <label class="field-label" for="nickname">暱稱（選填，可重複）</label>
       <input id="nickname" maxlength="32" autocomplete="off" placeholder="例如：小明、匿名">
       <p class="fineprint">本頁會記錄實驗內的點擊、圖形變化及問卷答案，不記錄其他網站活動；暱稱可留空。只有在實驗結束後按「同意並提交」，才會嘗試傳送實驗紀錄；也可選擇不提供。</p>
-      <button id="beginBtn" class="button solid large">開始體驗 <span aria-hidden="true">→</span></button>
+      <button id="beginBtn" class="button solid large" disabled>開始體驗 <span aria-hidden="true">→</span></button>
     </section>
 
     <section id="studioPage" class="studio-page full-studio" hidden>
@@ -70,5 +70,18 @@
   <footer class="app-footer"><span>LOCALPLAN Lab · 實驗資料在同意後才可能傳送</span><span>© LOCALPLAN Project Team</span></footer>
 </div>
 <div class="modal-backdrop" id="modalBackdrop" hidden><section class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button id="modalClose" class="close-square" aria-label="關閉對話框">×</button><h2 id="dialogTitle">提醒</h2><p id="dialogText"></p><button id="dialogOkay" class="button solid">了解</button></section></div>
+<script>
+window.addEventListener('load',()=>{
+  const header=document.querySelector('.app-header');
+  const cssReady=header&&getComputedStyle(header).display==='flex';
+  const jsReady=Boolean(window.LOCALPLAN_LAB_QA);
+  if(cssReady&&jsReady)return;
+  const msg=document.createElement('div');
+  msg.setAttribute('role','alert');
+  msg.style.cssText='position:sticky;top:0;z-index:9999;background:#fff0f1;border-bottom:3px solid #cc2936;color:#861a26;padding:14px 18px;font:600 14px/1.6 system-ui';
+  msg.textContent='實驗頁載入不完整，請重新整理，或使用 /experiment/index.html 網址開啟。';
+  document.body.prepend(msg);
+});
+</script>
 </body>
 </html>
