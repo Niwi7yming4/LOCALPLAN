@@ -1,0 +1,16 @@
+/* Study-only frame and guidance; original application UI remains editable and fully functional. */
+.full-studio{display:grid;grid-template-columns: minmax(240px,270px) minmax(0,1fr);min-height:620px;height:min(100%,calc(100dvh - 135px));}
+.full-studio[hidden]{display:none!important}
+.full-mission{overflow-y:auto;max-height:100%}
+.full-frame-wrap{min-width:0;min-height:0;display:flex;flex-direction:column;background:#fff}
+.full-frame-bar{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:8px 16px;background:#f7f7f6;border-bottom:1px solid #dedede;color:#4a4a4a;font-size:12px}
+.full-frame-wrap iframe{width:100%;border:0;background:#fff;flex:1;min-height:560px;display:block}
+.frame-note{margin:0;border-top:1px solid #ddd;color:#666;font-size:11px;padding:5px 13px;background:#fafafa}
+.full-mission .instructions{display:grid;grid-template-columns:1fr;gap:7px}
+.full-mission .rail-actions{display:flex;flex-direction:column;align-items:stretch}
+.full-mission .rail-actions button{width:100%}
+.full-mission .learning-banner{margin-top:8px}
+.full-mission .mission-desc{line-height:1.8}
+#fullConnection.is-ready{color:#356653;font-weight:700}
+@media(max-width:920px){.full-studio{display:flex;flex-direction:column;height:auto;min-height:0}.full-mission{max-height:none;padding:17px;overflow:visible}.full-mission .rail-actions{flex-direction:row;flex-wrap:wrap}.full-mission .rail-actions button{width:auto}.full-frame-wrap iframe{height:76dvh;min-height:550px;flex:auto}.full-frame-wrap{min-height:550px}.full-mission .instructions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.full-mission .instructions{grid-template-columns:1fr}.full-mission .rail-actions{flex-direction:column}.full-mission .rail-actions button{width:100%}.full-frame-wrap iframe{height:83dvh;min-height:600px}.full-frame-bar{font-size:11px;padding:8px 9px}.frame-note{font-size:10px}}

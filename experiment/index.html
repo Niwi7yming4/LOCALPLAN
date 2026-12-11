@@ -6,22 +6,23 @@
   <meta name="robots" content="noindex, noarchive">
   <title>LOCALPLAN Lab｜操作體驗實驗</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./study-full.css">
   <script>window.LOCALPLAN_LAB_SUBMIT_PATH = "/api/submit"; // 同源接收端點，未部署時自動提供離線下載</script>
   <script defer src="./lpx-codec.js"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./study-full.js"></script>
 </head>
 <body>
 <div class="app-shell">
   <header class="app-header">
-    <div class="identity"><div class="logo-mark">L<span>↗</span></div><div><strong>LOCALPLAN <em>LAB</em></strong><span>操作體驗研究 · v0.3</span></div></div>
+    <div class="identity"><div class="logo-mark">L<span>↗</span></div><div><strong>LOCALPLAN <em>LAB</em></strong><span>操作體驗研究 · v0.4 完整版</span></div></div>
     <div class="progress" aria-label="實驗進度"><span data-step="tutorial">引導教學</span><span data-step="practice">自由探索</span><span data-step="task">指定任務</span><span data-step="survey">使用性問卷</span><span data-step="finish">完成</span></div>
     <div class="privacy">只有你同意後才會傳送實驗紀錄</div>
   </header>
   <main class="main-layout">
     <section class="intro-page" id="welcomePage">
       <p class="eyebrow">LOCALPLAN / HUMAN FACTORS</p>
-      <h1>試著幫一間小店<br>安排家具。</h1>
-      <p class="lead">你不需要學過設施規劃。先跟著提示熟悉畫布，再自由試用功能、完成一項簡單任務，最後回答十個關於操作感受的問題。</p>
+      <h1>用真正的工具<br>試試空間規劃。</h1>
+      <p class="lead">你不需要學過設施規劃。先在完整的 LOCALPLAN 介面中熟悉基本操作，再自由探索所有功能、完成一項指定任務，最後回答十個使用性感受問題。</p>
       <div class="intro-meta"><div><strong>引導＋自由探索</strong><small>先學基本操作，再自行嘗試</small></div><div><strong>單次任務與問卷</strong><small>只有一次正式任務與 SUS 十題</small></div><div><strong>自行決定是否提交</strong><small>不願意提供也能完成體驗</small></div></div>
       <label class="field-label" for="nickname">暱稱（選填，可重複）</label>
       <input id="nickname" maxlength="32" autocomplete="off" placeholder="例如：小明、匿名">
@@ -29,65 +30,29 @@
       <button id="beginBtn" class="button solid large">開始體驗 <span aria-hidden="true">→</span></button>
     </section>
 
-    <section id="studioPage" class="studio-page" hidden>
-      <aside class="mission-rail">
+    <section id="studioPage" class="studio-page full-studio" hidden>
+      <aside class="mission-rail full-mission">
         <div class="step-label" id="phaseTag">引導教學</div>
-        <h2 id="phaseTitle">先看怎麼操作</h2>
-        <p class="mission-desc" id="phaseDesc">先跟著提示試三個基本操作，再自由探索。</p><div class="learning-banner" id="learningBanner" hidden><strong id="learningHeadline"></strong><p id="learningDescription"></p></div><div class="practice-guide" id="practiceGuide" hidden><strong>自由探索沒有標準答案</strong><p>你可以任意新增、複製、刪除、移動、旋轉、改尺寸，或套用範例。做錯可以復原；試亂了也可以重新開始。建議約一分鐘，但不會強迫倒數。</p><small id="practiceTimer">已探索 0 秒</small></div>
+        <h2 id="phaseTitle">用真正的 LOCALPLAN 試操作</h2>
+        <p class="mission-desc" id="phaseDesc"></p>
+        <div class="learning-banner" id="learningBanner"><strong id="learningHeadline"></strong><p id="learningDescription"></p></div>
+        <div class="practice-guide" id="practiceGuide" hidden><strong>全部功能都可以操作</strong><p>除了移動設備，你也可以試高度、約束、淨空、2D／2.5D／3D、物流關係、方案比較及其他工具。不需要全部試過，更沒有標準答案。</p><small id="practiceTimer">自由探索 0 秒</small></div>
         <div class="instructions" id="instructionList"></div>
-        <div class="subtle-panel" id="taskStatus" hidden></div>
+        <div class="subtle-panel" id="taskStatus" role="status" hidden></div>
         <div class="rail-actions">
-          <button id="nextStageBtn" class="button solid">進入自由探索 →</button><button id="skipTutorialBtn" class="button ghost" hidden>跳過教學</button><button id="resetPracticeBtn" class="button" hidden>重新開始練習</button><button id="hintTaskBtn" class="button ghost" hidden>我需要一點提示</button>
-          <button id="skipTaskBtn" class="button ghost" hidden>我無法完成這個任務</button>
+          <button id="nextStageBtn" class="button solid">進入自由探索 →</button>
+          <button id="skipTutorialBtn" class="button ghost">跳過教學</button>
+          <button id="resetPracticeBtn" class="button" hidden>重新開始練習</button>
+          <button id="hintTaskBtn" class="button ghost" hidden>我需要一點提示</button>
+          <button id="skipTaskBtn" class="button ghost" hidden>無法完成任務</button>
         </div>
-        <div class="rail-hint" id="railHint">教學與探索不計入正式任務成績。</div>
+        <div class="rail-hint" id="railHint">教學與自由探索不納入正式任務時間。</div>
       </aside>
-
-      <section class="workspace" aria-label="空間配置編輯器">
-        <div class="toolbar">
-          <div class="tool-group">
-            <button class="button" id="presetBtn" data-track="apply-preset">套用咖啡廳範例</button>
-            <button class="button" id="addTableBtn" data-track="add-table">＋ 新增桌子</button>
-            <button class="button" id="addRectBtn" data-track="add-rectangle">＋ 新增矩形</button>
-          </div>
-          <div class="tool-group">
-            <button class="button iconlike" id="duplicateBtn" data-track="duplicate" disabled title="複製選取物件">複製</button>
-            <button class="button iconlike" id="undoBtn" data-track="undo" disabled title="復原上一次操作">復原</button>
-          </div>
-        </div>
-        <div class="canvas-region">
-          <div class="canvas-meta"><strong>咖啡廳平面配置</strong><span>12 × 8 m · 示意場地</span></div>
-          <div class="canvas-scroll">
-            <div class="floor" id="floor" aria-label="可編輯的咖啡廳配置畫布">
-              <div class="floor-grid" aria-hidden="true"></div>
-              <div class="floor-target" id="targetArea" hidden><span>指定放置區</span></div>
-              <div id="shapesLayer"></div>
-              <div class="floor-door">入口 <span>↗</span></div>
-              <div class="floor-dim top-dim">12.0 m</div>
-              <div class="floor-dim side-dim">8.0 m</div>
-            </div>
-          </div>
-          <div class="canvas-help">拖曳物件可移動位置；選取後可用右側數值或控制把手調整。</div>
-        </div>
-        <div class="statusbar"><span id="stageMessage" role="status">選擇一項工具開始</span><span id="timeReadout">操作計時由任務開始後記錄</span></div>
+      <section class="full-frame-wrap" aria-label="正式 LOCALPLAN 功能介面">
+        <div class="full-frame-bar"><span id="fullConnection">正在開啟完整版 LOCALPLAN…</span><span id="timeReadout">正式任務尚未開始</span></div>
+        <iframe id="fullAppFrame" src="./full-app.html" title="完整版 LOCALPLAN 設施規劃工具" allow="clipboard-write" loading="eager"></iframe>
+        <p class="frame-note">這裡是真正的 LOCALPLAN 功能介面，不是縮減版畫布。研究只記錄本次實驗中的操作，不會自動提交資料。</p>
       </section>
-
-      <aside class="properties" id="properties" aria-label="圖形屬性">
-        <div class="prop-title"><div><small>目前選取</small><strong id="selectedName">未選取物件</strong></div><button id="deselectBtn" class="close-square" aria-label="關閉屬性面板" title="關閉選取">×</button></div>
-        <div id="inspectorEmpty" class="empty-property">點選畫布上的物件，再調整位置與尺寸。</div>
-        <div id="inspectorContent" hidden>
-          <div class="prop-group"><label for="itemName">名稱</label><input id="itemName" maxlength="36"></div>
-          <div class="prop-grid">
-            <div class="prop-group"><label for="itemX">中心 X（m）</label><input id="itemX" type="number" step="0.1" min="0"></div>
-            <div class="prop-group"><label for="itemY">中心 Y（m）</label><input id="itemY" type="number" step="0.1" min="0"></div>
-            <div class="prop-group"><label for="itemW">寬度（m）</label><input id="itemW" type="number" min="0.2" max="5" step="0.1"></div>
-            <div class="prop-group"><label for="itemH">深度（m）</label><input id="itemH" type="number" min="0.2" max="5" step="0.1"></div>
-          </div>
-          <div class="prop-group"><label for="itemAngle">方向（°）</label><div class="angle-row"><input id="itemAngle" type="number" min="-360" max="360" step="15"><button id="turnBtn" class="button compact" title="向右旋轉 90 度">↻ 90°</button></div></div>
-          <div class="prop-grid two"><button id="centerBtn" class="button compact">移至畫布中央</button><button id="deleteBtn" class="button compact danger-outline">刪除物件</button></div>
-          <p class="helper-text" id="propTip">提示：直接拖曳圖形移動。</p>
-        </div>
-      </aside>
     </section>
 
     <section id="surveyPage" class="survey-page" hidden>
@@ -96,7 +61,7 @@
     </section>
 
     <section id="finishPage" class="finish-page" hidden>
-      <div class="finish-icon" aria-hidden="true">✓</div><p class="eyebrow">SESSION COMPLETE</p><h1>體驗結束，謝謝你。</h1><p>這次的操作紀錄和問卷答案已整理好，現在由你決定是否提供給研究團隊。</p>
+      <div class="finish-icon" aria-hidden="true">✓</div><p class="eyebrow">SESSION COMPLETE</p><h1>體驗結束，謝謝你。</h1><p>這次的實際工具操作紀錄和問卷答案已整理好，現在由你決定是否提供給研究團隊。</p>
       <div class="result-consent"><strong>願意提供這份實驗紀錄嗎？</strong><p id="submitExplanation">選擇「同意並提交」後，系統會嘗試直接傳送到研究團隊的私人收件區；若尚未設定接收服務，仍可自行下載 LPX 檔。不同意則不傳送、不下載。</p><div class="consent-actions"><button id="shareYes" class="button solid">同意並提交</button><button id="shareNo" class="button">不提供，結束</button></div><p id="submissionStatus" class="submission-status" role="status" aria-live="polite"></p></div>
       <div id="downloadPanel" class="download-panel" hidden><div class="file-preview"><div class="file-symbol">LPX</div><div><strong id="fileName">實驗_20261211_105023.lpx</strong><small>研究紀錄 · 自訂 LPX 封裝格式</small></div></div><button id="downloadBtn" class="button solid large">下載結果檔案 ↓</button><p id="downloadMessage" class="fineprint">備援下載。若線上提交未成功，可將 LPX 檔交給研究人員。</p></div>
       <div id="noSharePanel" class="no-share" hidden>已選擇不提供。資料不會自動上傳，也不會另外存到本機。你可以直接關閉這個頁面。</div>

@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- LOCALPLAN Lab full-interface carrier. Main index.html is deliberately unchanged. -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,noarchive"><title>LOCALPLAN｜實驗操作介面</title>
+<link rel="stylesheet" href="../css/app.css"><link rel="stylesheet" href="../css/learning.css"><link rel="stylesheet" href="../css/mobile.css"><link rel="stylesheet" href="../css/constraints.css"><link rel="stylesheet" href="../css/planning.css"><link rel="stylesheet" href="../css/cafe-story.css"><link rel="stylesheet" href="../css/campus-story.css"><link rel="stylesheet" href="./full-ui.css">
+<script>
+// Keep experiment drafts apart from any ordinary LOCALPLAN work in the same browser origin.
+(() => { const a=Storage.prototype.getItem,b=Storage.prototype.setItem,c=Storage.prototype.removeItem;
+  const key=k=>String(k).startsWith('localplan')?'localplan-lab.isolated/'+k:k;
+  Storage.prototype.getItem=function(k){return a.call(this,key(k))};
+  Storage.prototype.setItem=function(k,v){return b.call(this,key(k),v)};
+  Storage.prototype.removeItem=function(k){return c.call(this,key(k))};
+})();
+</script></head><body>
+<div id="app"><header class="top"><div class="brand"><strong>LOCALPLAN</strong><small>完整功能 · 研究模式</small><button id="preset">工廠</button></div><div class="viewtools frame" id="viewtools"></div><div class="tools frame" id="tools"></div><div class="tools"><button id="compare">比較</button><button id="project">專案 ▾</button><button id="theme" aria-label="黑白反相"></button></div></header>
+<main class="workspace"><div class="stage isobg" id="stage"><div class="status"><strong id="sceneName">工廠 / A</strong><small id="hint">先用 2D 佈置，再切換視角觀察。</small></div><div class="left frame" id="library"></div><svg id="scene" viewBox="0 0 1200 760" aria-label="設施配置畫布"></svg><div class="stagefoot"><div class="key frame"><span><i class="dash"></i>物流</span><span><i class="hatch"></i>淨空衝突</span><span>2D → 2.5D → 3D</span></div><div class="cameraBox frame" id="cameraBox" hidden></div><div class="row"><button id="zoomout" aria-label="縮小">−</button><button id="zoomreset" aria-label="適合畫面">100%</button><button id="zoomin" aria-label="放大">＋</button></div></div><div id="toast" class="toast" role="status"></div></div><aside class="right" id="inspector" hidden></aside></main>
+<footer class="bottom"><div class="summary" id="summary"></div><button id="undo">↶ 復原</button><button id="clone" class="primary">複製試排</button></footer></div>
+<dialog id="dialog" class="dialog"></dialog><input id="file" type="file" hidden>
+<script defer src="../assets/models/gray.js"></script>
+<script defer src="../assets/models/line.js"></script>
+<script defer src="../assets/models/specs.js"></script>
+<script defer src="../assets/icons.js"></script>
+<script defer src="../js/constraint-engine.js"></script>
+<script defer src="../js/core.js"></script>
+<script defer src="../js/renderer.js"></script>
+<script defer src="../js/simulation.js"></script>
+<script defer src="../js/cad.js"></script>
+<script defer src="../js/operations.js"></script>
+<script defer src="../js/routes.js"></script>
+<script defer src="../js/scenarios.js"></script>
+<script defer src="../js/library.js"></script>
+<script defer src="../js/architecture.js"></script>
+<script defer src="../js/edit3d.js"></script>
+<script defer src="../js/mobile.js"></script>
+<script defer src="../js/project-io.js"></script>
+<script defer src="../js/process-times.js"></script>
+<script defer src="../js/constraints.js"></script>
+<script defer src="../js/planning.js"></script>
+<script defer src="../js/cafe-story.js"></script>
+<script defer src="../js/campus-story.js"></script>
+<script defer src="../js/main.js"></script>
+<script defer src="./full-bridge.js"></script>
+</body></html>

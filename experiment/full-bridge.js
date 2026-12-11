@@ -1,0 +1,100 @@
+/* LOCALPLAN Lab bridge — instrumentation only, loaded after the unmodified app scripts.
+ * Namespaced messages. No data leaves the participant's browser until Lab consent.
+ */
+(() => {
+  'use strict';
+  const CHANNEL='LOCALPLAN-LAB-v1';
+  const originalModelIds=new Set(Object.keys(models));
+  let phase='idle',initialized=false,seen3D=false,prior=null,recording=false;
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  function send(kind,data={}) { window.parent.postMessage({channel:CHANNEL,kind,...data},location.protocol==='file:'?'*':location.origin); }
+  function sceneLite(){
+    const all=Array.isArray(s?.units)?s.units:[];
+    return {view,selected,seen3D,sceneName:String(s.name||''),sceneId:String(s.id||''),scenario:s.meta?.cafeStory||null,
+      count:all.length, units:all.map(u=>({id:u.id,model:u.model,name:u.name,x:u.x,z:u.z,h:u.h,w:u.w,d:u.d,rot:u.rot,locked:!!u.locked})),
+      relationships:(s.planning?.relationships||[]).length};
+  }
+  function sceneFull(){
+    return {state:clone(s),baseline:baseline?clone(baseline):null, view, selected, seen3D, modelsUsed:s.units.map(u=>u.model),
+      viewMode:cam.mode, timestamp:new Date().toISOString()};
+  }
+  function changed(a,b){
+    if(!a||!b)return [];
+    const old=new Map(a.units.map(u=>[u.id,u]));
+    const out=[];
+    for(const item of b.units){const prev=old.get(item.id);
+      if(!prev){out.push({id:item.id,change:'added',model:item.model});continue;}
+      const delta={};for(const k of ['x','z','h','w','d','rot','locked','model'])if(prev[k]!==item[k])delta[k]=[prev[k],item[k]];
+      if(Object.keys(delta).length)out.push({id:item.id,change:'updated',delta});
+    }
+    for(const item of a.units)if(!b.units.some(u=>u.id===item.id))out.push({id:item.id,change:'deleted'});
+    return out.slice(0,40);
+  }
+  let scheduled=null,reported=0;
+  function capture(action,control){
+    if(!recording||!['tutorial','practice','task'].includes(phase))return;
+    scheduled=setTimeout(()=>{
+      if(!recording)return;
+      try{
+        const next=sceneLite();if(next.view==='3d')seen3D=true;next.seen3D=seen3D;
+        const edits=changed(prior,next);
+        const detail={action,control:String(control||'').slice(0,70),edits,
+          selected:next.selected,view:next.view,seen3D,phase};
+        prior=next;
+        if(reported++<2500)send('event',{event:detail,snapshot:next});
+      }catch(err){send('bridge-error',{message:String(err?.message||err).slice(0,150)})}
+    },30);
+  }
+  function reset(stage){
+    clearTimeout(scheduled);
+    if(stage==='task')for(const key of Object.keys(models))if(!originalModelIds.has(key))delete models[key];
+    if($('dialog')?.open)$('dialog').close();
+    if(typeof SIM!=='undefined'&&SIM.active&&typeof opStop==='function')opStop();
+    if(stage==='tutorial'||stage==='practice')s=preset('factory');
+    if(stage==='task'){
+      if(!window.LPCafeStory)throw Error('缺少正式 LOCALPLAN 咖啡廳案例模組');
+      s=clone(LPCafeStory.build(models).original);
+    }
+    baseline=null;history=[];selected=null;drag=null;orbitDrag=null;
+    view='plan';showFlow=false;showClear=true;linking=false;linkFrom=null;snap=true;zoom=1;
+    if(typeof LIB!=='undefined'){LIB.mode='normal';LIB.query='';LIB.category='全部';}
+    if(typeof cadHand!=='undefined')cadHand=false;
+    if(typeof lessonActive!=='undefined')lessonActive=null;
+    if(typeof VIA!=='undefined'){VIA.open=false;VIA.add=false;VIA.link=null;VIA.selected=-1;VIA.drag=null;}
+    if(typeof CON!=='undefined'){CON.drag=null;CON.pickTarget=false;CON.target=null;CON.targetFor=null;CON.accepted=null;CON.sceneRef=null;}
+    cam={...cam,mode:'orbit',followId:null,targetX:s.W/2,targetZ:s.D/2,dist:Math.max(18,s.W*1.5)};
+    render();if(typeof cadFit==='function')cadFit();
+    seen3D=false;prior=sceneLite();reported=0;
+  }
+  function setPhase(next,doReset){
+    if(doReset)reset(next);
+    phase=next;recording=['tutorial','practice','task'].includes(phase);prior=sceneLite();
+    send('phase-ready',{phase,snapshot:prior,full:doReset?sceneFull():null});
+  }
+  window.addEventListener('message',e=>{
+    if(e.source!==window.parent)return;
+    if(location.protocol!=='file:'&&e.origin!==location.origin)return;
+    const p=e.data;if(!p||p.channel!==CHANNEL)return;
+    try{
+      if(p.kind==='set-phase')setPhase(p.phase,p.reset===true);
+      else if(p.kind==='get-snapshot')send('snapshot',{requestId:p.requestId,snapshot:sceneLite(),full:sceneFull()});
+      else if(p.kind==='ping')send('ready',{version:'full-v0.24',capabilities:['2d','2.5d','3d','models','constraints','clearance','rel','flow','compare','height']});
+    }catch(err){send('bridge-error',{requestId:p.requestId,message:String(err?.message||err).slice(0,200)})}
+  });
+  // Capture at the container layer, not by replacing the product's own controls.
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('button,[data-unit]');if(!t)return;
+    capture('click',t.id||t.getAttribute('data-unit')||t.getAttribute('data-model')||t.getAttribute('aria-label')||t.textContent?.trim().slice(0,45));
+  },true);
+  document.addEventListener('change',e=>{
+    const t=e.target;if(!t.matches('input,select,textarea'))return;
+    capture('change',t.id||t.name||t.getAttribute('data-con-dimension')||'form-field');
+  },true);
+  document.addEventListener('pointerup',e=>{if(e.target.closest('#scene'))capture('pointerup','canvas-gesture');},true);
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z')capture('shortcut','undo')},true);
+  document.addEventListener('DOMContentLoaded',()=>{
+    try{initialized=true;prior=sceneLite();send('ready',{version:'full-v0.24',capabilities:['2d','2.5d','3d','models','constraints','clearance','rel','flow','compare','height']});}
+    catch(err){send('bridge-error',{message:String(err?.message||err).slice(0,200)})}
+  });
+  window.LPLabBridgeQA={ping:()=>send('ready'),snapshot:()=>sceneFull(),get phase(){return phase},get initialized(){return initialized}};
+})();
