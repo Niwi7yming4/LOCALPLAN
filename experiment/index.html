@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, noarchive">
+  <title>LOCALPLAN Lab｜操作體驗實驗</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f5;--panel:#fff;--ink:#151515;--soft:#676767;--line:#d8d8d6;--dark:#222;--red:#cd313e;--red-hover:#b0202e;--grid:#ededeb;--target:#e6ebe9;--focus:#2b746b;--shd:0 18px 40px rgba(0,0,0,.07)}
+*{box-sizing:border-box}html{font-size:15px}body{margin:0;color:var(--ink);background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.55}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,.piece:focus-visible{outline:3px solid var(--focus);outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.42}button[hidden],[hidden]{display:none!important}h1,h2,p{margin-top:0}.app-shell{min-height:100dvh;display:flex;flex-direction:column}.app-header{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:24px;align-items:center;justify-content:space-between;min-height:78px;padding:14px clamp(20px,3vw,44px)}.identity{display:flex;gap:12px;align-items:center;white-space:nowrap}.logo-mark{position:relative;width:42px;height:42px;border:2px solid var(--dark);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;letter-spacing:0}.logo-mark span{position:absolute;right:2px;top:1px;font-size:13px;line-height:1.1}.identity strong{font-size:19px;letter-spacing:.05em;display:block;line-height:1.2}.identity strong em{font-style:normal;font-weight:500;letter-spacing:.14em;margin-left:6px}.identity span{font-size:10px;color:var(--soft);display:block;margin-top:5px}.progress{display:flex;gap:6px;flex-wrap:wrap}.progress span{font-size:12px;padding:7px 9px;border:1px solid transparent;color:#8a8a8a;white-space:nowrap}.progress span.active{border-color:#252525;color:#111;font-weight:700}.progress span.past{color:#2f7865}.privacy{font-size:11px;color:#727272;text-align:right;max-width:150px}.main-layout{width:100%;flex:1;display:flex;flex-direction:column}.intro-page,.survey-page,.finish-page{width:min(100% - 40px,870px);margin:auto;padding:70px 0 80px}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.17em;font-weight:700;color:#767676;margin-bottom:20px}.intro-page h1,.survey-page h1,.finish-page h1{font-size:clamp(32px,4.4vw,58px);line-height:1.2;letter-spacing:-.04em;margin:0 0 25px}.lead{font-size:18px;line-height:1.8;color:#454545;max-width:650px}.intro-meta{margin:36px 0;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}.intro-meta>div{padding:17px 12px;border-right:1px solid var(--line)}.intro-meta>div:first-child{padding-left:0}.intro-meta>div:last-child{border-right:0}.intro-meta strong,.intro-meta small{display:block}.intro-meta strong{font-weight:650}.intro-meta small{color:#666;font-size:12px;margin-top:5px}.field-label{font-weight:700;display:block;margin-bottom:8px}.intro-page input{border:1px solid #aaa;border-radius:4px;padding:12px 14px;width:min(100%,370px);background:white}.fineprint{font-size:12px;color:#707070;max-width:680px;margin:15px 0 22px}.button{display:inline-flex;justify-content:center;align-items:center;gap:8px;color:#171717;background:#fff;border:1px solid #bebebe;border-radius:5px;padding:9px 14px;font-weight:600;min-height:40px;transition:background .15s,border-color .15s,box-shadow .15s;white-space:nowrap;text-decoration:none}.button:hover:not(:disabled){background:#f0f0f0;border-color:#424242}.button.solid{background:#242424;border-color:#242424;color:#fff}.button.solid:hover:not(:disabled){background:#080808}.button.large{font-size:15px;min-height:48px;padding:12px 23px}.button.ghost{border:0;background:transparent;color:#555;text-decoration:underline;text-underline-offset:3px}.button.compact{min-height:37px;padding:7px 10px;font-size:12px}.button.danger-outline:hover{border-color:var(--red);color:var(--red);background:#fff6f7}.app-footer{display:flex;justify-content:space-between;gap:15px;padding:12px 25px;border-top:1px solid var(--line);font-size:11px;color:#777;background:#fff}.studio-page{flex:1;min-height:690px;display:grid;grid-template-columns:minmax(236px,268px) minmax(420px,1fr) minmax(245px,265px);max-height:calc(100dvh - 127px)}.mission-rail{background:white;padding:30px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto}.step-label{font-size:12px;letter-spacing:.12em;color:#666;font-weight:700;margin-bottom:12px}.mission-rail h2{font-size:25px;line-height:1.3;margin:0 0 14px;letter-spacing:-.02em}.mission-desc{font-size:14px;line-height:1.85;color:#555}.instructions{border-top:1px solid #e5e5e5;margin-top:15px;padding-top:17px;display:grid;gap:14px}.instruction{display:grid;grid-template-columns:24px 1fr;gap:9px;font-size:13px;line-height:1.65;color:#343434}.instruction .number{display:grid;place-items:center;width:23px;height:23px;border:1px solid #a9a9a9;border-radius:50%;font-size:11px;font-weight:700}.instruction.complete .number{background:#252525;border-color:#252525;color:white}.subtle-panel{margin-top:20px;border-radius:5px;border:1px solid #b6c5bf;background:#f1f5f3;font-size:12px;line-height:1.8;padding:13px}.rail-actions{margin-top:auto;display:flex;flex-direction:column;gap:9px;padding-top:25px}.rail-hint{color:#767676;font-size:11px;margin-top:20px;line-height:1.6}.workspace{min-width:0;display:flex;flex-direction:column;background:#f9f9f8}.toolbar{padding:13px 15px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:9px;border-bottom:1px solid var(--line);background:#fff}.tool-group{display:flex;gap:7px;flex-wrap:wrap}.toolbar .button{font-size:12px;min-height:38px;padding:7px 10px}.canvas-region{display:flex;flex:1;min-height:0;flex-direction:column;padding:22px clamp(10px,2vw,29px);gap:13px}.canvas-meta{display:flex;align-items:baseline;justify-content:space-between;gap:9px}.canvas-meta strong{font-size:15px}.canvas-meta span{font-size:11px;color:#777}.canvas-scroll{flex:1;display:flex;min-height:300px;align-items:center;justify-content:center;overflow:auto;padding:5px}.floor{width:min(100%,840px);aspect-ratio:12 / 8;border:2px solid #282828;background:white;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.06);touch-action:none;user-select:none;overflow:hidden}.floor-grid{position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(8.333333% - 1px),#ececea calc(8.333333% - 1px),#ececea 8.333333%),repeating-linear-gradient(to bottom,transparent 0,transparent calc(12.5% - 1px),#ececea calc(12.5% - 1px),#ececea 12.5%);pointer-events:none}.floor-target{position:absolute;z-index:1;left:73.333333%;top:68.125%;width:17.916667%;height:16.25%;border:2px dashed #57746b;background:rgba(108,161,140,.10);display:flex;justify-content:flex-start;align-items:flex-start;padding:5px;pointer-events:none}.floor-target span{font-weight:700;color:#456256;background:#f9fffc;padding:1px 4px;font-size:clamp(7px,.85vw,12px)}#shapesLayer{position:absolute;inset:0;pointer-events:none}.piece{position:absolute;pointer-events:auto;display:flex;justify-content:center;align-items:center;transform-origin:center center;border:2px solid #343434;background:#f4f4f4;color:#222;padding:1px;touch-action:none;user-select:none;cursor:grab;border-radius:2px;box-shadow:0 2px 0 #0001;z-index:3}.piece:active{cursor:grabbing}.piece.locked{background:#d2d2d2;border-color:#8c8c8c;cursor:default}.piece.selected{background:#fff;border:2px solid #236d61;box-shadow:0 0 0 2px #fff,0 0 0 3px #236d61;z-index:5}.piece .piece-label{font-size:clamp(8px,1vw,14px);font-weight:700;line-height:1.15;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:99%;pointer-events:none;transform:rotate(var(--counter-angle,0deg));background:rgba(255,255,255,.45);padding:1px 2px}.piece.locked .piece-label{background:transparent}.handle{position:absolute;pointer-events:auto;display:grid;place-items:center;background:#fff;border:2px solid #226c61;cursor:pointer;z-index:10;touch-action:none}.rotate-handle{height:18px;width:18px;border-radius:50%;top:-34px;left:calc(50% - 9px)}.rotate-handle:before{content:'';position:absolute;width:2px;height:14px;bottom:-16px;background:#226c61}.size-handle{height:15px;width:15px;border-radius:2px;right:-9px;bottom:-9px;cursor:nwse-resize}.floor-door{position:absolute;left:6%;bottom:-2px;font-size:clamp(8px,1vw,13px);padding:1px 12px;background:#fff;border:1px dashed #555;border-bottom:0;pointer-events:none}.floor-dim{position:absolute;pointer-events:none;color:#999;font-size:10px}.top-dim{right:8px;top:4px}.side-dim{right:4px;top:36px;writing-mode:vertical-rl}.canvas-help{font-size:11px;color:#777;min-height:16px}.statusbar{padding:9px 15px;display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);font-size:11px;color:#696969;background:white}.statusbar span:first-child{color:#333}.properties{background:#fff;border-left:1px solid var(--line);padding:18px;overflow-y:auto}.prop-title{position:relative;min-height:47px;padding-right:50px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:17px}.prop-title small,.prop-title strong{display:block}.prop-title small{font-size:10px;color:#777;letter-spacing:.08em}.prop-title strong{font-size:16px;margin-top:2px}.close-square{position:absolute;right:0;top:0;width:38px;height:38px;min-width:38px;min-height:38px;display:grid;place-items:center;line-height:1;color:white;font-weight:800;font-size:26px;cursor:pointer;border:0;border-radius:4px;background:var(--red);padding:0}.close-square:hover{background:var(--red-hover)}.empty-property{font-size:13px;color:#818181;line-height:1.7}.prop-group{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}.prop-group label{font-size:12px;font-weight:650}.prop-group input{width:100%;padding:8px 10px;min-height:38px;border:1px solid #c8c8c8;border-radius:4px;background:#fff;font-size:13px}.prop-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prop-grid .button{white-space:normal}.angle-row{display:grid;grid-template-columns:1fr auto;gap:7px}.helper-text{font-size:11px;color:#787878;line-height:1.7;margin-top:20px}.survey-page{width:min(100% - 40px,820px);margin:0 auto;padding:60px 0}.survey-intro h1{font-size:clamp(30px,3vw,42px);margin:0 0 12px}.survey-intro p{max-width:670px;color:#555}.survey-status{display:inline-block;padding:5px 10px;border:1px solid var(--line);font-size:12px;margin:12px 0 15px}.question{border-top:1px solid var(--line);padding:21px 0}.question legend{font-size:15px;font-weight:650;margin-bottom:12px;padding:0}.question fieldset{border:0;padding:0;margin:0;min-width:0}.rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.rating-option{position:relative;cursor:pointer;display:block}.rating-option input{position:absolute;opacity:0;width:1px;height:1px}.rating-option span{display:grid;place-items:center;border:1px solid #d0d0d0;border-radius:5px;background:#fff;font-weight:750;min-height:40px}.rating-option input:checked + span{background:#262626;color:#fff;border-color:#262626}.rating-option input:focus-visible + span{outline:3px solid #296f63;outline-offset:2px}.rating-endpoints{display:flex;justify-content:space-between;margin-top:5px;font-size:11px;color:#888}.open-feedback{margin:22px 0}.open-feedback label{font-weight:650;font-size:14px;display:block;margin-bottom:10px}.open-feedback textarea{width:100%;padding:13px;background:#fff;border:1px solid #bbb;border-radius:5px;resize:vertical}.survey-error{color:#b52236;margin-bottom:14px;font-weight:700}.finish-page{width:min(100% - 40px,640px);text-align:center}.finish-icon{width:62px;height:62px;border-radius:50%;background:#242424;color:white;display:grid;place-items:center;font-size:32px;margin:0 auto 24px}.finish-page h1{font-size:clamp(31px,3.8vw,42px)}.finish-page>p:not(.eyebrow){color:#555}.result-consent{margin:32px auto;background:white;border:1px solid #d3d3d3;text-align:left;padding:24px;border-radius:8px}.result-consent strong{display:block;font-size:17px}.result-consent p{font-size:13px;color:#666;margin-top:10px}.consent-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.download-panel,.no-share{text-align:left;background:#fff;border:1px solid #d8d8d8;padding:23px;border-radius:8px;margin-top:16px}.no-share{color:#666;font-size:14px}.file-preview{display:flex;align-items:center;gap:14px;margin-bottom:18px}.file-symbol{height:54px;width:54px;display:grid;place-items:center;border:1px solid #999;font-size:13px;font-weight:850}.file-preview strong,.file-preview small{display:block;word-break:break-all}.file-preview strong{font-size:14px}.file-preview small{color:#777;font-size:11px;margin-top:5px}.link-button{margin-top:8px}.modal-backdrop{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px}.dialog-card{width:min(100%,420px);background:white;border-radius:8px;padding:34px 25px 24px;position:relative;box-shadow:var(--shd)}.dialog-card>.close-square{right:13px;top:13px}.dialog-card h2{font-size:21px;padding-right:46px}.dialog-card p{font-size:14px;color:#555;line-height:1.85}.dialog-card .button{margin-top:12px}
+@media(max-width:1150px){.studio-page{grid-template-columns:230px minmax(350px,1fr) 220px}.mission-rail{padding:24px 16px}.properties{padding:14px}.privacy{display:none}.toolbar{padding:10px}}
+@media(max-width:880px){.app-header{gap:10px;padding:12px 15px;flex-wrap:wrap}.progress{order:3;width:100%;justify-content:space-between}.progress span{font-size:10px;padding:5px 4px}.studio-page{display:flex;flex-direction:column;max-height:none;min-height:0}.mission-rail{padding:20px;gap:6px;border-right:0;border-bottom:1px solid var(--line)}.mission-rail h2{font-size:21px}.mission-desc{margin-bottom:4px}.instructions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rail-actions{flex-direction:row;margin-top:4px;padding-top:15px}.rail-hint{margin-top:2px}.workspace{min-height:540px}.canvas-scroll{min-height:290px}.properties{border-top:1px solid var(--line);border-left:0;min-height:90px}.props,.properties{padding:17px}.statusbar{flex-wrap:wrap}.intro-page,.survey-page,.finish-page{padding:40px 0 60px}}
+@media(max-width:550px){.identity strong{font-size:16px}.identity span{font-size:9px}.intro-meta{grid-template-columns:1fr}.intro-meta>div{border-right:0;border-bottom:1px solid var(--line);padding:10px 0}.intro-meta>div:last-child{border-bottom:0}.intro-page h1{font-size:38px}.lead{font-size:15px}.toolbar .button{font-size:11px;padding:8px 9px}.canvas-region{padding:14px 8px}.canvas-meta{padding:0 3px}.canvas-help{padding:0 5px}.floor{min-width:320px}.instructions{grid-template-columns:1fr}.rail-actions{flex-direction:column}.rating-grid{gap:6px}.consent-actions .button{flex:1}.app-footer{font-size:10px;padding:10px 14px}.statusbar{font-size:10px}}
+
+</style>
+  <script>window.LOCALPLAN_LAB_FORM_URL = ""; // 填入自己的 Google 表單連結；留空則只顯示上傳提示</script>
+<script>
+/* LOCALPLAN Lab 1.0 — portable, unencrypted LPX archive.
+ * Header: 4-byte 'LPX1', 1-byte method (1=gzip, 2=xor-A5), 3 reserved bytes,
+ * 4-byte little-endian uncompressed byte count, 4-byte CRC32, payload bytes.
+ * XOR is a display-obfuscation fallback, NOT encryption. No private data protection is claimed.
+ */
+(function (root) {
+  'use strict';
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder('utf-8',{ fatal:true });
+  function crc32(bytes) {
+    let c=0xffffffff;
+    for(const b of bytes){c^=b;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);}
+    return (c^0xffffffff)>>>0;
+  }
+  async function gzip(bytes){
+    const stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  async function gunzip(bytes){
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  async function encode(data){
+    const source=encoder.encode(JSON.stringify(data));
+    if(source.length>20*1024*1024)throw new Error('資料太大，超過 20 MB。');
+    let method=2, payload=source.map(x=>x^0xa5);
+    if(typeof CompressionStream!=='undefined'){
+      try{payload=await gzip(source);method=1;}catch(_){/* fallback: display-only obfuscation */}
+    }
+    const out=new Uint8Array(16+payload.length);out.set([76,80,88,49,method,0,0,0]);
+    const view=new DataView(out.buffer);view.setUint32(8,source.length,true);view.setUint32(12,crc32(source),true);out.set(payload,16);
+    return new Blob([out],{type:'application/octet-stream'});
+  }
+  async function decode(bytesOrBlob){
+    const bytes=bytesOrBlob instanceof Blob?new Uint8Array(await bytesOrBlob.arrayBuffer()):new Uint8Array(bytesOrBlob);
+    if(bytes.length<17||String.fromCharCode(...bytes.slice(0,4))!=='LPX1')throw new Error('不是有效的 LPX v1 檔案。');
+    const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),method=bytes[4],size=view.getUint32(8,true),expected=view.getUint32(12,true);
+    if(size>20*1024*1024)throw new Error('檔案宣告的解碼長度超過 20 MB。');
+    const payload=bytes.slice(16);
+    let raw;
+    if(method===1){if(typeof DecompressionStream==='undefined')throw new Error('目前瀏覽器不支援解壓縮，請改用最新版 Chrome 或 Edge。');raw=await gunzip(payload);}
+    else if(method===2)raw=payload.map(x=>x^0xa5);
+    else throw new Error('不支援的 LPX 壓縮方式。');
+    if(raw.length!==size||crc32(raw)!==expected)throw new Error('資料不完整或檔案已損壞（CRC 不符）。');
+    const result=JSON.parse(decoder.decode(raw));
+    if(!result||result.schema!=='LOCALPLAN-LPX/1'||!result.session?.id)throw new Error('不支援的實驗資料結構。');
+    return result;
+  }
+  function fileName(date){
+    const d=date||new Date(),pad=x=>String(x).padStart(2,'0');
+    return '實驗_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+'.lpx';
+  }
+  root.LPXCodec={encode,decode,fileName,crc32};
+})(window);
+
+</script>
+
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="identity"><div class="logo-mark">L<span>↗</span></div><div><strong>LOCALPLAN <em>LAB</em></strong><span>操作體驗實驗 · v0.1</span></div></div>
+    <div class="progress" aria-label="實驗進度"><span data-step="practice">操作練習</span><span data-step="task">指定任務</span><span data-step="survey">使用性問卷</span><span data-step="finish">完成</span></div>
+    <div class="privacy">資料只在此瀏覽器處理，除非你自行下載並上傳</div>
+  </header>
+  <main class="main-layout">
+    <section class="intro-page" id="welcomePage">
+      <p class="eyebrow">LOCALPLAN / HUMAN FACTORS</p>
+      <h1>試著幫一間小店<br>安排家具。</h1>
+      <p class="lead">你不需要學過設施規劃。先熟悉畫布，再用拖曳、旋轉完成一件小任務，最後回答十個關於操作感受的問題。</p>
+      <div class="intro-meta"><div><strong>簡單操作</strong><small>試試範例、畫圖和移動</small></div><div><strong>單次問卷</strong><small>SUS 10 題，沒有前後測</small></div><div><strong>自願繳交</strong><small>最後再決定是否下載</small></div></div>
+      <label class="field-label" for="nickname">暱稱（選填，可重複）</label>
+      <input id="nickname" maxlength="32" autocomplete="off" placeholder="例如：小明、匿名">
+      <p class="fineprint">我們只記錄本頁的操作與問卷答案，不記錄按鍵內容、IP 或其他網站活動。資料不會自動送出；完成後可選擇不提供。</p>
+      <button id="beginBtn" class="button solid large">開始體驗 <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="studioPage" class="studio-page" hidden>
+      <aside class="mission-rail">
+        <div class="step-label" id="phaseTag">操作練習</div>
+        <h2 id="phaseTitle">先試試看</h2>
+        <p class="mission-desc" id="phaseDesc">點選工具列，試著建立、移動或旋轉一個圖形。</p>
+        <div class="instructions" id="instructionList"></div>
+        <div class="subtle-panel" id="taskStatus" hidden></div>
+        <div class="rail-actions">
+          <button id="nextStageBtn" class="button solid">開始指定任務 <span aria-hidden="true">→</span></button>
+          <button id="skipTaskBtn" class="button ghost" hidden>我無法完成這個任務</button>
+        </div>
+        <div class="rail-hint" id="railHint">練習不計入正式任務時間。</div>
+      </aside>
+
+      <section class="workspace" aria-label="空間配置編輯器">
+        <div class="toolbar">
+          <div class="tool-group">
+            <button class="button" id="presetBtn" data-track="apply-preset">套用咖啡廳範例</button>
+            <button class="button" id="addTableBtn" data-track="add-table">＋ 新增桌子</button>
+            <button class="button" id="addRectBtn" data-track="add-rectangle">＋ 新增矩形</button>
+          </div>
+          <div class="tool-group">
+            <button class="button iconlike" id="duplicateBtn" data-track="duplicate" disabled title="複製選取物件">複製</button>
+            <button class="button iconlike" id="undoBtn" data-track="undo" disabled title="復原上一次操作">復原</button>
+          </div>
+        </div>
+        <div class="canvas-region">
+          <div class="canvas-meta"><strong>咖啡廳平面配置</strong><span>12 × 8 m · 示意場地</span></div>
+          <div class="canvas-scroll">
+            <div class="floor" id="floor" aria-label="可編輯的咖啡廳配置畫布">
+              <div class="floor-grid" aria-hidden="true"></div>
+              <div class="floor-target" id="targetArea" hidden><span>指定放置區</span></div>
+              <div id="shapesLayer"></div>
+              <div class="floor-door">入口 <span>↗</span></div>
+              <div class="floor-dim top-dim">12.0 m</div>
+              <div class="floor-dim side-dim">8.0 m</div>
+            </div>
+          </div>
+          <div class="canvas-help">拖曳物件可移動位置；選取後可用右側數值或控制把手調整。</div>
+        </div>
+        <div class="statusbar"><span id="stageMessage" role="status">選擇一項工具開始</span><span id="timeReadout">操作計時由任務開始後記錄</span></div>
+      </section>
+
+      <aside class="properties" id="properties" aria-label="圖形屬性">
+        <div class="prop-title"><div><small>目前選取</small><strong id="selectedName">未選取物件</strong></div><button id="deselectBtn" class="close-square" aria-label="關閉屬性面板" title="關閉選取">×</button></div>
+        <div id="inspectorEmpty" class="empty-property">點選畫布上的物件，再調整位置與尺寸。</div>
+        <div id="inspectorContent" hidden>
+          <div class="prop-group"><label for="itemName">名稱</label><input id="itemName" maxlength="36"></div>
+          <div class="prop-grid">
+            <div class="prop-group"><label for="itemX">中心 X（m）</label><input id="itemX" type="number" step="0.1" min="0"></div>
+            <div class="prop-group"><label for="itemY">中心 Y（m）</label><input id="itemY" type="number" step="0.1" min="0"></div>
+            <div class="prop-group"><label for="itemW">寬度（m）</label><input id="itemW" type="number" min="0.2" max="5" step="0.1"></div>
+            <div class="prop-group"><label for="itemH">深度（m）</label><input id="itemH" type="number" min="0.2" max="5" step="0.1"></div>
+          </div>
+          <div class="prop-group"><label for="itemAngle">方向（°）</label><div class="angle-row"><input id="itemAngle" type="number" min="-360" max="360" step="15"><button id="turnBtn" class="button compact" title="向右旋轉 90 度">↻ 90°</button></div></div>
+          <div class="prop-grid two"><button id="centerBtn" class="button compact">移至畫布中央</button><button id="deleteBtn" class="button compact danger-outline">刪除物件</button></div>
+          <p class="helper-text" id="propTip">提示：直接拖曳圖形移動。</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="surveyPage" class="survey-page" hidden>
+      <div class="survey-intro"><p class="eyebrow">SYSTEM USABILITY SCALE · SUS</p><h1>剛剛操作起來如何？</h1><p>這十題沒有標準答案，只要依剛才的感受選擇同意程度。1 是非常不同意，5 是非常同意。</p><div class="survey-status" id="surveyStatus">已回答 0 / 10 題</div></div>
+      <form id="susForm" class="sus-form" novalidate><div id="susItems"></div><div class="open-feedback"><label for="feedback">哪個地方讓你不知道下一步怎麼做？（選填）</label><textarea id="feedback" rows="3" maxlength="500" placeholder="可以留白"></textarea></div><div id="surveyError" class="survey-error" role="alert" hidden>請先完成全部十題。</div><button class="button solid large" type="submit">完成問卷 <span aria-hidden="true">→</span></button></form>
+    </section>
+
+    <section id="finishPage" class="finish-page" hidden>
+      <div class="finish-icon" aria-hidden="true">✓</div><p class="eyebrow">SESSION COMPLETE</p><h1>體驗結束，謝謝你。</h1><p>這次的操作紀錄和問卷答案已整理好，現在由你決定是否提供給研究團隊。</p>
+      <div class="result-consent"><strong>願意提供這份實驗紀錄嗎？</strong><p>選擇願意後，才會出現下載功能。下載並不代表已上傳，還需要回到 Google 表單提交檔案。</p><div class="consent-actions"><button id="shareYes" class="button solid">願意提供</button><button id="shareNo" class="button">不提供，結束</button></div></div>
+      <div id="downloadPanel" class="download-panel" hidden><div class="file-preview"><div class="file-symbol">LPX</div><div><strong id="fileName">實驗_20261211_105023.lpx</strong><small>操作實驗紀錄 · 自訂封裝格式</small></div></div><button id="downloadBtn" class="button solid large">下載結果檔案 ↓</button><p id="downloadMessage" class="fineprint">下載後，請返回原本的 Google 表單，選擇檔案並完成上傳。</p><a id="formLink" class="button link-button" href="#" target="_blank" rel="noopener noreferrer" hidden>返回 Google 表單 ↗</a></div>
+      <div id="noSharePanel" class="no-share" hidden>已選擇不提供。資料不會自動上傳，也不會另外存到本機。你可以直接關閉這個頁面。</div>
+    </section>
+  </main>
+  <footer class="app-footer"><span>LOCALPLAN Lab · 僅在瀏覽器處理</span><span>© LOCALPLAN Project Team</span></footer>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button id="modalClose" class="close-square" aria-label="關閉對話框">×</button><h2 id="dialogTitle">提醒</h2><p id="dialogText"></p><button id="dialogOkay" class="button solid">了解</button></section></div>
+<script>
+/* LOCALPLAN Lab v0.1 — independent, offline, single-session usability experiment.
+ * Does not import, modify or store anything in the regular LOCALPLAN index.html.
+ */
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const round=(n,d=2)=>Number(n.toFixed(d));
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const clamp=(x,a,b)=>Math.min(Math.max(x,a),b);
+  const fmt=n=>round(n,2).toFixed(2);
+  const questions=[
+    '我想我會經常使用這個系統。',
+    '我覺得這個系統有不必要的複雜之處。',
+    '我覺得這個系統容易使用。',
+    '我認為使用這個系統需要技術人員的協助。',
+    '我覺得這個系統的各項功能整合得很好。',
+    '我覺得這個系統有太多不一致的地方。',
+    '我想大多數人都能很快學會使用這個系統。',
+    '我覺得操作這個系統很麻煩。',
+    '使用這個系統時，我感到很有信心。',
+    '我需要先學很多東西，才能開始使用這個系統。'
+  ];
+  const seeded=[
+    {id:'counter',kind:'fixture',name:'固定吧台',x:2.5,y:1.35,w:4,h:1.0,angle:0,locked:true},
+    {id:'pickup',kind:'fixture',name:'取餐架',x:7.3,y:1.4,w:1.8,h:0.8,angle:0,locked:true},
+    {id:'old1',kind:'fixture',name:'原有桌 A',x:2.6,y:4.5,w:1.3,h:1.0,angle:0,locked:true},
+    {id:'old2',kind:'fixture',name:'原有桌 B',x:5.0,y:4.5,w:1.3,h:1.0,angle:0,locked:true},
+    {id:'old3',kind:'fixture',name:'原有桌 C',x:7.4,y:4.5,w:1.3,h:1.0,angle:0,locked:true}
+  ];
+  const allowedStages=['welcome','practice','task','survey','finish'];
+  const state={stage:'welcome',startedAt:null,startedMs:0,practiceStarted:null,taskStarted:null,taskEnd:null,taskOutcome:null,participant:'',sessionId:'',items:[],selected:null,history:[],seq:0,flags:{preset:false},events:[],clicks:{practice:0,task:0,survey:0,finish:0},metrics:{moves:0,rotations:0,dimensions:0,undos:0,hints:0,creates:0,duplicates:0},practiceMetrics:null,answers:Array(10).fill(null),feedback:'',shared:null,completedAt:null,downloadAt:null,downloadName:'',modalAction:null};
+  let gesture=null,hasMove=false,undoSaved=false,raf=0;
+  const inEditor=()=>state.stage==='task'||state.stage==='practice';
+  const now=()=>performance.now();
+  const elapsed=()=>Math.round(now()-state.startedMs);
+  const id=()=>{
+    const bytes=new Uint8Array(8);
+    if(window.crypto?.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<8;i++)bytes[i]=Math.floor(Math.random()*256);
+    return [...bytes].map(b=>b.toString(16).padStart(2,'0')).join('');
+  };
+  const log=(kind,data={})=>{if(state.startedAt)state.events.push({ms:elapsed(),phase:state.stage,kind,...clone(data)});};
+  const eventClick=(name)=>{
+    if(state.clicks[state.stage]!==undefined)state.clicks[state.stage]++;
+    log('ui_click',{control:name});
+  };
+  function toast(message){$('stageMessage').textContent=message;}
+  function setStage(stage){
+    if(!allowedStages.includes(stage))return;
+    state.stage=stage;
+    ['welcome','studio','survey','finish'].forEach(s=>$(s+'Page').hidden=(stage==='practice'||stage==='task')?s!=='studio':s!==stage);
+    document.querySelectorAll('.progress [data-step]').forEach(node=>{
+      node.classList.toggle('active',node.dataset.step===stage);
+      node.classList.toggle('past',allowedStages.indexOf(node.dataset.step)<allowedStages.indexOf(stage));
+    });
+    window.scrollTo({top:0,behavior:'instant'});
+    if(stage==='practice'||stage==='task')updateStudio();
+  }
+  function saveUndo(){
+    state.history.push({items:clone(state.items),selected:state.selected,flags:clone(state.flags)});
+    if(state.history.length>50)state.history.shift();
+    $('undoBtn').disabled=false;
+  }
+  function restore(){
+    if(!state.history.length)return;
+    const a=state.history.pop();state.items=a.items;state.selected=a.selected;state.flags=a.flags;
+    state.metrics.undos++;log('undo',{remaining:state.history.length});toast('已復原上一次操作');renderAll();
+  }
+  function selected(){return state.items.find(a=>a.id===state.selected)||null;}
+  function normalized(deg){return ((round(deg,1)%360)+360)%360;}
+  function clampItem(item){
+    item.angle=normalized(item.angle);
+    item.w=clamp(round(item.w),.2,5);item.h=clamp(round(item.h),.2,5);
+    const a=item.angle*Math.PI/180,halfW=(Math.abs(Math.cos(a))*item.w+Math.abs(Math.sin(a))*item.h)/2,halfH=(Math.abs(Math.sin(a))*item.w+Math.abs(Math.cos(a))*item.h)/2;
+    item.x=round(clamp(item.x,Math.min(halfW,6),12-Math.min(halfW,6)));
+    item.y=round(clamp(item.y,Math.min(halfH,4),8-Math.min(halfH,4)));
+  }
+  function clearSelection(){state.selected=null;renderAll();}
+  function applyPreset(){
+    if(!inEditor())return;saveUndo();state.items=clone(seeded);state.selected=null;state.flags.preset=true;
+    log('apply_preset',{preset_id:'cafe-12x8-v1',count:state.items.length});toast('已套用 12 × 8 m 咖啡廳範例');renderAll();
+  }
+  function create(kind){
+    if(!inEditor())return;saveUndo();const newId='created-'+(++state.seq);const item={id:newId,kind,name:kind==='table'?'新桌子':'新矩形',x:5.75,y:3.1,w:kind==='table'?1.2:1.0,h:kind==='table'?.8:1,angle:0,locked:false,createdIn:state.stage};
+    state.items.push(item);state.selected=newId;state.metrics.creates++;log('create_object',{object:clone(item)});toast('已建立'+item.name+'，可直接拖曳');renderAll();
+  }
+  function duplicate(){const src=selected();if(!src||src.locked)return;saveUndo();const item=clone(src);item.id='created-'+(++state.seq);item.name=src.name+' 副本';item.createdIn=state.stage;item.x+=1;item.y+=1;clampItem(item);state.items.push(item);state.selected=item.id;state.metrics.duplicates++;log('duplicate_object',{source:src.id,object:clone(item)});renderAll();}
+  function updateSelected(prop,value){
+    const item=selected();if(!item||item.locked)return;
+    const old=clone(item);let v=value;
+    if(prop==='name'){v=String(value).trim().slice(0,36)||old.name;}
+    else{v=Number(value);if(!Number.isFinite(v))return;}
+    if(item[prop]===v)return;
+    saveUndo();item[prop]=v;clampItem(item);
+    if(prop==='w'||prop==='h')state.metrics.dimensions++;
+    if(prop==='angle')state.metrics.rotations++;
+    log('edit_property',{object_id:item.id,field:prop,before:old[prop],after:item[prop]});toast('已更新'+item.name);renderAll();
+  }
+  function deleteSelected(){const item=selected();if(!item||item.locked)return;saveUndo();state.items=state.items.filter(a=>a.id!==item.id);state.selected=null;log('delete_object',{object:clone(item)});toast('已刪除'+item.name);renderAll();}
+  function drawShapes(){
+    const layer=$('shapesLayer');layer.replaceChildren();
+    for(const item of state.items){
+      const p=document.createElement('div');p.className='piece'+(item.locked?' locked':'')+(item.id===state.selected?' selected':'');p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label',item.name+'，'+fmt(item.w)+' 公尺 × '+fmt(item.h)+' 公尺，方向 '+item.angle+' 度');p.dataset.id=item.id;
+      p.style.left=(item.x/12*100)+'%';p.style.top=(item.y/8*100)+'%';p.style.width=(item.w/12*100)+'%';p.style.height=(item.h/8*100)+'%';p.style.transform=`translate(-50%, -50%) rotate(${item.angle}deg)`;
+      const txt=document.createElement('span');txt.className='piece-label';txt.textContent=item.name;txt.style.setProperty('--counter-angle',-item.angle+'deg');p.append(txt);
+      if(item.id===state.selected&&!item.locked){
+        const r=document.createElement('span');r.className='handle rotate-handle';r.dataset.handle='rotate';r.title='拖曳以旋轉';r.setAttribute('aria-label','拖曳以旋轉');p.append(r);
+        const s=document.createElement('span');s.className='handle size-handle';s.dataset.handle='resize';s.title='拖曳以調整大小';s.setAttribute('aria-label','拖曳以調整大小');p.append(s);
+      }
+      p.addEventListener('pointerdown',e=>startGesture(e,item.id,e.target.dataset.handle||'move'));
+      p.addEventListener('keydown',e=>{
+        const changed={ArrowLeft:['x',-.1],ArrowRight:['x',.1],ArrowUp:['y',-.1],ArrowDown:['y',.1]};
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();state.selected=item.id;log('select_object',{object_id:item.id});renderAll();}
+        else if(changed[e.key]&&!item.locked){e.preventDefault();state.selected=item.id;updateSelected(changed[e.key][0],round(item[changed[e.key][0]]+changed[e.key][1]));}
+      });
+      layer.append(p);
+    }
+  }
+  function drawInspector(){
+    const item=selected();$('inspectorEmpty').hidden=!!item;$('inspectorContent').hidden=!item;
+    $('selectedName').textContent=item?.name||'未選取物件';
+    $('deselectBtn').disabled=!item;
+    if(!item)return;
+    const map={itemName:'name',itemX:'x',itemY:'y',itemW:'w',itemH:'h',itemAngle:'angle'};
+    for(const [el,prop] of Object.entries(map)){$(el).value=item[prop];$(el).disabled=item.locked;}
+    $('turnBtn').disabled=item.locked;$('centerBtn').disabled=item.locked;$('deleteBtn').disabled=item.locked;
+    $('propTip').textContent=item.locked?'這是範例中固定的設備，請新增一個圖形來編輯。':'也可以拖曳選取框的圓點旋轉、方點縮放。';
+    $('duplicateBtn').disabled=item.locked;
+  }
+  function renderAll(){drawShapes();drawInspector();$('undoBtn').disabled=state.history.length===0;updateChecklist();}
+  function floorPoint(e){const r=$('floor').getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width*12,0,12),y:clamp((e.clientY-r.top)/r.height*8,0,8)};}
+  function startGesture(e,itemId,mode){
+    if(!inEditor()||e.button!==0)return;
+    const item=state.items.find(x=>x.id===itemId);if(!item)return;
+    e.stopPropagation();e.preventDefault();const previous=state.selected;
+    state.selected=item.id;
+    if(previous!==item.id){log('select_object',{object_id:item.id});renderAll();}
+    if(item.locked){toast('這是範例固定設備，請新增桌子或矩形來試操作');return;}
+    gesture={id:itemId,mode,start:floorPoint(e),original:clone(item),clientX:e.clientX,clientY:e.clientY};hasMove=false;undoSaved=false;
+  }
+  function handlePointerMove(e){
+    if(!gesture)return;
+    if(!hasMove&&Math.hypot(e.clientX-gesture.clientX,e.clientY-gesture.clientY)<4)return;
+    if(!undoSaved){saveUndo();undoSaved=true;}
+    hasMove=true;
+    const it=state.items.find(a=>a.id===gesture.id);if(!it)return;
+    const point=floorPoint(e),o=gesture.original;
+    if(gesture.mode==='move'){
+      it.x=round(o.x+point.x-gesture.start.x);it.y=round(o.y+point.y-gesture.start.y);
+    }else if(gesture.mode==='rotate'){
+      const ang=Math.atan2((point.y-o.y)*8,(point.x-o.x)*12)*180/Math.PI+90;
+      it.angle=round(ang/15,0)*15;
+    }else if(gesture.mode==='resize'){
+      const a=o.angle*Math.PI/180,dx=point.x-o.x,dy=point.y-o.y;
+      it.w=Math.max(.2,Math.abs((dx*Math.cos(a)+dy*Math.sin(a))*2));
+      it.h=Math.max(.2,Math.abs((-dx*Math.sin(a)+dy*Math.cos(a))*2));
+    }
+    clampItem(it);drawShapes();
+    const v=gesture.mode==='move'?`位置 X ${fmt(it.x)} / Y ${fmt(it.y)}`:gesture.mode==='rotate'?`旋轉 ${it.angle}°`:`尺寸 ${fmt(it.w)} × ${fmt(it.h)} m`;
+    toast(v);
+  }
+  function endGesture(){
+    if(!gesture)return;
+    const it=state.items.find(a=>a.id===gesture.id);
+    if(hasMove&&it){
+      const type=gesture.mode==='move'?'move_object':gesture.mode==='rotate'?'rotate_object':'resize_object';
+      if(gesture.mode==='move')state.metrics.moves++;if(gesture.mode==='rotate')state.metrics.rotations++;if(gesture.mode==='resize')state.metrics.dimensions++;
+      log(type,{object_id:gesture.id,before:gesture.original,after:clone(it)});
+    }
+    gesture=null;hasMove=false;undoSaved=false;renderAll();
+  }
+  function isInTarget(item){return item&&item.x>=8.8&&item.x<=10.95&&item.y>=5.45&&item.y<=6.75;}
+  function checklist(){
+    const newTables=state.items.filter(a=>a.kind==='table'&&a.createdIn==='task');
+    const adjusted=newTables.find(a=>isInTarget(a)&&Math.abs(normalized(a.angle)-90)<=6&&Math.abs(a.w-1.2)<.06&&Math.abs(a.h-.8)<.06);
+    return [{label:'套用咖啡廳範例',ok:state.flags.preset},{label:'新增 1.2 × 0.8 m 桌子',ok:newTables.length>0},{label:'將新桌子旋轉 90°',ok:newTables.some(a=>Math.abs(normalized(a.angle)-90)<=6)},{label:'將新桌子移到右下虛線區域',ok:!!adjusted}];
+  }
+  function updateChecklist(){
+    if(state.stage!=='task')return;
+    const checks=checklist();if(checks.every(c=>c.ok))$('taskStatus').hidden=true;$('instructionList').replaceChildren();
+    for(let i=0;i<checks.length;i++){const el=document.createElement('div');el.className='instruction'+(checks[i].ok?' complete':'');const num=document.createElement('span');num.className='number';num.textContent=checks[i].ok?'✓':String(i+1);const text=document.createElement('span');text.textContent=checks[i].label;el.append(num,text);$('instructionList').append(el);}
+  }
+  function updateStudio(){
+    const practice=state.stage==='practice';$('phaseTag').textContent=practice?'自由練習':'正式任務 · 1 / 1';$('phaseTitle').textContent=practice?'先熟悉一下畫布':'幫小店再放一張桌子';
+    $('phaseDesc').textContent=practice?'試著套用範例、建立圖形、拖曳或旋轉。想開始時再進入任務。':'請先載入咖啡廳範例，再新增一張 1.2 × 0.8 m 的桌子，旋轉 90°，移到畫面右下方虛線框內。';
+    $('targetArea').hidden=practice;
+    $('nextStageBtn').textContent=practice?'開始指定任務 →':'檢查成果 →';$('skipTaskBtn').hidden=practice;
+    $('railHint').textContent=practice?'練習不會計入正式任務的時間，開始任務時會重設畫布。':'卡住可以選擇「無法完成」，仍能繼續回答問卷。';
+    $('taskStatus').hidden=true;
+    if(practice){$('instructionList').replaceChildren();for(const [i,str] of ['點選「套用咖啡廳範例」','新增桌子或矩形','拖曳物件；選取後試著旋轉 90°'].entries()){const d=document.createElement('div');d.className='instruction';d.innerHTML='<span class="number">'+(i+1)+'</span><span></span>';d.lastChild.textContent=str;$('instructionList').append(d);}}
+    renderAll();
+  }
+  function start(){
+    state.startedAt=new Date().toISOString();state.startedMs=now();state.sessionId=id();state.participant=$('nickname').value.trim()||'匿名';state.practiceStarted=elapsed();
+    log('session_start',{version:'lab-0.1'});setStage('practice');toast('歡迎！可先試套用範例或新增物件。');
+  }
+  function startTask(){
+    log('practice_end',{duration_ms:elapsed()-state.practiceStarted});state.items=[];state.selected=null;state.history=[];state.flags={preset:false};state.seq=0;state.practiceMetrics=clone(state.metrics);state.metrics={moves:0,rotations:0,dimensions:0,undos:0,hints:0,creates:0,duplicates:0};state.taskStarted=elapsed();setStage('task');
+    log('task_start',{task_id:'cafe-create-table-1',target:{x_range:[8.8,10.95],y_range:[5.45,6.75],width:1.2,height:.8,angle:90}});
+    toast('請從「套用咖啡廳範例」開始');
+  }
+  function taskEnd(status){
+    if(state.taskEnd!==null)return;state.taskEnd=elapsed();state.taskOutcome=status;
+    log('task_end',{outcome:status,duration_ms:state.taskEnd-state.taskStarted,checks:checklist()});
+    setStage('survey');buildSurvey();
+  }
+  function finishTask(){
+    const check=checklist();if(check.every(x=>x.ok)){taskEnd('success');return;}
+    state.metrics.hints++;log('task_check_failed',{missing:check.filter(x=>!x.ok).map(x=>x.label)});
+    $('taskStatus').hidden=false;$('taskStatus').textContent='還差：'+check.filter(x=>!x.ok).map(x=>x.label).join('、')+'。你可以繼續修改，或選擇無法完成。';
+    toast('任務尚未完成，左側會提示缺少的步驟');
+  }
+  function buildSurvey(){
+    const root=$('susItems');root.replaceChildren();
+    questions.forEach((q,i)=>{
+      const block=document.createElement('div');block.className='question';
+      const fieldset=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q;fieldset.append(legend);
+      const opts=document.createElement('div');opts.className='rating-grid';
+      for(let value=1;value<=5;value++){
+        const label=document.createElement('label');label.className='rating-option';const radio=document.createElement('input');radio.type='radio';radio.name='q'+i;radio.value=String(value);radio.required=true;
+        radio.addEventListener('change',()=>{state.answers[i]=value;log('sus_answer',{item:i+1,value});$('surveyStatus').textContent='已回答 '+state.answers.filter(x=>x!==null).length+' / 10 題';$('surveyError').hidden=true;});
+        const span=document.createElement('span');span.textContent=String(value);label.append(radio,span);opts.append(label);
+      }
+      fieldset.append(opts);const ends=document.createElement('div');ends.className='rating-endpoints';ends.innerHTML='<span>非常不同意</span><span>非常同意</span>';fieldset.append(ends);block.append(fieldset);root.append(block);
+    });
+  }
+  function scoreSus(answers){return round(answers.reduce((sum,v,i)=>sum+(i%2===0?v-1:5-v),0)*2.5,1);}
+  function completeSurvey(e){
+    e.preventDefault();
+    if(state.answers.some(v=>v===null)){
+      $('surveyError').hidden=false;const index=state.answers.findIndex(x=>x===null);
+      const missing=document.querySelector(`input[name="q${index}"]`);missing?.focus();return;
+    }
+    state.feedback=$('feedback').value.trim();state.completedAt=new Date();state.downloadName=window.LPXCodec.fileName(state.completedAt);
+    log('survey_submitted',{questions:10});setStage('finish');$('fileName').textContent=state.downloadName;
+    // No SUS score is shown here: scoring is intended for researcher analysis.
+  }
+  function payload(){
+    return {schema:'LOCALPLAN-LPX/1',generator:'LOCALPLAN Lab v0.1',created_at:state.completedAt?.toISOString()||new Date().toISOString(),
+      session:{id:state.sessionId,nickname:state.participant,started_at:state.startedAt,completed_at:state.completedAt?.toISOString()||null,sharing_consent:state.shared===true},
+      experiment:{id:'cafe-create-table-1',title:'咖啡廳新增桌子',site:'local-offline',scenario_id:'cafe-12x8-v1',practice_started_ms:state.practiceStarted,task_started_ms:state.taskStarted,task_finished_ms:state.taskEnd,
+        flow:['practice','task','sus','voluntary_submission'],task_criteria:{apply_preset:true,shape:'table',width_m:1.2,depth_m:.8,angle_deg:90,target_center_m:{x_min:8.8,x_max:10.95,y_min:5.45,y_max:6.75}}},
+      task:{outcome:state.taskOutcome,duration_ms:state.taskEnd!==null?state.taskEnd-state.taskStarted:null,clicks:state.clicks.task,metrics:clone(state.metrics),criteria:checklist()},practice:{duration_ms:state.taskStarted-state.practiceStarted,clicks:state.clicks.practice,metrics:clone(state.practiceMetrics)},
+      questionnaire:{name:'System Usability Scale (SUS)',source:'Brooke (1996), research-team Chinese translation; not independently validated',items:clone(questions),answers:clone(state.answers),score:scoreSus(state.answers),scale:{min:1,max:5},optional_feedback:state.feedback},
+      layout:{field:{width_m:12,height_m:8},task_initial:[],preset_template:clone(seeded),after:clone(state.items)},events:clone(state.events)};
+  }
+  async function download(){
+    if(state.shared!==true||!state.completedAt)return;
+    try{
+      log('export_requested',{format:'lpx'});
+      const blob=await window.LPXCodec.encode(payload());const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=state.downloadName;document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),10000);state.downloadAt=new Date().toISOString();$('downloadMessage').textContent='已啟動下載。請回 Google 表單，上傳這個 .lpx 檔案並提交；單純下載不會把資料送給研究者。';
+    }catch(e){$('downloadMessage').textContent='下載失敗：'+(e?.message||String(e));}
+  }
+  function consent(decision){
+    state.shared=decision;$('downloadPanel').hidden=!decision;$('noSharePanel').hidden=decision;
+    document.querySelector('.consent-actions').hidden=true;
+    log('submission_choice',{willing:decision});
+    if(decision){
+      const configured=String(window.LOCALPLAN_LAB_FORM_URL||'').trim();
+      if(/^https:\/\/docs\.google\.com\/forms\//.test(configured)){$('formLink').href=configured;$('formLink').hidden=false;}
+    }
+  }
+  function setup(){
+    $('beginBtn').addEventListener('click',start);
+    $('presetBtn').addEventListener('click',applyPreset);$('addTableBtn').addEventListener('click',()=>create('table'));$('addRectBtn').addEventListener('click',()=>create('rectangle'));
+    $('duplicateBtn').addEventListener('click',duplicate);$('undoBtn').addEventListener('click',restore);
+    $('nextStageBtn').addEventListener('click',()=>state.stage==='practice'?startTask():finishTask());
+    $('skipTaskBtn').addEventListener('click',()=>{log('task_abandoned',{reason:'participant_selected'});taskEnd('abandoned');});
+    $('deselectBtn').addEventListener('click',clearSelection);$('turnBtn').addEventListener('click',()=>{const item=selected();if(item)updateSelected('angle',item.angle+90);});
+    $('centerBtn').addEventListener('click',()=>{const item=selected();if(!item)return;saveUndo();const before=clone(item);item.x=6;item.y=4;clampItem(item);log('center_object',{object_id:item.id,before,after:clone(item)});renderAll();});
+    $('deleteBtn').addEventListener('click',deleteSelected);
+    const fields={itemName:'name',itemX:'x',itemY:'y',itemW:'w',itemH:'h',itemAngle:'angle'};
+    Object.entries(fields).forEach(([control,prop])=>$(control).addEventListener('change',e=>updateSelected(prop,e.target.value)));
+    $('floor').addEventListener('pointerdown',e=>{if(e.target===$('floor')||e.target.classList.contains('floor-grid'))clearSelection();});
+    window.addEventListener('pointermove',handlePointerMove);window.addEventListener('pointerup',endGesture);window.addEventListener('pointercancel',endGesture);
+    $('susForm').addEventListener('submit',completeSurvey);
+    $('shareYes').addEventListener('click',()=>consent(true));$('shareNo').addEventListener('click',()=>consent(false));$('downloadBtn').addEventListener('click',download);
+    $('modalClose').addEventListener('click',()=>{$('modalBackdrop').hidden=true;});$('dialogOkay').addEventListener('click',()=>{$('modalBackdrop').hidden=true;});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modalBackdrop').hidden=true;if(inEditor())clearSelection();}});
+    document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&state.startedAt)eventClick(b.dataset.track||b.id||b.textContent.trim().slice(0,50));},true);
+    function tick(){if(state.stage==='task'&&state.taskStarted!==null)$('timeReadout').textContent='任務計時 '+((elapsed()-state.taskStarted)/1000).toFixed(1)+' s';raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);
+  }
+  setup();
+  // For console-based local QA only. No network action or persistent storage.
+  window.LOCALPLAN_LAB_QA={getState:()=>clone({stage:state.stage,items:state.items,metrics:state.metrics,flags:state.flags,taskOutcome:state.taskOutcome,answers:state.answers}),validate:()=>checklist(),scoreSus};
+})();
+
+</script>
+</body>
+</html>
