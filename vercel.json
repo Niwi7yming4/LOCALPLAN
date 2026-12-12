@@ -3,7 +3,29 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "headers": [
-    {"source":"/experiment/(.*)","headers":[{"key":"Cache-Control","value":"no-store"}]},
-    {"source":"/api/(.*)","headers":[{"key":"Cache-Control","value":"no-store"}]}
+    {
+      "source": "/experiment/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/experiment/index.html"
+    }
   ]
 }
