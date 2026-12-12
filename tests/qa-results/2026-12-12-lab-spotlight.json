@@ -1,0 +1,109 @@
+{
+  "schema": "LOCALPLAN_QA_SUMMARY/v1",
+  "date": "2026-12-12",
+  "tested_commit": "f7a289a273a126b3b4f817a7c86d13c6f6c094b1",
+  "surface": "LOCALPLAN full-app plus Lab",
+  "environment": {
+    "browser": "Playwright Chromium 1.66 headless",
+    "screen": "1440x900",
+    "backend": "local HTTP server: no live upload"
+  },
+  "results": {
+    "passed": 21,
+    "failed": 0,
+    "total": 21
+  },
+  "tests": [
+    {
+      "id": "blank-start",
+      "status": "passed"
+    },
+    {
+      "id": "top-tools-clean",
+      "status": "passed"
+    },
+    {
+      "id": "scene-menu",
+      "status": "passed"
+    },
+    {
+      "id": "factory-example",
+      "status": "passed"
+    },
+    {
+      "id": "close-square",
+      "status": "passed"
+    },
+    {
+      "id": "planning-in-project",
+      "status": "passed"
+    },
+    {
+      "id": "rel-available",
+      "status": "passed"
+    },
+    {
+      "id": "blank-reset",
+      "status": "passed"
+    },
+    {
+      "id": "tutorial-spotlight-start",
+      "status": "passed"
+    },
+    {
+      "id": "no-left-rail",
+      "status": "passed"
+    },
+    {
+      "id": "tutorial-create-equipment",
+      "status": "passed"
+    },
+    {
+      "id": "tutorial-set-height",
+      "status": "passed"
+    },
+    {
+      "id": "tutorial-complete",
+      "status": "passed"
+    },
+    {
+      "id": "free-exploration",
+      "status": "passed"
+    },
+    {
+      "id": "task-load",
+      "status": "passed"
+    },
+    {
+      "id": "task-check",
+      "status": "passed"
+    },
+    {
+      "id": "sus-shown",
+      "status": "passed"
+    },
+    {
+      "id": "finish-ready",
+      "status": "passed"
+    },
+    {
+      "id": "local-submit-fallback",
+      "status": "passed"
+    },
+    {
+      "id": "decoder-excludes-QA",
+      "status": "passed"
+    },
+    {
+      "id": "decoder-exports-current-fields",
+      "status": "passed"
+    }
+  ],
+  "data_policy": {
+    "nickname": "QA_自動測試_不納入研究",
+    "upload": false,
+    "downloaded": "local LPX",
+    "decoderQAExcludeDefault": true
+  },
+  "notes": "本 JSON 根據完整執行輸出的 21 個 PASS 逐項整理；原始 Vercel Sandbox 日誌隨會話到期未保留。Live cloud submit must be tested separately."
+}
