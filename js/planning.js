@@ -44,7 +44,7 @@
     const initial = context();
     const fixed = s.units.filter(u => u.locked || u.structure === true);
     const d = dialog('規劃依據', `<div id="planningPanel">
-      <p class="planning-intro">先把需求說清楚，再調整位置。每個方案都保留自己的情境與接近偏好，方便回頭確認為什麼這樣排。</p>
+      <p class="planning-intro">記錄需求、設備關係與活動頻率，方便比較配置。</p>
       <ol class="planning-steps"><li><b>說明任務</b><span>誰要在這裡做什麼？</span></li><li><b>確認條件</b><span>尺寸、固定設備與通行空間。</span></li><li><b>試排調整</b><span>保留原案，再改動副本。</span></li><li><b>同條件比較</b><span>看路程，也看仍有的問題。</span></li></ol>
       <div class="planning-tabs" role="tablist" aria-label="規劃資料"><button type="button" role="tab" id="planningTabContext" aria-controls="planningContext" aria-selected="true" data-plan-tab="planningContext">需求與條件</button><button type="button" role="tab" id="planningTabRel" aria-controls="planningRel" aria-selected="false" tabindex="-1" data-plan-tab="planningRel">接近偏好 REL</button><button type="button" role="tab" id="planningTabFlow" aria-controls="planningFlow" aria-selected="false" tabindex="-1" data-plan-tab="planningFlow">流量 From-To</button></div>
       <section id="planningContext" role="tabpanel" aria-labelledby="planningTabContext">

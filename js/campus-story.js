@@ -22,7 +22,7 @@
     const d=dialog('校園咖啡廳：先跟著一位顧客走一次',`<section id="campusStoryPanel">
       <p class="campus-story-lead">下課後，一位同學從左側入口進店。他先到櫃台點餐，在取餐處附近等候，拿到飲料後找座位或從另一側離開。這段時間裡，店員也在櫃台後方備料、製作與交付飲品。</p>
       <ol class="campus-story-steps"><li><strong>先看人在做什麼</strong><span>藍色代表顧客，棕色代表店員。箭頭呈現假設的活動順序。</span></li><li><strong>找出需要討論的位置</strong><span>看等候位置是否貼近取餐點、是否擋到其他人的通行，再決定要調整哪一處。</span></li><li><strong>保留原案，再動手試排</strong><span>載入後按「複製試排」，選取桌椅或取餐架移動，讓提出需求的人直接看見變化。</span></li></ol>
-      <p class="campus-story-source">本情境參考公開照片整理空間關係，以 LOCALPLAN 重建 20 × 7.4 m 假設尺度。圖中的 6 位顧客、3 位店員、位置與活動順序是情境設定；尚無來客頻率及服務時間資料。</p>
+      <p class="campus-story-source">此案例以參考照片重建空間關係，人物與活動路線用來示範操作。</p>
       <button id="campusStoryLoad" type="button" class="primary">載入校園咖啡廳情境</button>
     </section>`);
     $('campusStoryLoad').onclick=load;return d;
