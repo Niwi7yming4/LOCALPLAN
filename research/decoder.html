@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>LOCALPLAN LPX 解碼與彙整</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f5f4;color:#151515;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.6}.page{width:min(1120px,calc(100% - 32px));margin:36px auto 75px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ccc;padding-bottom:16px}.tag{font-size:11px;font-weight:750;letter-spacing:.15em;color:#777}h1{font-size:clamp(27px,4vw,40px);margin:10px 0}p{color:#555}.card{padding:25px;border:1px solid #d5d5d5;border-radius:8px;background:white;margin-top:20px}input[type=file]{width:100%;padding:18px;border:2px dashed #bbb;border-radius:8px;background:#fafafa}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button{font:inherit;font-weight:650;background:#fff;border:1px solid #aaa;border-radius:5px;padding:9px 15px;min-height:42px;cursor:pointer}button.primary{background:#222;color:white;border-color:#222}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){border-color:#444}.table-scroll{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e2e2}th{background:#f7f7f7}tbody tr:hover{background:#fafafa}.error{color:#bb273b;white-space:pre-wrap}.hint{font-size:12px;color:#777}.detail{white-space:pre-wrap;overflow:auto;background:#f6f6f5;border:1px solid #ddd;padding:16px;border-radius:5px;max-height:500px;font:12px/1.6 ui-monospace,monospace}select{font:inherit;padding:9px;margin-bottom:12px;max-width:100%}.summary{display:flex;gap:25px;flex-wrap:wrap}.stat strong{display:block;font-size:30px}.stat span{font-size:12px;color:#777}code{background:#eee;padding:1px 5px;border-radius:3px}
+</style></head><body>
+<main class="page"><header class="top"><div><div class="tag">LOCALPLAN / RESEARCHER ONLY</div><h1>LPX 實驗資料解碼器</h1></div><div class="tag">離線工具 · 無伺服器</div></header><p>匯入受試者提供的 <code>.lpx</code> 檔案，可以一次解析、檢查格式與彙整成 CSV。此工具不會上傳原始資料。</p>
+<section class="card"><label for="files"><strong>匯入 LPX 實驗紀錄</strong></label><p class="hint">從 Vercel Storage 下載 LPX 後，可一次選取多份。這裡不會上傳資料。</p><input type="file" accept=".lpx,application/octet-stream" id="files" multiple><label class="hint"><input type="checkbox" id="includeQA"> 在統計中包含自動化測試紀錄</label><div class="buttons"><button id="clear">清空已載入資料</button><button id="summaryCsv" class="primary" disabled>匯出摘要 CSV</button><button id="eventCsv" disabled>匯出事件 CSV</button><button id="json" disabled>匯出完整 JSON</button></div><p id="errors" class="error" role="alert"></p></section>
+<section class="card"><div class="summary"><div class="stat"><strong id="n">0</strong><span>實驗紀錄</span></div><div class="stat"><strong id="success">—</strong><span>成功完成</span></div><div class="stat"><strong id="sus">—</strong><span>平均 SUS 分數</span></div></div></section>
+<section class="card"><h2>受試者摘要</h2><div class="table-scroll"><table><thead><tr><th>紀錄編號</th><th>暱稱</th><th>結果</th><th>完成時間 (s)</th><th>任務點擊</th><th>建立</th><th>復原</th><th>SUS</th></tr></thead><tbody id="rows"><tr><td colspan="8">尚未匯入檔案。</td></tr></tbody></table></div></section>
+<section class="card"><h2>單筆內容</h2><label for="pick">選擇紀錄：</label><select id="pick"><option value="">尚未匯入資料</option></select><pre class="detail" id="detail">匯入資料後可檢查問卷、圖形和逐筆操作事件。</pre></section>
+<footer class="hint" style="margin-top:30px">格式：LOCALPLAN-LPX/1；二進位封裝＋壓縮，不是加密。SUS 依 Brooke（1996）奇數題正向、偶數題反向計分，總和 ×2.5，分數不是百分比。</footer></main>
+<script>
+/* LOCALPLAN Lab 1.0 — portable, unencrypted LPX archive.
+ * Header: 4-byte 'LPX1', 1-byte method (1=gzip, 2=xor-A5), 3 reserved bytes,
+ * 4-byte little-endian uncompressed byte count, 4-byte CRC32, payload bytes.
+ * XOR is a display-obfuscation fallback, NOT encryption. No private data protection is claimed.
+ */
+(function (root) {
+  'use strict';
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder('utf-8',{ fatal:true });
+  function crc32(bytes) {
+    let c=0xffffffff;
+    for(const b of bytes){c^=b;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);}
+    return (c^0xffffffff)>>>0;
+  }
+  async function gzip(bytes){
+    const stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  async function gunzip(bytes){
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  async function encode(data){
+    const source=encoder.encode(JSON.stringify(data));
+    if(source.length>20*1024*1024)throw new Error('資料太大，超過 20 MB。');
+    let method=2, payload=source.map(x=>x^0xa5);
+    if(typeof CompressionStream!=='undefined'){
+      try{payload=await gzip(source);method=1;}catch(_){/* fallback: display-only obfuscation */}
+    }
+    const out=new Uint8Array(16+payload.length);out.set([76,80,88,49,method,0,0,0]);
+    const view=new DataView(out.buffer);view.setUint32(8,source.length,true);view.setUint32(12,crc32(source),true);out.set(payload,16);
+    return new Blob([out],{type:'application/octet-stream'});
+  }
+  async function decode(bytesOrBlob){
+    const bytes=bytesOrBlob instanceof Blob?new Uint8Array(await bytesOrBlob.arrayBuffer()):new Uint8Array(bytesOrBlob);
+    if(bytes.length<17||String.fromCharCode(...bytes.slice(0,4))!=='LPX1')throw new Error('不是有效的 LPX v1 檔案。');
+    const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),method=bytes[4],size=view.getUint32(8,true),expected=view.getUint32(12,true);
+    if(size>20*1024*1024)throw new Error('檔案宣告的解碼長度超過 20 MB。');
+    const payload=bytes.slice(16);
+    let raw;
+    if(method===1){if(typeof DecompressionStream==='undefined')throw new Error('目前瀏覽器不支援解壓縮，請改用最新版 Chrome 或 Edge。');raw=await gunzip(payload);}
+    else if(method===2)raw=payload.map(x=>x^0xa5);
+    else throw new Error('不支援的 LPX 壓縮方式。');
+    if(raw.length!==size||crc32(raw)!==expected)throw new Error('資料不完整或檔案已損壞（CRC 不符）。');
+    const result=JSON.parse(decoder.decode(raw));
+    if(!result||result.schema!=='LOCALPLAN-LPX/1'||!result.session?.id)throw new Error('不支援的實驗資料結構。');
+    return result;
+  }
+  function fileName(date){
+    const d=date||new Date(),pad=x=>String(x).padStart(2,'0');
+    return '實驗_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+'.lpx';
+  }
+  root.LPXCodec={encode,decode,fileName,crc32};
+})(window);
+
+</script><script>
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id),list=[];
+  const isQA=d=>/^(QA[_-]|測試|AUTO[_-])/i.test(d.session?.nickname||'') || (d.session?.nickname||'').includes('自動測試');
+  const summary=d=>{
+    const events=Array.isArray(d.events)?d.events:[];
+    const taskEvents=events.filter(e=>e.phase==='task');
+    const changes=taskEvents.flatMap(e=>Array.isArray(e.edits)?e.edits:[]);
+    const count=(fn)=>changes.filter(fn).length;
+    const task=d.task||{},m=task.metrics||{},tut=d.tutorial||{},practice=d.practice||{};
+    return {session_id:d.session?.id||'',nickname:d.session?.nickname||'',is_test:isQA(d)?'QA':'',
+      started_at:d.session?.started_at||'',completed_at:d.session?.completed_at||'',
+      task_id:d.experiment?.id||'',task_outcome:task.outcome||'',
+      task_seconds:typeof task.duration_ms==='number'?Number((task.duration_ms/1000).toFixed(2)):'',
+      task_clicks:typeof task.clicks==='number'?task.clicks:(m.clicks||0),
+      tutorial_skipped:!!tut.skipped,tutorial_steps:tut.steps_done??tut.steps_completed??0,
+      tutorial_seconds:typeof tut.duration_ms==='number'?Number((tut.duration_ms/1000).toFixed(2)):'',
+      practice_seconds:typeof practice.duration_ms==='number'?Number((practice.duration_ms/1000).toFixed(2)):'',
+      practice_clicks:practice.metrics?.clicks??practice.clicks??0,
+      creates:count(x=>x.change==='added'),moves:count(x=>!!x.delta&&('x' in x.delta||'z' in x.delta)),
+      rotations:count(x=>!!x.delta&&('rot' in x.delta)),dimensions:count(x=>!!x.delta&&(['w','d','h'].some(k=>k in x.delta))),
+      undos:taskEvents.filter(e=>/undo|復原/i.test(e.control||'')).length,hints:m.hints??0,
+      sus_score:d.questionnaire?.score??'',
+      ...Object.fromEntries((d.questionnaire?.answers||[]).map((v,i)=>['SUS'+(i+1),v])),
+      feedback:d.questionnaire?.optional_feedback||''};
+  };
+  function csv(rows){if(!rows.length)return '';const keys=Object.keys(rows[0]);const q=v=>{let t=String(v??'');if(/^[=+@\-\t\r]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"';};return '\ufeff'+keys.map(q).join(',')+'\r\n'+rows.map(r=>keys.map(k=>q(r[k])).join(',')).join('\r\n');}
+  function downloadText(text,name,type='text/csv;charset=utf-8'){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+  function included(){return $('includeQA').checked?list:list.filter(x=>!isQA(x));}
+  function draw(){
+    const rows=included();$('n').textContent=String(rows.length);$('success').textContent=rows.length?String(rows.filter(x=>x.task.outcome==='success').length):'—';
+    const nums=rows.map(x=>x.questionnaire.score).filter(Number.isFinite);$('sus').textContent=nums.length?(nums.reduce((a,b)=>a+b,0)/nums.length).toFixed(1):'—';
+    ['summaryCsv','eventCsv','json'].forEach(id=>$(id).disabled=!rows.length);
+    $('rows').replaceChildren();$('pick').replaceChildren();
+    if(!rows.length){const row=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='尚未匯入檔案。';row.append(td);$('rows').append(row);const o=document.createElement('option');o.value='';o.textContent='尚未匯入資料';$('pick').append(o);$('detail').textContent='匯入資料後可檢查問卷、圖形和逐筆操作事件。';return;}
+    rows.forEach((d,i)=>{
+      const x=summary(d),tr=document.createElement('tr');[x.session_id.slice(0,12),x.nickname,x.task_outcome,x.task_seconds,x.task_clicks,x.creates,x.undos,x.sus_score].forEach(v=>{const td=document.createElement('td');td.textContent=String(v??'');tr.append(td);});$('rows').append(tr);
+      const option=document.createElement('option');option.value=String(i);option.textContent=x.session_id.slice(0,12)+' / '+x.nickname;$('pick').append(option);
+    });$('pick').value='0';updateDetail();
+  }
+  function updateDetail(){const i=Number($('pick').value),items=included();$('detail').textContent=Number.isInteger(i)&&items[i]?JSON.stringify(items[i],null,2):'請選擇一筆紀錄。';}
+  $('files').addEventListener('change',async e=>{
+    const files=[...e.target.files],bad=[];for(const file of files){
+      try{const data=await LPXCodec.decode(file);if(list.some(x=>x.session.id===data.session.id)){bad.push(file.name+'：重複的紀錄編號，已略過');continue;}list.push(data);}
+      catch(error){bad.push(file.name+'：'+(error.message||String(error)));}
+    }$('errors').textContent=bad.join('\n');e.target.value='';draw();
+  });
+  $('clear').addEventListener('click',()=>{list.length=0;$('errors').textContent='';draw();});$('pick').addEventListener('change',updateDetail);
+  $('summaryCsv').addEventListener('click',()=>downloadText(csv(included().map(summary)),'LOCALPLAN_Lab_摘要.csv'));
+  $('eventCsv').addEventListener('click',()=>{
+    const rows=included().flatMap(d=>(d.events||[]).map((e,i)=>({session_id:d.session.id,nickname:d.session.nickname,event_index:i+1,phase:e.phase,elapsed_ms:e.t_ms??e.ms??'',kind:e.kind,detail:JSON.stringify(Object.fromEntries(Object.entries(e).filter(([k])=>!['t_ms','ms','phase','kind'].includes(k))))})));
+    downloadText(csv(rows),'LOCALPLAN_Lab_操作事件.csv');
+  });
+  $('json').addEventListener('click',()=>downloadText(JSON.stringify(included(),null,2),'LOCALPLAN_Lab_完整資料.json','application/json;charset=utf-8'));
+  $('includeQA').addEventListener('change',draw);
+  draw();
+})();
+
+</script></body></html>
