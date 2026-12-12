@@ -1,0 +1,89 @@
+{
+  "schema": "LOCALPLAN_QA/v1",
+  "date": "2026-12-12",
+  "classification": "synthetic_developer_test",
+  "includeInSUS": false,
+  "sourceCommit": "e0b74c24787c090ffa3868683b6512958511c1f7",
+  "target": "main",
+  "browser": "Chromium Playwright",
+  "unit": "metres",
+  "checks": [
+    {
+      "name": "blank-sketch",
+      "ok": true,
+      "detail": "initial scene empty; model library 8 buttons"
+    },
+    {
+      "name": "project-scenarios",
+      "ok": true,
+      "detail": "workspace-clean preset menu provides blank/factory/cafe/campus"
+    },
+    {
+      "name": "spawn",
+      "ok": true,
+      "detail": "one model created"
+    },
+    {
+      "name": "cad-home",
+      "ok": true,
+      "detail": "initial x=3.23,z=2.37 saved after drag"
+    },
+    {
+      "name": "cad-magnetic-return",
+      "ok": true,
+      "detail": "near x=3.33,z=2.46 returned exactly 3.23,2.37"
+    },
+    {
+      "name": "cad-reference-guides",
+      "ok": true,
+      "detail": "temporary line shown/removed"
+    },
+    {
+      "name": "cad-alt-free",
+      "ok": true,
+      "detail": "Alt returns un-snapped cursor coordinates"
+    },
+    {
+      "name": "cad-shift-constraint",
+      "ok": true,
+      "detail": "Shift preserves one axis"
+    },
+    {
+      "name": "exact-extrusion",
+      "ok": true,
+      "detail": "h=1.20 -> 2.73; baseY=0 unchanged"
+    },
+    {
+      "name": "extrusion-undo",
+      "ok": true,
+      "detail": "undo returns h=1.20"
+    },
+    {
+      "name": "constraints-suite",
+      "ok": true,
+      "detail": "14 geometry/constraint tests"
+    },
+    {
+      "name": "integration-suite",
+      "ok": true,
+      "detail": "factory and cafe analyzers and undo"
+    },
+    {
+      "name": "planning-suite",
+      "ok": true
+    },
+    {
+      "name": "cafe-suite",
+      "ok": true
+    },
+    {
+      "name": "campus-suite",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "Test data do not represent actual participants",
+    "Lab current deployment must be updated separately",
+    "No full CAD solver; constraints are rule-based"
+  ]
+}

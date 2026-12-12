@@ -72,7 +72,7 @@ function conOverlay(){
   $('scene').insertAdjacentHTML('beforeend',`<g id="constraintOverlay" aria-label="尺寸與約束控制">${out.join('')}</g>`);
 }
 function conDimension(key){const u=s.units.find(v=>v.id===selected);if(!u||u.locked||u.dimensionLocks?.[key]!==undefined)return;const d=dialog(key==='w'?'設定長度':'設定寬度',`<label>尺寸 m<input id="conExact" type="number" min=".1" max="40" step=".05" value="${u[key]}"></label><button id="conExactApply" class="primary">套用</button>`);$('conExactApply').onclick=()=>{const v=Number($('conExact').value);if(!Number.isFinite(v)||v<.1||v>40){toast('尺寸需介於 0.1 至 40 m');return}if(conChange(()=>u[key]=v))d.close()};$('conExact').focus()}
-function conCancel(){if(CON.drag){const d=CON.drag;conAssign(d.before);CON.accepted=copy(s);CON.sceneRef=s;CON.drag=null;drag=null;try{cadSVG.releasePointerCapture(d.pointerId)}catch{}render();toast('已取消調整')}if(CON.pickTarget){CON.pickTarget=false;render()}}
+function conCancel(){if(window.LPCADSnap)window.LPCADSnap.clear();if(CON.drag){const d=CON.drag;conAssign(d.before);CON.accepted=copy(s);CON.sceneRef=s;CON.drag=null;drag=null;try{cadSVG.releasePointerCapture(d.pointerId)}catch{}render();toast('已取消調整')}if(CON.pickTarget){CON.pickTarget=false;render()}}
 function conHit(e){const hit=cadTarget(e);return typeof hit==='string'?hit:hit?.dataset.unit}
 // Before stage listeners, but after the mobile layer has chosen edit/browse or pinch.
 document.addEventListener('pointerdown',e=>{
@@ -85,6 +85,8 @@ document.addEventListener('pointerdown',e=>{
   if(u.locked){render();toast('物件已固定；解除固定後才能調整');return}
   if(handle?.classList.contains('locked')){render();toast('這個尺寸或方向已被約束；請先解除對應關係');return}
   const p=pointer(e),kind=handle?.dataset.conHandle||'move';
+  if(kind==='move'&&!u.cadHome)u.cadHome={x:fmt(u.x),z:fmt(u.z)};
+  if(window.LPCADSnap)window.LPCADSnap.clear();
   CON.drag={pointerId:e.pointerId,kind,unit:id,original:copy(u),before:copy(s),baseline:copy(baseline),p,startX:e.clientX,startY:e.clientY,changed:false};
   cadSVG.setPointerCapture(e.pointerId);renderScene();
 },true);
@@ -93,12 +95,12 @@ document.addEventListener('pointermove',e=>{
   const u=s.units.find(v=>v.id===d.unit),o=d.original,p=pointer(e),step=snap?.05:.01,round=v=>Math.round(v/step)*step;
   // Rebuild the candidate from the beginning of the gesture, avoiding solver drift.
   conAssign(d.before);const v=s.units.find(q=>q.id===d.unit);
-  if(d.kind==='move'){const [w,h]=size(o),x=o.x+p[0]-d.p[0],z=o.z+p[1]-d.p[1];v.x=Math.max(w/2,Math.min(s.W-w/2,snap?Math.round(x/grid)*grid:x));v.z=Math.max(h/2,Math.min(s.D-h/2,snap?Math.round(z/grid)*grid:z))}
+  if(d.kind==='move'){const x=o.x+p[0]-d.p[0],z=o.z+p[1]-d.p[1];if(window.LPCADSnap){const q=window.LPCADSnap.solve(s,o,x,z,{snapEnabled:snap,altKey:e.altKey,shiftKey:e.shiftKey});v.x=q.x;v.z=q.z;window.LPCADSnap.show(q.guides)}else{const [w,h]=size(o);v.x=Math.max(w/2,Math.min(s.W-w/2,x));v.z=Math.max(h/2,Math.min(s.D-h/2,z))}}
   else if(d.kind==='rotate'){const a=Math.atan2(p[1]-o.z,p[0]-o.x),b=Math.atan2(d.p[1]-o.z,d.p[0]-o.x);let angle=LPGeometry.angle(o)+(a-b)*180/Math.PI;if(CON.angleStep&&!e.altKey)angle=Math.round(angle/CON.angleStep)*CON.angleStep;v.angle=LPGeometry.normalize(Math.round(angle*10)/10);v.rot=Math.round(v.angle/90)%4}
   else {const local=LPGeometry.local(o,...p),key=d.kind[0]==='w'?'w':'d',axis=key==='w'?0:1,sign=d.kind.endsWith('+')?1:-1,fixed=-sign*o[key]/2,length=Math.max(.1,round(sign*(local[axis]-fixed))),other=key==='w'?'d':'w',ratio=o.dimensionLocks?.ratio||(e.shiftKey?o.w/o.d:null);v[key]=length;if(ratio)v[other]=key==='w'?length/ratio:length*ratio;const delta=sign*(length-o[key])/2,center=LPGeometry.transform(o,...(key==='w'?[delta,0]:[0,delta]));v.x=center[0];v.z=center[1]}
-  try{conAssign(LPConstraints.solve(s,d.before));CON.accepted=copy(s);CON.lastError='';d.changed=!conSame(s,d.before);renderScene();const out=$('conAngle');if(out)out.value=fmt(LPGeometry.angle(s.units.find(v=>v.id===d.unit)))}catch(error){conAssign(CON.accepted);conError(error.message);renderScene()}
+  try{conAssign(LPConstraints.solve(s,d.before));CON.accepted=copy(s);CON.lastError='';d.changed=!conSame(s,d.before);if(d.kind==='rotate'&&window.LPCADSnap)window.LPCADSnap.showAngle(s.units.find(q=>q.id===d.unit));renderScene();const out=$('conAngle');if(out)out.value=fmt(LPGeometry.angle(s.units.find(v=>v.id===d.unit)))}catch(error){conAssign(CON.accepted);conError(error.message);renderScene()}
 },true);
-for(const ev of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(ev,e=>{const d=CON.drag;if(!d||d.pointerId!==e.pointerId)return;e.stopImmediatePropagation();if(ev!=='pointerup'){conCancel();return}CON.drag=null;if(!conSame(s,d.before)){history.push({s:d.before,baseline:d.baseline,cam:copy(cam),view});if(history.length>80)history.shift()}try{cadSVG.releasePointerCapture(e.pointerId)}catch{}CON.accepted=copy(s);render()},true);
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(ev,e=>{const d=CON.drag;if(!d||d.pointerId!==e.pointerId)return;e.stopImmediatePropagation();if(ev!=='pointerup'){conCancel();return}CON.drag=null;if(window.LPCADSnap)window.LPCADSnap.clear();if(!conSame(s,d.before)){history.push({s:d.before,baseline:d.baseline,cam:copy(cam),view});if(history.length>80)history.shift()}try{cadSVG.releasePointerCapture(e.pointerId)}catch{}CON.accepted=copy(s);render()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(CON.drag||CON.pickTarget)){e.preventDefault();e.stopImmediatePropagation();conCancel()}else if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-con-dimension]')){e.preventDefault();conDimension(e.target.dataset.conDimension)}},true);
 window.addEventListener('blur',()=>{if(CON.drag)conCancel()});
 // Deferred modules install their validators before DOMContentLoaded. Restoring here
