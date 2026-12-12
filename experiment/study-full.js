@@ -17,8 +17,8 @@
     '我需要先學很多東西，才能開始使用這個系統。'
   ];
   const guide=[
-    {title:'選取 CNC 1',body:'在畫布中點選 CNC 1。',test:s=>s?.selected==='u2'},
-    {title:'修改高度',body:'在設備屬性中找到「高 m」，改成其他數值。',test:s=>{const a=s?.units?.find(x=>x.id==='u2');return !!a&&Math.abs(a.h-(state.tutorialOriginalHeight||0))>.09}},
+    {title:'新增設備',body:'點選左側「CNC」圖示，放入設備。',test:s=>!!s?.units?.some(u=>u.model==='cnc_small')},
+    {title:'修改高度',body:'在設備屬性中找到「高 m」，改成其他數值。',test:s=>{const a=s?.units?.find(x=>x.model==='cnc_small');return !!a&&state.tutorialOriginalHeight!==null&&Math.abs(a.h-state.tutorialOriginalHeight)>.09}},
     {title:'切換 3D',body:'按上方的「3D」看看。',test:s=>!!s?.seen3D}
   ];
   const now=()=>performance.now();
@@ -82,13 +82,14 @@
     showStage(stage);
     const r=await snapshot();
     state.lastSnapshot=r.snapshot;state.lastFull=r.full;
-    if(stage==='tutorial')state.tutorialOriginalHeight=r.snapshot?.units?.find(u=>u.id==='u2')?.h;
+    if(stage==='tutorial')state.tutorialOriginalHeight=null;
     if(stage==='task')state.taskInitial=clone(r.full);
     renderStudio();
   }
   function progressGuide(s){
     if(state.stage!=='tutorial')return;
     const next=guide[state.tutorialStep];if(!next||!next.test(s))return;
+    if(state.tutorialStep===0)state.tutorialOriginalHeight=s?.units?.find(u=>u.model==='cnc_small')?.h??null;
     log('tutorial_step_done',{step:state.tutorialStep+1,name:next.title});
     state.tutorialStep++;
     renderStudio();
@@ -104,6 +105,10 @@
     });
     $('learningHeadline').textContent=state.tutorialStep>=guide.length?'教學完成':'第 '+(state.tutorialStep+1)+' 步 / '+guide.length;
     $('learningDescription').textContent=state.tutorialStep>=guide.length?'可以開始自由試用。':guide[state.tutorialStep].body;
+    $('phaseTitle').textContent=state.tutorialStep>=guide.length?'教學完成':guide[state.tutorialStep].title;
+    $('phaseDesc').hidden=false;
+    $('phaseDesc').textContent=state.tutorialStep>=guide.length?'準備好就開始自由試用。':guide[state.tutorialStep].body;
+    send('focus-step',{step:state.tutorialStep});
   }
   const taskChecks=s=>{
     const pick=s?.units?.find(u=>u.id==='cafe_pickup');
@@ -121,12 +126,13 @@
   }
   function renderStudio(){
     const phase=state.stage,tut=phase==='tutorial',practice=phase==='practice',task=phase==='task';
+    $('studioPage').dataset.phase=phase;
     if(!tut&&!practice&&!task)return;
     $('phaseTag').textContent=tut?'教學':practice?'自由試用':'小任務 · 計時中';
     $('phaseTitle').textContent=tut?'跟著做三個動作':practice?'隨意試試看':'調整取餐架';
-    $('phaseDesc').hidden=tut;
+    $('phaseDesc').hidden=false;
     $('phaseDesc').textContent=tut?'':practice?'不限時間，想試什麼都可以。':'把取餐架調成 1.8 m 高，再切到 3D 看看。';
-    $('learningBanner').hidden=!tut;$('practiceGuide').hidden=!practice;
+    $('learningBanner').hidden=true;$('practiceGuide').hidden=!practice;
     $('skipTutorialBtn').hidden=!tut;$('resetPracticeBtn').hidden=!practice;$('hintTaskBtn').hidden=!task;$('skipTaskBtn').hidden=!task;
     $('nextStageBtn').textContent=tut?'進入自由探索 →':practice?'開始正式任務 →':'檢查成果 →';
     $('railHint').textContent=tut?'不計入任務時間。':practice?'準備好了再開始任務。':'做不到也可以繼續問卷。';
@@ -136,7 +142,7 @@
   async function begin(){
     if(!state.ready){$('fullConnection').textContent='載入中，請確認網頁連線';return;}
     state.startedAt=new Date().toISOString();state.startedMs=now();state.session=sessionId();state.nickname=$('nickname').value.trim().slice(0,32)||'匿名';
-    state.tutorialStarted=since();log('session_start',{lab_version:'0.4-full',product_version:'0.24'});
+    state.tutorialStarted=since();log('session_start',{lab_version:'0.5-spotlight',product_version:'0.24.1'});
     try{await changePhase('tutorial',true)}catch(e){$('fullConnection').textContent='無法開始：'+e.message;}
   }
   async function leaveTutorial(skipped){
@@ -192,9 +198,9 @@
     showStage('finish');$('fileName').textContent=state.downloadName;
   }
   function payload(){
-    return {schema:'LOCALPLAN-LPX/1',generator:'LOCALPLAN Lab v0.4 (full product)',created_at:state.completedAt?.toISOString()||new Date().toISOString(),
+    return {schema:'LOCALPLAN-LPX/1',generator:'LOCALPLAN Lab v0.5 (full product)',created_at:state.completedAt?.toISOString()||new Date().toISOString(),
       session:{id:state.session,nickname:state.nickname,started_at:state.startedAt,completed_at:state.completedAt?.toISOString()||null,sharing_consent:state.shared===true,server_receipt:state.uploadReceipt},
-      experiment:{id:'cafe-pickup-height-1.8-and-3d',study_design:'full-functional-product',product_version:'v0.24',
+      experiment:{id:'cafe-pickup-height-1.8-and-3d',study_design:'full-functional-product',product_version:'v0.24.1',
         note:'Real LOCALPLAN interface is loaded in an isolated experiment frame; all product tools available',
         scenario:'LPCafeStory original 12x8m',target_height_m:1.8,criteria:taskChecks(state.lastSnapshot),
         flow:['tutorial','free_exploration','task','SUS','voluntary_submission']},

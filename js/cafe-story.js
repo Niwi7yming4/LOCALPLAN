@@ -37,7 +37,7 @@
       <div class="cafe-story-brief"><strong>把一句話拆成可調整的條件</strong><ul><li>場地 12 × 8 m，四張雙人桌、八張椅子。</li><li>吧台位置與尺寸固定，其餘家具保留原尺寸。</li><li>入口預留 2 m 寬的連續區域；此為案例假設。</li><li>兩案使用相同的假設頻率與 0.25 m 導航格網。</li></ul></div>
       <div class="cafe-story-options"><article><h3>原案：先把家具放進去</h3><p>中央桌組占到入口保留區；左後方椅子的起身淨空碰到邊界；取餐架離吧台較遠。</p><button id="cafeStoryOriginal" type="button">載入原案</button></article><article><h3>調整案：依店主的要求試排</h3><p>將中央桌組移到右側、後排桌組往內移，取餐架移近吧台。座位、家具尺寸與活動頻率保持一致。</p><button id="cafeStoryAdjusted" type="button" class="primary">載入調整案</button></article></div>
       <div class="cafe-story-results"><table><caption>同條件靜態檢查，直接由目前引擎計算</caption><thead><tr><th>指標</th><th>原案</th><th>調整案</th></tr></thead><tbody><tr><th>空間問題設備</th><td>${a.bad.size} 個</td><td>${b.bad.size} 個</td></tr><tr><th>占用入口保留區</th><td>${blocked(cases.original)} 個</td><td>${blocked(cases.adjusted)} 個</td></tr><tr><th>不可達連線</th><td>${a.missing} 條</td><td>${b.missing} 條</td></tr><tr><th>可達路線加權距離</th><td>${fmt(a.dist)} m/h</td><td>${fmt(b.dist)} m/h</td></tr></tbody></table></div>
-      <p class="cafe-story-note">這是虛構需求與假設資料的產品示範。入口區的家具占用另依投影範圍檢查，不算進引擎的「空間問題設備」。加權距離包含所列顧客與員工的活動路段，不代表實測績效、金錢成本或通道法規認證。</p>
+      <p class="cafe-story-note">這份範例使用設定的場地與活動頻率；可載入後自行修改，再查看路程與空間變化。</p>
       <p>載入後，可在畫布繼續拖曳、旋轉與設定約束；用「規劃依據」檢視需求、REL 接近理由及每條連線的假設頻率。調整案已附原案，可直接開啟「比較」。載入會保留一步復原紀錄。</p>
     </section>`);
     $('cafeStoryOriginal').onclick = () => load('original');

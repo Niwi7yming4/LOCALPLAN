@@ -50,7 +50,7 @@
     if(stage==='task')for(const key of Object.keys(models))if(!originalModelIds.has(key))delete models[key];
     if($('dialog')?.open)$('dialog').close();
     if(typeof SIM!=='undefined'&&SIM.active&&typeof opStop==='function')opStop();
-    if(stage==='tutorial'||stage==='practice')s=preset('factory');
+    if(stage==='tutorial'||stage==='practice')s=window.LOCALPLAN_SKETCH?.blankScene()||Object.assign(preset('factory'),{name:'空白草圖',units:[],links:[]});
     if(stage==='task'){
       if(!window.LPCafeStory)throw Error('缺少正式 LOCALPLAN 咖啡廳案例模組');
       s=clone(LPCafeStory.build(models).original);
@@ -69,6 +69,7 @@
   function setPhase(next,doReset){
     if(doReset)reset(next);
     phase=next;recording=['tutorial','practice','task'].includes(phase);prior=sceneLite();
+    if(next!=='tutorial')window.LPLabSpotlight?.hide();
     send('phase-ready',{phase,snapshot:prior,full:doReset?sceneFull():null});
   }
   window.addEventListener('message',e=>{
@@ -77,8 +78,9 @@
     const p=e.data;if(!p||p.channel!==CHANNEL)return;
     try{
       if(p.kind==='set-phase')setPhase(p.phase,p.reset===true);
+      else if(p.kind==='focus-step'&&phase==='tutorial')window.LPLabSpotlight?.show(Number(p.step));
       else if(p.kind==='get-snapshot')send('snapshot',{requestId:p.requestId,snapshot:sceneLite(),full:sceneFull()});
-      else if(p.kind==='ping')send('ready',{version:'full-v0.24',capabilities:['2d','2.5d','3d','models','constraints','clearance','rel','flow','compare','height']});
+      else if(p.kind==='ping')send('ready',{version:'full-v0.25',capabilities:['2d','2.5d','3d','models','constraints','clearance','rel','flow','compare','height']});
     }catch(err){send('bridge-error',{requestId:p.requestId,message:String(err?.message||err).slice(0,200)})}
   });
   // Capture at the container layer, not by replacing the product's own controls.
@@ -93,7 +95,7 @@
   document.addEventListener('pointerup',e=>{if(e.target.closest('#scene'))capture('pointerup','canvas-gesture');},true);
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z')capture('shortcut','undo')},true);
   document.addEventListener('DOMContentLoaded',()=>{
-    try{initialized=true;prior=sceneLite();send('ready',{version:'full-v0.24',capabilities:['2d','2.5d','3d','models','constraints','clearance','rel','flow','compare','height']});}
+    try{initialized=true;prior=sceneLite();send('ready',{version:'full-v0.25',capabilities:['2d','2.5d','3d','models','constraints','clearance','rel','flow','compare','height']});}
     catch(err){send('bridge-error',{message:String(err?.message||err).slice(0,200)})}
   });
   window.LPLabBridgeQA={ping:()=>send('ready'),snapshot:()=>sceneFull(),get phase(){return phase},get initialized(){return initialized}};
