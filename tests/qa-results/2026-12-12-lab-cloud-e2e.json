@@ -1,0 +1,59 @@
+{
+  "schema": "LOCALPLAN_LIVE_QA/1",
+  "date": "2026-12-12",
+  "target": "https://localplan-lab-study.vercel.app/experiment/index.html",
+  "commit": "209bec6d015c0ca1f311e9322ec2c4a1d91d7883",
+  "classification": "synthetic_QA",
+  "includeInResearch": false,
+  "nickname": "QA_CAD20261212_AUTO",
+  "receipt": "fa58df393ecfe65e",
+  "checks": [
+    {
+      "step": "entry",
+      "passed": true,
+      "details": "styled and connected"
+    },
+    {
+      "step": "tutorial",
+      "passed": true,
+      "details": "blank scene, spotlight active, 3 steps"
+    },
+    {
+      "step": "practice",
+      "passed": true,
+      "details": "full editor available"
+    },
+    {
+      "step": "task",
+      "passed": true,
+      "details": "pickup shelf h=1.8 m, used 3D, outcome success"
+    },
+    {
+      "step": "SUS",
+      "passed": true,
+      "details": "10 answers, synthetic score 50"
+    },
+    {
+      "step": "private_submission",
+      "passed": true,
+      "details": "receipt fa58df393ecfe65e"
+    },
+    {
+      "step": "storage",
+      "passed": true,
+      "details": "private Blob store counted 3 objects after test"
+    },
+    {
+      "step": "decoder",
+      "passed": true,
+      "details": "LPX binary decoded with QA filter on, summary CSV available"
+    },
+    {
+      "step": "assets",
+      "passed": true,
+      "details": "Lab HTML,CSS,JS,CAD snapping,decoder responded 200"
+    }
+  ],
+  "errorCount": 0,
+  "note": "Automated test; not a human subject. Distinct from real study records."
+}
