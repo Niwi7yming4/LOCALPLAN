@@ -5,12 +5,15 @@
   'use strict';
   const CHANNEL='LOCALPLAN-LAB-v1';
   const originalModelIds=new Set(Object.keys(models));
-  let phase='idle',initialized=false,seen3D=false,prior=null,recording=false;
+  let phase='idle',group='size',initialized=false,seen3D=false,prior=null,recording=false;
+  const tasks=window.LPLabTasks;
   const clone=x=>JSON.parse(JSON.stringify(x));
   function send(kind,data={}) { window.parent.postMessage({channel:CHANNEL,kind,...data},location.protocol==='file:'?'*':location.origin); }
   function sceneLite(){
     const all=Array.isArray(s?.units)?s.units:[];
-    return {view,selected,seen3D,mobileUI:document.body.classList.contains('mobile-ui'),sceneName:String(s.name||''),sceneId:String(s.id||''),scenario:s.meta?.cafeStory||null,
+    const l=s.links?.find(q=>q.a==='lab_from'&&q.b==='lab_to'),from=all.find(u=>u.id==='lab_from'),to=all.find(u=>u.id==='lab_to'),worker=all.find(u=>u.id==='lab_worker');
+    const path=l&&from&&to?route(from,to,s):null;
+    return {view,selected,seen3D,labScenario:s.meta?.labScenario||null,viaOpen:!!VIA.open,links:(s.links||[]).map(q=>({a:q.a,b:q.b,f:q.f,via:clone(q.via||[])})),routeValid:!!path,routeLength:path?.length??null,workerAssigned:worker?.operation?.from==='lab_from'&&worker?.operation?.to==='lab_to',mobileUI:document.body.classList.contains('mobile-ui'),sceneName:String(s.name||''),sceneId:String(s.id||''),scenario:s.meta?.cafeStory||null,
       count:all.length, units:all.map(u=>({id:u.id,model:u.model,name:u.name,x:u.x,z:u.z,h:u.h,w:u.w,d:u.d,rot:u.rot,locked:!!u.locked})),
       relationships:(s.planning?.relationships||[]).length};
   }
@@ -28,6 +31,9 @@
       if(Object.keys(delta).length)out.push({id:item.id,change:'updated',delta});
     }
     for(const item of a.units)if(!b.units.some(u=>u.id===item.id))out.push({id:item.id,change:'deleted'});
+    const oldLinks=new Map((a.links||[]).map(q=>[q.a+'|'+q.b,q]));
+    for(const q of b.links||[]){const p=oldLinks.get(q.a+'|'+q.b);if(JSON.stringify(p)!==JSON.stringify(q))out.push({change:'route_updated',a:q.a,b:q.b,before:p||null,after:q,route_length_m:b.routeLength,route_valid:b.routeValid});}
+    for(const q of a.links||[])if(!(b.links||[]).some(v=>v.a===q.a&&v.b===q.b))out.push({change:'route_deleted',a:q.a,b:q.b,before:q});
     return out.slice(0,40);
   }
   let reported=0,phaseGeneration=0,observedSignature='',observedAt=0;
@@ -54,8 +60,8 @@
   setInterval(()=>{
     if(!recording||timers.size||canvasPointers.size||!prior)return;
     const next=sceneLite(),edits=changed(prior,next);
-    if(!edits.length&&next.selected===prior.selected&&next.view===prior.view){observedSignature='';return;}
-    const signature=JSON.stringify([next.units,next.selected,next.view]);
+    if(!edits.length&&next.selected===prior.selected&&next.view===prior.view&&next.viaOpen===prior.viaOpen){observedSignature='';return;}
+    const signature=JSON.stringify([next.units,next.links,next.selected,next.view,next.viaOpen]);
     if(signature!==observedSignature){observedSignature=signature;observedAt=performance.now();return;}
     if(performance.now()-observedAt>=120)record('scene_change',edits.length?'scene-edit':next.selected!==prior.selected?'canvas-selection':'view-change',next);
   },100);
@@ -64,7 +70,15 @@
     if(stage==='task')for(const key of Object.keys(models))if(!originalModelIds.has(key))delete models[key];
     if($('dialog')?.open)$('dialog').close();
     if(typeof SIM!=='undefined'&&SIM.active&&typeof opStop==='function')opStop();
-    if(['tutorial','practice','task'].includes(stage))s=window.LOCALPLAN_SKETCH?.blankScene()||Object.assign(preset('factory'),{name:'空白草圖',units:[],links:[]});
+    if(['tutorial','practice','task'].includes(stage)){
+      const f=tasks.fixture(group,stage);
+      s=window.LOCALPLAN_SKETCH?.blankScene()||Object.assign(preset('factory'),{name:'空白草圖',units:[],links:[]});
+      s.name=f.name;s.meta={labScenario:f.key};s.units=f.units.map(a=>unit(...a));s.links=clone(f.links);
+      if(group==='route'){
+        const worker=s.units.find(u=>u.id==='lab_worker');worker.clear=0;worker.operation={from:'lab_from',to:'lab_to',pickup:1,drop:1};
+        s.units.find(u=>u.id==='lab_obstacle').locked=true;
+      }
+    }
     baseline=null;history=[];selected=null;drag=null;orbitDrag=null;
     view='plan';showFlow=false;showClear=true;linking=false;linkFrom=null;snap=true;zoom=1;
     if(typeof LIB!=='undefined'){LIB.mode='normal';LIB.query='';LIB.category='全部';}
@@ -76,10 +90,13 @@
     render();if(typeof cadFit==='function')cadFit();
     seen3D=false;prior=sceneLite();reported=0;
   }
-  function setPhase(next,doReset){
-    invalidateCaptures();
+  function setPhase(next,doReset,nextGroup){
+    invalidateCaptures();recording=false;
+    if(Object.hasOwn(tasks.groups,nextGroup))group=nextGroup;
+    phase=next;
     if(doReset)reset(next);
-    phase=next;recording=['tutorial','practice','task'].includes(phase);prior=sceneLite();
+    else if(next!=='tutorial')renderScene();
+    recording=['tutorial','practice','task'].includes(phase);prior=sceneLite();
     if(next!=='tutorial')window.LPLabSpotlight?.hide();
     send('phase-ready',{phase,snapshot:prior,full:doReset?sceneFull():null});
   }
@@ -88,12 +105,26 @@
     if(location.protocol!=='file:'&&e.origin!==location.origin)return;
     const p=e.data;if(!p||p.channel!==CHANNEL)return;
     try{
-      if(p.kind==='set-phase')setPhase(p.phase,p.reset===true);
-      else if(p.kind==='focus-step'&&phase==='tutorial')window.LPLabSpotlight?.show(Number(p.step));
+      if(p.kind==='set-phase')setPhase(p.phase,p.reset===true,p.group);
+      else if(p.kind==='focus-step'&&phase==='tutorial')window.LPLabSpotlight?.show(group,Number(p.step));
       else if(p.kind==='get-snapshot')send('snapshot',{requestId:p.requestId,snapshot:sceneLite(),full:sceneFull()});
       else if(p.kind==='ping')send('ready',{version:'full-v0.25',capabilities:['2d','2.5d','3d','models','constraints','clearance','rel','flow','compare','height']});
     }catch(err){send('bridge-error',{requestId:p.requestId,message:String(err?.message||err).slice(0,200)})}
   });
+  // Non-interactive lab-only destination marker; native route nodes remain the controls.
+  const labRenderScene=renderScene;
+  renderScene=function(...args){
+    const result=labRenderScene.apply(this,args);
+    if(group==='route'&&['tutorial','task'].includes(phase)&&view!=='3d'){
+      const target=tasks.fixture(group,phase).target,project=view==='iso'?(x,z)=>projectIso(x,z,.035):projectPlan;
+      const corners=[[-.65,-.65],[.65,-.65],[.65,.65],[-.65,.65]].map(([dx,dz])=>project(target[0]+dx,target[1]+dz));
+      const center=project(...target);
+      const el=document.createElementNS('http://www.w3.org/2000/svg','g');el.id='labRouteTarget';el.setAttribute('pointer-events','none');
+      el.setAttribute('aria-label','指定路線區域');el.innerHTML='<polygon points="'+corners.map(p=>p.join(',')).join(' ')+'" fill="#43b581" fill-opacity=".19" stroke="#16854e" stroke-width="3" vector-effect="non-scaling-stroke" stroke-dasharray="5 3"/><circle cx="'+center[0]+'" cy="'+center[1]+'" r="3" fill="#16854e"/>';
+      $('scene').insertBefore(el,$('scene').querySelector('[aria-label="動線節點"]')||null);
+    }
+    return result;
+  };
   // Capture at the container layer, not by replacing the product's own controls.
   document.addEventListener('click',e=>{
     const t=e.target.closest?.('button,[data-unit]');if(!t||t.closest('#scene'))return;

@@ -1,9 +1,7 @@
 /* LOCALPLAN Lab — teach inside the actual tool, one highlighted control at a time. */
 (function(){
   'use strict';
-  const steps=[
-    {selector:'#library [data-model="cnc_small"]',title:'放入 CNC 設備',body:'點一下，把設備放進畫布。'}
-  ];
+  let group='size';
   const mobile=()=>document.body.classList.contains('mobile-ui')||matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1000px)').matches;
   let current=-1,root=null,covers=[],outline=null,note=null,observer=null,scheduled=false,needsScroll=false;
   function make(){
@@ -30,7 +28,7 @@
     scheduled=false;
     if(current<0)return;
     if(mobile()){if(root)root.hidden=true;return;}
-    const config=steps[current],target=document.querySelector(config.selector);
+    const config=window.LPLabTasks.groups[group]?.guide[current],target=config&&document.querySelector(config.selector);
     if(!target||!target.isConnected){root.hidden=true;return;}
     if(needsScroll){needsScroll=false;target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});}
     const r=target.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight;
@@ -52,8 +50,9 @@
     note.style.width=nw+'px';note.style.left=Math.max(12,Math.min(vw-nw-12,x))+'px';note.style.top=noteY+'px';
   }
   function schedule(){if(current<0||scheduled)return;scheduled=true;requestAnimationFrame(update);}
-  function show(step){
-    if(!Number.isInteger(step)||step<0||step>=steps.length){hide();return;}
+  function show(nextGroup,step){
+    if(Object.hasOwn(window.LPLabTasks.groups,nextGroup))group=nextGroup;
+    if(!Number.isInteger(step)||step<0||step>=window.LPLabTasks.groups[group].guide.length){hide();return;}
     make();
     const switched=step!==current;current=step;needsScroll=switched;
     if(!observer){

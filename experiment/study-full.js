@@ -1,10 +1,11 @@
-/* LOCALPLAN Lab v0.6: one-placement short study, full product. */
+/* LOCALPLAN Lab v0.7: three assigned tasks, full product. */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
   const CHANNEL='LOCALPLAN-LAB-v1';
   const frame=$('fullAppFrame');
-  const LAB_VERSION='0.6-placement', TASK_ID='sketch-place-pallet-rack-v1', TASK_MODEL='pallet_rack_small', TASK_LABEL='小型供料架／棧板';
+  const tasks=window.LPLabTasks, LAB_VERSION=tasks.version;
+  let assignment=null, taskDef=null, guide=[];
   const questions=[
     '我想我會經常使用這個系統。',
     '我覺得這個系統有不必要的複雜之處。',
@@ -17,9 +18,6 @@
     '使用這個系統時，我感到很有信心。',
     '我需要先學很多東西，才能開始使用這個系統。'
   ];
-  const guide=[
-    {title:'新增 CNC 設備',body:'從素材庫點選 CNC 放入畫布；手機請先點「素材」。',test:s=>!!s?.units?.some(u=>u.model==='cnc_small')}
-  ];
   const now=()=>performance.now();
   const clone=x=>JSON.parse(JSON.stringify(x));
   const round=(n,d=2)=>Number(n.toFixed(d));
@@ -27,7 +25,7 @@
   const state={stage:'welcome',ready:false,session:'',nickname:'匿名',startedAt:null,completedAt:null,startedMs:null,
     tutorialStarted:null,tutorialEnd:null,tutorialStep:0,tutorialMode:null,tutorialSkipped:false,
     practiceStarted:null,practiceEnd:null,taskStarted:null,taskEnd:null,taskOutcome:null,
-    taskInitial:null,taskFinal:null,taskCriteria:null,placedIds:new Set(),finishing:false,transitioning:false,lastSnapshot:null,lastFull:null,
+    taskInitial:null,taskFinal:null,taskCriteria:null,finishing:false,transitioning:false,lastSnapshot:null,lastFull:null,
     surveyStarted:null,surveyEnd:null,
     answers:Array(10).fill(null),feedback:'',events:[],metrics:{tutorial:{clicks:0,changes:0},practice:{clicks:0,changes:0},task:{clicks:0,changes:0,hints:0}},
     shared:null,uploadReceipt:null,serverReady:false,serverChecked:false,downloadName:null};
@@ -75,27 +73,28 @@
     if(e.action==='change'||delta.edits.length)state.metrics[ph].changes++;
     if(ph==='tutorial')progressGuide(msg.snapshot);
     if(ph==='task'&&state.stage==='task'){
-      if(e.action==='click'&&e.control===TASK_MODEL)for(const edit of delta.edits)if(edit.change==='added'&&edit.model===TASK_MODEL)state.placedIds.add(edit.id);
       renderChecks();
       if(state.taskStarted!==null&&!state.finishing&&taskChecks(msg.snapshot).every(c=>c.ok))void endTask('success');
     }
   }
   async function changePhase(stage,reset=false){
     if(!state.ready)throw Error('完整版 LOCALPLAN 尚未載入');
-    send('set-phase',{phase:stage,reset});
+    send('set-phase',{phase:stage,reset,group:assignment.group});
     showStage(stage);
     const r=await snapshot();
     state.lastSnapshot=r.snapshot;state.lastFull=r.full;
     if(stage==='tutorial')state.tutorialMode=r.snapshot.mobileUI?'text':'spotlight';
-    if(stage==='task'){state.taskInitial=clone(r.full);state.placedIds.clear();}
+    if(stage==='task')state.taskInitial=clone(r.full);
     renderStudio();
   }
   function progressGuide(s){
     if(state.stage!=='tutorial')return;
-    const next=guide[state.tutorialStep];if(!next||!next.test(s))return;
-    log('tutorial_step_done',{step:state.tutorialStep+1,name:next.title});
-    state.tutorialStep++;
-    renderStudio();
+    let advanced=false;
+    while(guide[state.tutorialStep]?.test(s)){
+      const next=guide[state.tutorialStep];log('tutorial_step_done',{step:state.tutorialStep+1,name:next.title});
+      state.tutorialStep++;advanced=true;
+    }
+    if(advanced)renderStudio();
   }
   function renderGuide(){
     const root=$('instructionList');root.replaceChildren();
@@ -111,11 +110,14 @@
     $('phaseTitle').textContent=state.tutorialStep>=guide.length?'教學完成':guide[state.tutorialStep].title;
     $('phaseDesc').hidden=false;
     $('phaseDesc').textContent=state.tutorialStep>=guide.length?'準備好就開始自由試用。':guide[state.tutorialStep].body;
-    send('focus-step',{step:state.tutorialStep});
+    send('focus-step',{step:state.tutorialStep,group:assignment.group});
   }
-  const taskChecks=s=>[
-    {label:'放入一個'+TASK_LABEL,ok:!!s?.units?.some(u=>u.model===TASK_MODEL&&state.placedIds.has(u.id)&&!(state.taskInitial?.state?.units||[]).some(v=>v.id===u.id))}
-  ];
+  const taskChecks=s=>{
+    if(!taskDef)return [];
+    const checks=taskDef.checks(s,state.taskInitial?.state);
+    const correctFixture=s?.labScenario===tasks.fixture(assignment.group,'task').key;
+    return checks.map(c=>({...c,ok:correctFixture&&!!c.ok}));
+  };
   function renderChecks(){
     if(state.stage!=='task')return;
     const checks=taskChecks(state.lastSnapshot),root=$('instructionList');root.replaceChildren();
@@ -127,9 +129,9 @@
     $('studioPage').dataset.phase=phase;
     if(!tut&&!practice&&!task)return;
     $('phaseTag').textContent=tut?'教學':practice?'自由試用':'小任務 · 計時中';
-    $('phaseTitle').textContent=tut?'跟著放入設備':practice?'隨意試試看':'放入指定設備';
+    $('phaseTitle').textContent=tut?'跟著操作':practice?'隨意試試看':taskDef.title;
     $('phaseDesc').hidden=false;
-    $('phaseDesc').textContent=tut?'':practice?'可試用約 30–60 秒，也可以直接開始任務。':'從素材庫新增一個小型供料架／棧板。完成後自動進入問卷。';
+    $('phaseDesc').textContent=tut?'':practice?'可試用約 30–60 秒，也可以直接開始任務。':taskDef.instruction+' 完成後自動進入問卷。';
     $('learningBanner').hidden=true;$('practiceGuide').hidden=!practice;
     $('skipTutorialBtn').hidden=!tut;$('resetPracticeBtn').hidden=!practice;$('hintTaskBtn').hidden=!task;$('skipTaskBtn').hidden=!task;
     $('nextStageBtn').textContent=tut?'進入自由探索 →':practice?'開始正式任務 →':'檢查成果 →';
@@ -140,8 +142,9 @@
   async function begin(){
     if(state.transitioning||state.stage!=='welcome')return;
     if(!state.ready){$('fullConnection').textContent='載入中，請確認網頁連線';return;}
+    assignment=tasks.assign();taskDef=tasks.groups[assignment.group];guide=taskDef.guide;
     state.startedAt=new Date().toISOString();state.startedMs=now();state.session=sessionId();state.nickname=$('nickname').value.trim().slice(0,32)||'匿名';
-    state.tutorialStarted=since();log('session_start',{lab_version:LAB_VERSION,product_version:'0.24.1',task_id:TASK_ID});
+    state.tutorialStarted=since();log('session_start',{lab_version:LAB_VERSION,product_version:'0.24.1',task_id:taskDef.id,task_group:assignment.group,assignment_method:assignment.method});
     state.transitioning=true;try{await changePhase('tutorial',true)}catch(e){$('fullConnection').textContent='無法開始：'+e.message;}finally{state.transitioning=false;}
   }
   async function leaveTutorial(skipped){
@@ -158,7 +161,7 @@
     state.transitioning=true;state.practiceEnd=since();log('practice_end',{});
     try{
       await changePhase('task',true);
-      state.taskStarted=since();log('task_start',{id:TASK_ID,target_model:TASK_MODEL});
+      state.taskStarted=since();log('task_start',{id:taskDef.id,group:assignment.group,target:taskDef.target});
     }catch(e){$('fullConnection').textContent=e.message;}
     finally{state.transitioning=false;}
   }
@@ -168,7 +171,7 @@
     const checks=taskChecks(s);
     if(checks.every(c=>c.ok)){await endTask('success');return;}
     log('task_check_failed',{remaining:checks.filter(c=>!c.ok).map(c=>c.label)});
-    $('taskStatus').hidden=false;$('taskStatus').textContent='尚未放入指定設備。請從素材庫點選小型供料架／棧板。';
+    $('taskStatus').hidden=false;$('taskStatus').textContent='尚未達成：'+checks.filter(c=>!c.ok).map(c=>c.label).join('、')+'。';
   }
   async function endTask(outcome){
     if(state.stage!=='task'||state.taskStarted===null||state.taskEnd!==null||state.finishing)return;
@@ -187,7 +190,7 @@
     state.metrics.task.hints++;const c=taskChecks(state.lastSnapshot).find(x=>!x.ok);
     log('hint_requested',{criterion:c?.label||'none'});
     $('taskStatus').hidden=false;
-    $('taskStatus').textContent=c?'從素材庫點選小型供料架／棧板；手機請先點「素材」。':'已完成放置，可以按「檢查成果」。';
+    $('taskStatus').textContent=c?taskDef.hint:'已完成，可以按「檢查成果」。';
   }
   function buildSurvey(){
     const root=$('susItems');root.replaceChildren();
@@ -209,15 +212,15 @@
     showStage('finish');$('fileName').textContent=state.downloadName;
   }
   function payload(){
-    return {schema:'LOCALPLAN-LPX/1',generator:'LOCALPLAN Lab v0.6 (short placement study)',created_at:state.completedAt?.toISOString()||new Date().toISOString(),
+    return {schema:'LOCALPLAN-LPX/1',generator:'LOCALPLAN Lab v0.7 (three-task study)',created_at:state.completedAt?.toISOString()||new Date().toISOString(),
       session:{id:state.session,nickname:state.nickname,started_at:state.startedAt,completed_at:state.completedAt?.toISOString()||null,sharing_consent:state.shared===true,server_receipt:state.uploadReceipt},
-      experiment:{id:TASK_ID,lab_version:LAB_VERSION,study_design:'full-functional-product',product_version:'v0.24.1',
+      experiment:{id:taskDef?.id||null,group:assignment?.group||null,assignment_method:assignment?.method||null,lab_version:LAB_VERSION,study_design:'full-functional-product',product_version:'v0.24.1',
         note:'Real LOCALPLAN interface is loaded in an isolated experiment frame; all product tools available',
-        scenario:'blank-sketch 12x8m',target_model:TASK_MODEL,criteria:state.taskCriteria||taskChecks(state.lastSnapshot),
+        scenario:assignment?tasks.fixture(assignment.group,'task').key:null,target:taskDef?.target||null,criteria:state.taskCriteria||taskChecks(state.lastSnapshot),
         flow:['tutorial','free_exploration','task','SUS','voluntary_submission']},
       tutorial:{mode:state.tutorialMode,steps_done:state.tutorialStep,total_steps:guide.length,skipped:state.tutorialSkipped,duration_ms:state.tutorialEnd===null?null:state.tutorialEnd-state.tutorialStarted,metrics:state.metrics.tutorial},
       practice:{duration_ms:state.practiceEnd===null?null:state.practiceEnd-state.practiceStarted,metrics:state.metrics.practice},
-      task:{outcome:state.taskOutcome,duration_ms:state.taskEnd===null?null:state.taskEnd-state.taskStarted,clicks:state.metrics.task.clicks,metrics:state.metrics.task,criteria:state.taskCriteria||taskChecks(state.lastSnapshot),placed_unit_ids:[...state.placedIds]},
+      task:{outcome:state.taskOutcome,duration_ms:state.taskEnd===null?null:state.taskEnd-state.taskStarted,clicks:state.metrics.task.clicks,metrics:state.metrics.task,criteria:state.taskCriteria||taskChecks(state.lastSnapshot)},
       questionnaire:{duration_ms:state.surveyEnd===null?null:state.surveyEnd-state.surveyStarted,name:'System Usability Scale (SUS)',source:'Brooke (1996), research-team Chinese translation; translation not separately validated',items:questions,answers:clone(state.answers),score:susScore(state.answers),optional_feedback:state.feedback},
       layout:{task_initial:state.taskInitial,after:state.taskFinal},events:state.events.slice(0,4500)};
   }
@@ -269,5 +272,5 @@
     checkServer();
   }
   setup();
-  window.LOCALPLAN_LAB_QA={getState:()=>clone({stage:state.stage,ready:state.ready,taskOutcome:state.taskOutcome,taskTime:state.taskEnd===null?null:state.taskEnd-state.taskStarted,tutorialStep:state.tutorialStep,metrics:state.metrics,lastSnapshot:state.lastSnapshot,answers:state.answers}),payload,check:()=>taskChecks(state.lastSnapshot),susScore};
+  window.LOCALPLAN_LAB_QA={getState:()=>clone({stage:state.stage,group:assignment?.group||null,ready:state.ready,taskOutcome:state.taskOutcome,taskTime:state.taskEnd===null?null:state.taskEnd-state.taskStarted,tutorialStep:state.tutorialStep,metrics:state.metrics,lastSnapshot:state.lastSnapshot,answers:state.answers}),payload,check:()=>taskChecks(state.lastSnapshot),susScore};
 })();
