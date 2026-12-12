@@ -1,0 +1,122 @@
+{
+  "schema": "LOCALPLAN_QA_BLOB_AUDIT/v1",
+  "date": "2026-12-12",
+  "source": "Private Vercel Blob",
+  "totalBlobs": 3,
+  "totalBytes": 8276,
+  "classification": "synthetic only; exclude from study",
+  "validHumanSamples": 0,
+  "lpXIntegrityPass": 3,
+  "records": [
+    {
+      "key": "QA-1",
+      "bytes": 3882,
+      "productVersion": "v0.24",
+      "type": "full-automated-browser",
+      "tutorialCompleted": 0,
+      "tutorialTotal": 3,
+      "tutorialSkipped": true,
+      "tutorialMs": 896,
+      "practiceMs": 567,
+      "taskMs": 2217,
+      "outcome": "success",
+      "taskEventCount": 4,
+      "allEventCount": 19,
+      "taskClicks": 1,
+      "taskChanges": 1,
+      "hints": 0,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "pickupBeforeH": 1.62,
+      "pickupAfterH": 1.8,
+      "SUS": 50,
+      "susAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "key": "QA-2",
+      "bytes": 4033,
+      "productVersion": "v0.24.1",
+      "type": "full-automated-browser",
+      "tutorialCompleted": 3,
+      "tutorialTotal": 3,
+      "tutorialSkipped": false,
+      "tutorialMs": 1476,
+      "practiceMs": 248,
+      "taskMs": 811,
+      "outcome": "success",
+      "taskEventCount": 4,
+      "allEventCount": 25,
+      "taskClicks": 1,
+      "taskChanges": 1,
+      "hints": 0,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "pickupBeforeH": 1.62,
+      "pickupAfterH": 1.8,
+      "SUS": 50,
+      "susAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "key": "QA-3",
+      "bytes": 361,
+      "productVersion": null,
+      "type": "api-smoke-test",
+      "tutorialCompleted": null,
+      "practiceMs": null,
+      "taskMs": 1200,
+      "outcome": "success_claim_only",
+      "allEventCount": 0,
+      "criteria": null,
+      "pickupBeforeH": null,
+      "pickupAfterH": null,
+      "SUS": 50,
+      "susAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "fullFlowAverageTaskMs": 1514,
+  "notes": [
+    "synthetic tests only",
+    "server accepted incomplete API-only fixture",
+    "clicks do not capture all canvas selection interactions",
+    "receipt is in server response and Blob filename, not persisted in uploaded LPX"
+  ]
+}
