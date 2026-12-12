@@ -1,0 +1,17 @@
+/* LOCALPLAN © 2026 project team. All rights reserved. */
+#cafeStoryPanel {font-size:15px;line-height:1.65;max-width:860px}
+.cafe-story-lead {font-size:17px;line-height:1.8;margin-top:0}
+.cafe-story-brief {padding:14px 18px;border-left:3px solid #176b7d;background:var(--bg)}
+.cafe-story-brief ul {padding-left:21px;margin:8px 0 0}
+.cafe-story-options {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.cafe-story-options article {display:flex;flex-direction:column;padding:14px 18px;border:1px solid var(--line)}
+.cafe-story-options h3 {margin:0 0 6px;font-size:17px}
+.cafe-story-options p {flex:1;margin:4px 0 14px}
+.cafe-story-options button {padding:11px;font-size:15px}
+.cafe-story-results {overflow-x:auto}
+.cafe-story-results table {width:100%;border-collapse:collapse;font-size:14px}
+.cafe-story-results caption {text-align:left;font-weight:600;margin-bottom:8px}
+.cafe-story-results th,.cafe-story-results td {padding:9px 12px;border:1px solid var(--line);text-align:left}
+.cafe-story-results thead {background:var(--bg)}
+.cafe-story-note {font-size:13px;color:var(--muted)}
+@media(max-width:650px) {.cafe-story-options{grid-template-columns:1fr}.cafe-story-lead{font-size:16px}}

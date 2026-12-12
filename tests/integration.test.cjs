@@ -1,0 +1,41 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),cp=require('node:child_process');
+const BASE='f2e6a309531d1a0615b3a59df8927d1f2f75a3de';
+const elements=new Map(),listeners={};
+const element=id=>elements.get(id)||elements.set(id,{id,style:{},hidden:false,value:'',classList:{contains:()=>false,add(){},remove(){},toggle(){}},addEventListener(){},setAttribute(){},append(){},before(){},after(){},insertAdjacentHTML(){},setPointerCapture(){},releasePointerCapture(){},querySelector:()=>null,querySelectorAll:()=>[],getBoundingClientRect:()=>({width:1200,height:760}),children:[]}).get(id);
+function context(){return vm.createContext({console,Math,JSON,Map,Set,Int32Array,Uint8Array,Float32Array,performance:{now:()=>0},setTimeout:()=>0,clearTimeout(){},requestAnimationFrame(){},confirm:()=>true,copy:x=>JSON.parse(JSON.stringify(x)),localStorage:{getItem:()=>null,setItem(){}},window:{addEventListener(){}},document:{getElementById:element,addEventListener:(n,f)=>(listeners[n]??=[]).push(f),createElement:()=>element('dummy'),body:{classList:{contains:()=>false}},head:{append(){}}}})}
+const base=context(),now=context(),run=(ctx,path)=>vm.runInContext(fs.readFileSync(path,'utf8'),ctx,{filename:path});
+for(const ctx of [base,now]){run(ctx,'assets/models/gray.js');run(ctx,'assets/models/specs.js')}
+vm.runInContext(cp.execFileSync('git',['show',BASE+':js/core.js'],{encoding:'utf8'}),base);
+run(now,'js/constraint-engine.js');run(now,'js/core.js');
+const summary=ctx=>JSON.parse(vm.runInContext('JSON.stringify((()=>{let a=analyze();return {issues:[...a.bad].sort(),missing:a.missing,dist:+a.dist.toFixed(8),lift:+a.lift.toFixed(8),routes:a.routes.map(r=>r.route?+r.route.length.toFixed(8):null)}})())',ctx));
+assert.deepEqual(summary(now),summary(base));
+console.log('ok: unmodified factory metrics and route lengths match the previous release');
+for(const ctx of [base,now]){for(const p of ['js/simulation.js','js/routes.js','js/architecture.js']){if(ctx===base)vm.runInContext(cp.execFileSync('git',['show',BASE+':'+p],{encoding:'utf8'}),ctx);else run(ctx,p)}vm.runInContext("s=cafePreset()",ctx)}
+assert.deepEqual(summary(now),summary(base));
+console.log('ok: original zoned cafe metrics and reachable paths match the previous release');
+run(now,'js/constraints.js');
+vm.runInContext(`render=()=>{};renderScene=()=>{};const cadSVG={style:{},releasePointerCapture(){}};s={name:'test',id:'A',W:20,D:15,type:'factory',links:[],units:[{id:'a',model:'cnc_small',name:'A',x:4,z:4,w:2,d:1,h:1,rot:0,side:2,clear:0,work:1,tone:'default',locked:false},{id:'b',model:'cnc_small',name:'B',x:7,z:4,w:2,d:1,h:1,rot:0,side:2,clear:0,work:1,tone:'default',locked:false}],constraints:[{unit:'b',target:'a',position:'right',orientation:'parallel',gap:1}]};baseline=copy(s);CON.accepted=copy(s);CON.sceneRef=s;history=[];conChange(()=>s.units[0].x=5);`,now);
+assert.equal(vm.runInContext('history.length',now),1);assert.equal(vm.runInContext('s.units[1].x',now),8);
+vm.runInContext('undo()',now);assert.equal(vm.runInContext('s.units[1].x',now),7);
+console.log('ok: constraint propagation creates one undo state and undo restores both objects');
+vm.runInContext(`const before=copy(s);CON.drag={pointerId:1,before,baseline:copy(baseline)};s.units[0].x=5;conAssign(LPConstraints.solve(s,before));conCancel();`,now);
+assert.equal(vm.runInContext('s.units[0].x',now),4);assert.equal(vm.runInContext('s.units[1].x',now),7);assert.equal(vm.runInContext('history.length',now),0);
+console.log('ok: cancelling a multi-object edit restores the whole scene without adding history');
+vm.runInContext(`s.units[0].angle=30;s.units[0].rot=0;s=LPConstraints.solve(s);const imported=JSON.parse(JSON.stringify({s,baseline}));validateScene(imported.s,models);validateScene(imported.baseline,models);`,now);
+console.log('ok: actual scene validator accepts angle/constraint/baseline JSON roundtrip');
+run(now,'js/edit3d.js');
+vm.runInContext(`render=()=>{};renderScene=()=>conEnforce();CON.accepted=copy(s);CON.sceneRef=s;history=Array.from({length:80},(_,marker)=>({s:copy(s),baseline:copy(baseline),cam:copy(cam),view,marker}));const fullHistory=JSON.stringify(history),before3D=JSON.stringify(s);edit3D={id:3,mode:'plane',before:copy(s),baseline:copy(baseline)};s.units[0].x+=.5;conEnforce();editFinish(true);`,now);
+assert.equal(vm.runInContext('JSON.stringify(history)===fullHistory&&JSON.stringify(s)===before3D',now),true);
+vm.runInContext(`edit3D={id:4,mode:'plane',before:copy(s),baseline:copy(baseline)};s.units[0].x+=.5;conEnforce();editFinish(false);`,now);
+assert.equal(vm.runInContext('history.length',now),80);assert.equal(vm.runInContext('history[0].marker',now),1);
+vm.runInContext('undo()',now);assert.equal(vm.runInContext('JSON.stringify(s)===before3D',now),true);
+console.log('ok: 3D cancellation preserves a full undo stack; a completed gesture stores one recoverable state');
+vm.runInContext(`s.units[1].locked=true;CON.accepted=copy(s);CON.sceneRef=s;history=[{s:copy(s),baseline:copy(baseline),cam:copy(cam),view}];edit3D={id:5,mode:'plane',before:copy(s),baseline:copy(baseline)};s.units[0].x+=1;const rejected3D=conEnforce();editFinish(false);`,now);
+assert.equal(vm.runInContext('rejected3D',now),false);assert.equal(vm.runInContext('history.length',now),1);
+console.log('ok: a fixed follower rejects 3D movement without consuming an existing undo state');
+run(now,'js/planning.js');
+vm.runInContext(`const draft={s:copy(s),baseline:copy(baseline),models:copy(models)};draft.s.name='restored';draft.s.planning={version:1,service:'test',relationships:[{a:'a',b:'b',rating:'A',reason:'service'}]};localStorage.getItem=()=>JSON.stringify(draft);conRestoreDraft();`,now);
+assert.equal(vm.runInContext('s.name',now),'restored');assert.equal(vm.runInContext('s.planning.relationships[0].rating',now),'A');
+vm.runInContext(`draft.s.name='invalid';draft.s.planning.relationships[0].reason='';conRestoreDraft();`,now);
+assert.equal(vm.runInContext('s.name',now),'restored');
+console.log('ok: local draft restoration runs the installed planning validator before changing the scene');
