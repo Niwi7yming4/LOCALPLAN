@@ -1,9 +1,10 @@
-/* LOCALPLAN Lab v0.4: measures the real LOCALPLAN application, not a substitute canvas. */
+/* LOCALPLAN Lab v0.6: one-placement short study, full product. */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
   const CHANNEL='LOCALPLAN-LAB-v1';
   const frame=$('fullAppFrame');
+  const LAB_VERSION='0.6-placement', TASK_ID='sketch-place-pallet-rack-v1', TASK_MODEL='pallet_rack_small', TASK_LABEL='小型供料架／棧板';
   const questions=[
     '我想我會經常使用這個系統。',
     '我覺得這個系統有不必要的複雜之處。',
@@ -17,18 +18,17 @@
     '我需要先學很多東西，才能開始使用這個系統。'
   ];
   const guide=[
-    {title:'新增設備',body:'點選左側「CNC」圖示，放入設備。',test:s=>!!s?.units?.some(u=>u.model==='cnc_small')},
-    {title:'修改高度',body:'在設備屬性中找到「高 m」，改成其他數值。',test:s=>{const a=s?.units?.find(x=>x.model==='cnc_small');return !!a&&state.tutorialOriginalHeight!==null&&Math.abs(a.h-state.tutorialOriginalHeight)>.09}},
-    {title:'切換 3D',body:'按上方的「3D」看看。',test:s=>!!s?.seen3D}
+    {title:'新增 CNC 設備',body:'從素材庫點選 CNC 放入畫布；手機請先點「素材」。',test:s=>!!s?.units?.some(u=>u.model==='cnc_small')}
   ];
   const now=()=>performance.now();
   const clone=x=>JSON.parse(JSON.stringify(x));
   const round=(n,d=2)=>Number(n.toFixed(d));
   const sessionId=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'lab-'+Date.now()+'-'+Math.random().toString(36).slice(2);
   const state={stage:'welcome',ready:false,session:'',nickname:'匿名',startedAt:null,completedAt:null,startedMs:null,
-    tutorialStarted:null,tutorialEnd:null,tutorialStep:0,tutorialOriginalHeight:null,tutorialSkipped:false,
+    tutorialStarted:null,tutorialEnd:null,tutorialStep:0,tutorialMode:null,tutorialSkipped:false,
     practiceStarted:null,practiceEnd:null,taskStarted:null,taskEnd:null,taskOutcome:null,
-    taskInitial:null,taskFinal:null,lastSnapshot:null,lastFull:null,
+    taskInitial:null,taskFinal:null,taskCriteria:null,placedIds:new Set(),finishing:false,transitioning:false,lastSnapshot:null,lastFull:null,
+    surveyStarted:null,surveyEnd:null,
     answers:Array(10).fill(null),feedback:'',events:[],metrics:{tutorial:{clicks:0,changes:0},practice:{clicks:0,changes:0},task:{clicks:0,changes:0,hints:0}},
     shared:null,uploadReceipt:null,serverReady:false,serverChecked:false,downloadName:null};
   const since=()=>state.startedMs===null?0:Math.round(now()-state.startedMs);
@@ -74,7 +74,11 @@
     if(e.action==='click')state.metrics[ph].clicks++;
     if(e.action==='change'||delta.edits.length)state.metrics[ph].changes++;
     if(ph==='tutorial')progressGuide(msg.snapshot);
-    if(ph==='task')renderChecks();
+    if(ph==='task'&&state.stage==='task'){
+      if(e.action==='click'&&e.control===TASK_MODEL)for(const edit of delta.edits)if(edit.change==='added'&&edit.model===TASK_MODEL)state.placedIds.add(edit.id);
+      renderChecks();
+      if(state.taskStarted!==null&&!state.finishing&&taskChecks(msg.snapshot).every(c=>c.ok))void endTask('success');
+    }
   }
   async function changePhase(stage,reset=false){
     if(!state.ready)throw Error('完整版 LOCALPLAN 尚未載入');
@@ -82,14 +86,13 @@
     showStage(stage);
     const r=await snapshot();
     state.lastSnapshot=r.snapshot;state.lastFull=r.full;
-    if(stage==='tutorial')state.tutorialOriginalHeight=null;
-    if(stage==='task')state.taskInitial=clone(r.full);
+    if(stage==='tutorial')state.tutorialMode=r.snapshot.mobileUI?'text':'spotlight';
+    if(stage==='task'){state.taskInitial=clone(r.full);state.placedIds.clear();}
     renderStudio();
   }
   function progressGuide(s){
     if(state.stage!=='tutorial')return;
     const next=guide[state.tutorialStep];if(!next||!next.test(s))return;
-    if(state.tutorialStep===0)state.tutorialOriginalHeight=s?.units?.find(u=>u.model==='cnc_small')?.h??null;
     log('tutorial_step_done',{step:state.tutorialStep+1,name:next.title});
     state.tutorialStep++;
     renderStudio();
@@ -110,18 +113,13 @@
     $('phaseDesc').textContent=state.tutorialStep>=guide.length?'準備好就開始自由試用。':guide[state.tutorialStep].body;
     send('focus-step',{step:state.tutorialStep});
   }
-  const taskChecks=s=>{
-    const pick=s?.units?.find(u=>u.id==='cafe_pickup');
-    return [
-      {label:'使用開店試排原案',ok:s?.scenario==='original'},
-      {label:'取餐架高度調為 1.8 m',ok:!!pick&&Math.abs(pick.h-1.8)<.051},
-      {label:'至少切換過一次 3D',ok:!!s?.seen3D}
-    ];
-  };
+  const taskChecks=s=>[
+    {label:'放入一個'+TASK_LABEL,ok:!!s?.units?.some(u=>u.model===TASK_MODEL&&state.placedIds.has(u.id)&&!(state.taskInitial?.state?.units||[]).some(v=>v.id===u.id))}
+  ];
   function renderChecks(){
     if(state.stage!=='task')return;
     const checks=taskChecks(state.lastSnapshot),root=$('instructionList');root.replaceChildren();
-    for(const c of checks.filter(c=>c.label!=='使用開店試排原案')){const d=document.createElement('div');d.className='instruction'+(c.ok?' complete':'');d.innerHTML='<span class="number"></span><div><strong></strong></div>';
+    for(const c of checks){const d=document.createElement('div');d.className='instruction'+(c.ok?' complete':'');d.innerHTML='<span class="number"></span><div><strong></strong></div>';
       d.querySelector('.number').textContent=c.ok?'✓':'○';d.querySelector('strong').textContent=c.label;root.append(d)}
   }
   function renderStudio(){
@@ -129,9 +127,9 @@
     $('studioPage').dataset.phase=phase;
     if(!tut&&!practice&&!task)return;
     $('phaseTag').textContent=tut?'教學':practice?'自由試用':'小任務 · 計時中';
-    $('phaseTitle').textContent=tut?'跟著做三個動作':practice?'隨意試試看':'調整取餐架';
+    $('phaseTitle').textContent=tut?'跟著放入設備':practice?'隨意試試看':'放入指定設備';
     $('phaseDesc').hidden=false;
-    $('phaseDesc').textContent=tut?'':practice?'不限時間，想試什麼都可以。':'把取餐架調成 1.8 m 高，再切到 3D 看看。';
+    $('phaseDesc').textContent=tut?'':practice?'可試用約 30–60 秒，也可以直接開始任務。':'從素材庫新增一個小型供料架／棧板。完成後自動進入問卷。';
     $('learningBanner').hidden=true;$('practiceGuide').hidden=!practice;
     $('skipTutorialBtn').hidden=!tut;$('resetPracticeBtn').hidden=!practice;$('hintTaskBtn').hidden=!task;$('skipTaskBtn').hidden=!task;
     $('nextStageBtn').textContent=tut?'進入自由探索 →':practice?'開始正式任務 →':'檢查成果 →';
@@ -140,43 +138,56 @@
     if(tut)renderGuide();else if(task)renderChecks();else $('instructionList').replaceChildren();
   }
   async function begin(){
+    if(state.transitioning||state.stage!=='welcome')return;
     if(!state.ready){$('fullConnection').textContent='載入中，請確認網頁連線';return;}
     state.startedAt=new Date().toISOString();state.startedMs=now();state.session=sessionId();state.nickname=$('nickname').value.trim().slice(0,32)||'匿名';
-    state.tutorialStarted=since();log('session_start',{lab_version:'0.5-spotlight',product_version:'0.24.1'});
-    try{await changePhase('tutorial',true)}catch(e){$('fullConnection').textContent='無法開始：'+e.message;}
+    state.tutorialStarted=since();log('session_start',{lab_version:LAB_VERSION,product_version:'0.24.1',task_id:TASK_ID});
+    state.transitioning=true;try{await changePhase('tutorial',true)}catch(e){$('fullConnection').textContent='無法開始：'+e.message;}finally{state.transitioning=false;}
   }
   async function leaveTutorial(skipped){
-    state.tutorialSkipped=!!skipped;state.tutorialEnd=since();log('tutorial_end',{skipped:!!skipped,steps_completed:state.tutorialStep});
-    state.practiceStarted=since();try{await changePhase('practice',false)}catch(e){$('fullConnection').textContent=e.message}
+    if(state.transitioning||state.stage!=='tutorial')return;
+    state.transitioning=true;state.tutorialSkipped=!!skipped||state.tutorialStep<guide.length;state.tutorialEnd=since();log('tutorial_end',{skipped:state.tutorialSkipped,steps_completed:state.tutorialStep});
+    state.practiceStarted=since();try{await changePhase('practice',false)}catch(e){$('fullConnection').textContent=e.message}finally{state.transitioning=false;}
   }
   async function resetPractice(){
-    log('practice_reset',{by:'participant'});await changePhase('practice',true);
+    if(state.transitioning||state.stage!=='practice')return;
+    state.transitioning=true;try{log('practice_reset',{by:'participant'});await changePhase('practice',true)}finally{state.transitioning=false;}
   }
   async function startTask(){
-    state.practiceEnd=since();log('practice_end',{});
-    try{await changePhase('task',true)}catch(e){$('fullConnection').textContent=e.message;return;}
-    state.taskStarted=since();log('task_start',{id:'cafe-pickup-height-1.8-and-3d',height_m:1.8});
+    if(state.transitioning||state.stage!=='practice')return;
+    state.transitioning=true;state.practiceEnd=since();log('practice_end',{});
+    try{
+      await changePhase('task',true);
+      state.taskStarted=since();log('task_start',{id:TASK_ID,target_model:TASK_MODEL});
+    }catch(e){$('fullConnection').textContent=e.message;}
+    finally{state.transitioning=false;}
   }
   async function checkTask(){
-    if(state.stage!=='task')return;
+    if(state.stage!=='task'||state.finishing||state.taskStarted===null)return;
     let s;try{s=(await snapshot()).snapshot}catch(e){$('taskStatus').hidden=false;$('taskStatus').textContent=e.message;return;}
     const checks=taskChecks(s);
     if(checks.every(c=>c.ok)){await endTask('success');return;}
     log('task_check_failed',{remaining:checks.filter(c=>!c.ok).map(c=>c.label)});
-    $('taskStatus').hidden=false;$('taskStatus').textContent='還差：'+checks.filter(c=>!c.ok).map(c=>c.label).join('、')+'。';
+    $('taskStatus').hidden=false;$('taskStatus').textContent='尚未放入指定設備。請從素材庫點選小型供料架／棧板。';
   }
   async function endTask(outcome){
-    if(state.taskEnd!==null)return;
-    state.taskEnd=since();state.taskOutcome=outcome;
-    try{const r=await snapshot();state.taskFinal=r.full;state.lastSnapshot=r.snapshot;}catch(_){state.taskFinal=state.lastFull;}
-    log('task_end',{outcome,duration_ms:state.taskEnd-state.taskStarted,checks:taskChecks(state.lastSnapshot)});
-    showStage('survey');buildSurvey();send('set-phase',{phase:'survey',reset:false});
+    if(state.stage!=='task'||state.taskStarted===null||state.taskEnd!==null||state.finishing)return;
+    state.finishing=true;const ended=since();
+    try{
+      const r=await snapshot(),checks=taskChecks(r.snapshot);
+      if(outcome==='success'&&!checks.every(c=>c.ok))return;
+      state.taskEnd=ended;state.taskOutcome=outcome;state.taskFinal=r.full;state.lastSnapshot=r.snapshot;state.taskCriteria=checks;
+      log('task_end',{outcome,duration_ms:state.taskEnd-state.taskStarted,checks});
+      showStage('survey');buildSurvey();state.surveyStarted=since();log('survey_start',{});send('set-phase',{phase:'survey',reset:false});
+    }catch(e){$('taskStatus').hidden=false;$('taskStatus').textContent='無法取得配置，請再按一次檢查成果。';}
+    finally{state.finishing=false;}
   }
   function hint(){
+    if(state.stage!=='task'||state.taskStarted===null||state.finishing)return;
     state.metrics.task.hints++;const c=taskChecks(state.lastSnapshot).find(x=>!x.ok);
     log('hint_requested',{criterion:c?.label||'none'});
     $('taskStatus').hidden=false;
-    $('taskStatus').textContent=c?'試試看：'+c.label+'。點選取餐架後，可從右側屬性調整「高 m」。':'三個條件都符合，可以按「檢查成果」。';
+    $('taskStatus').textContent=c?'從素材庫點選小型供料架／棧板；手機請先點「素材」。':'已完成放置，可以按「檢查成果」。';
   }
   function buildSurvey(){
     const root=$('susItems');root.replaceChildren();
@@ -194,20 +205,20 @@
   function submitSurvey(ev){
     ev.preventDefault();
     if(state.answers.some(v=>v===null)){$('surveyError').hidden=false;const i=state.answers.findIndex(v=>v===null);document.querySelector(`input[name="q${i}"]`)?.focus();return}
-    state.feedback=$('feedback').value.trim();state.completedAt=new Date();state.downloadName=window.LPXCodec.fileName(state.completedAt);log('survey_submitted',{});
+    state.feedback=$('feedback').value.trim();state.surveyEnd=since();state.completedAt=new Date();state.downloadName=window.LPXCodec.fileName(state.completedAt);log('survey_submitted',{duration_ms:state.surveyEnd-state.surveyStarted});
     showStage('finish');$('fileName').textContent=state.downloadName;
   }
   function payload(){
-    return {schema:'LOCALPLAN-LPX/1',generator:'LOCALPLAN Lab v0.5 (full product)',created_at:state.completedAt?.toISOString()||new Date().toISOString(),
+    return {schema:'LOCALPLAN-LPX/1',generator:'LOCALPLAN Lab v0.6 (short placement study)',created_at:state.completedAt?.toISOString()||new Date().toISOString(),
       session:{id:state.session,nickname:state.nickname,started_at:state.startedAt,completed_at:state.completedAt?.toISOString()||null,sharing_consent:state.shared===true,server_receipt:state.uploadReceipt},
-      experiment:{id:'cafe-pickup-height-1.8-and-3d',study_design:'full-functional-product',product_version:'v0.24.1',
+      experiment:{id:TASK_ID,lab_version:LAB_VERSION,study_design:'full-functional-product',product_version:'v0.24.1',
         note:'Real LOCALPLAN interface is loaded in an isolated experiment frame; all product tools available',
-        scenario:'LPCafeStory original 12x8m',target_height_m:1.8,criteria:taskChecks(state.lastSnapshot),
+        scenario:'blank-sketch 12x8m',target_model:TASK_MODEL,criteria:state.taskCriteria||taskChecks(state.lastSnapshot),
         flow:['tutorial','free_exploration','task','SUS','voluntary_submission']},
-      tutorial:{steps_done:state.tutorialStep,total_steps:guide.length,skipped:state.tutorialSkipped,duration_ms:state.tutorialEnd===null?null:state.tutorialEnd-state.tutorialStarted,metrics:state.metrics.tutorial},
+      tutorial:{mode:state.tutorialMode,steps_done:state.tutorialStep,total_steps:guide.length,skipped:state.tutorialSkipped,duration_ms:state.tutorialEnd===null?null:state.tutorialEnd-state.tutorialStarted,metrics:state.metrics.tutorial},
       practice:{duration_ms:state.practiceEnd===null?null:state.practiceEnd-state.practiceStarted,metrics:state.metrics.practice},
-      task:{outcome:state.taskOutcome,duration_ms:state.taskEnd===null?null:state.taskEnd-state.taskStarted,clicks:state.metrics.task.clicks,metrics:state.metrics.task,criteria:taskChecks(state.lastSnapshot)},
-      questionnaire:{name:'System Usability Scale (SUS)',source:'Brooke (1996), research-team Chinese translation; translation not separately validated',items:questions,answers:clone(state.answers),score:susScore(state.answers),optional_feedback:state.feedback},
+      task:{outcome:state.taskOutcome,duration_ms:state.taskEnd===null?null:state.taskEnd-state.taskStarted,clicks:state.metrics.task.clicks,metrics:state.metrics.task,criteria:state.taskCriteria||taskChecks(state.lastSnapshot),placed_unit_ids:[...state.placedIds]},
+      questionnaire:{duration_ms:state.surveyEnd===null?null:state.surveyEnd-state.surveyStarted,name:'System Usability Scale (SUS)',source:'Brooke (1996), research-team Chinese translation; translation not separately validated',items:questions,answers:clone(state.answers),score:susScore(state.answers),optional_feedback:state.feedback},
       layout:{task_initial:state.taskInitial,after:state.taskFinal},events:state.events.slice(0,4500)};
   }
   async function download(){if(!state.shared)return;try{

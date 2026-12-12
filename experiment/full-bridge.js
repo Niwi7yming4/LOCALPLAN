@@ -10,7 +10,7 @@
   function send(kind,data={}) { window.parent.postMessage({channel:CHANNEL,kind,...data},location.protocol==='file:'?'*':location.origin); }
   function sceneLite(){
     const all=Array.isArray(s?.units)?s.units:[];
-    return {view,selected,seen3D,sceneName:String(s.name||''),sceneId:String(s.id||''),scenario:s.meta?.cafeStory||null,
+    return {view,selected,seen3D,mobileUI:document.body.classList.contains('mobile-ui'),sceneName:String(s.name||''),sceneId:String(s.id||''),scenario:s.meta?.cafeStory||null,
       count:all.length, units:all.map(u=>({id:u.id,model:u.model,name:u.name,x:u.x,z:u.z,h:u.h,w:u.w,d:u.d,rot:u.rot,locked:!!u.locked})),
       relationships:(s.planning?.relationships||[]).length};
   }
@@ -30,31 +30,41 @@
     for(const item of a.units)if(!b.units.some(u=>u.id===item.id))out.push({id:item.id,change:'deleted'});
     return out.slice(0,40);
   }
-  let scheduled=null,reported=0;
+  let reported=0,phaseGeneration=0,observedSignature='',observedAt=0;
+  const timers=new Set(),canvasPointers=new Set();
+  function invalidateCaptures(){phaseGeneration++;for(const id of timers)clearTimeout(id);timers.clear();canvasPointers.clear();observedSignature='';}
+  function record(action,control,next=sceneLite()){
+    if(!recording||!['tutorial','practice','task'].includes(phase))return;
+    try{
+      if(next.view==='3d')seen3D=true;next.seen3D=seen3D;
+      const edits=changed(prior,next);
+      const detail={action,control:String(control||'').slice(0,70),edits,selected:next.selected,view:next.view,seen3D,phase};
+      prior=next;observedSignature='';
+      if(reported++<2500)send('event',{event:detail,snapshot:next});
+    }catch(err){send('bridge-error',{message:String(err?.message||err).slice(0,150)})}
+  }
   function capture(action,control){
     if(!recording||!['tutorial','practice','task'].includes(phase))return;
-    scheduled=setTimeout(()=>{
-      if(!recording)return;
-      try{
-        const next=sceneLite();if(next.view==='3d')seen3D=true;next.seen3D=seen3D;
-        const edits=changed(prior,next);
-        const detail={action,control:String(control||'').slice(0,70),edits,
-          selected:next.selected,view:next.view,seen3D,phase};
-        prior=next;
-        if(reported++<2500)send('event',{event:detail,snapshot:next});
-      }catch(err){send('bridge-error',{message:String(err?.message||err).slice(0,150)})}
-    },30);
+    const generation=phaseGeneration;
+    const id=setTimeout(()=>{timers.delete(id);if(generation===phaseGeneration)record(action,control);},30);
+    timers.add(id);
   }
+  // Observe committed scene/selection changes as a fallback when native pointer capture
+  // or touch handling prevents an ordinary DOM event. These are state changes, not clicks.
+  setInterval(()=>{
+    if(!recording||timers.size||canvasPointers.size||!prior)return;
+    const next=sceneLite(),edits=changed(prior,next);
+    if(!edits.length&&next.selected===prior.selected&&next.view===prior.view){observedSignature='';return;}
+    const signature=JSON.stringify([next.units,next.selected,next.view]);
+    if(signature!==observedSignature){observedSignature=signature;observedAt=performance.now();return;}
+    if(performance.now()-observedAt>=120)record('scene_change',edits.length?'scene-edit':next.selected!==prior.selected?'canvas-selection':'view-change',next);
+  },100);
   function reset(stage){
-    clearTimeout(scheduled);
+    invalidateCaptures();
     if(stage==='task')for(const key of Object.keys(models))if(!originalModelIds.has(key))delete models[key];
     if($('dialog')?.open)$('dialog').close();
     if(typeof SIM!=='undefined'&&SIM.active&&typeof opStop==='function')opStop();
-    if(stage==='tutorial'||stage==='practice')s=window.LOCALPLAN_SKETCH?.blankScene()||Object.assign(preset('factory'),{name:'空白草圖',units:[],links:[]});
-    if(stage==='task'){
-      if(!window.LPCafeStory)throw Error('缺少正式 LOCALPLAN 咖啡廳案例模組');
-      s=clone(LPCafeStory.build(models).original);
-    }
+    if(['tutorial','practice','task'].includes(stage))s=window.LOCALPLAN_SKETCH?.blankScene()||Object.assign(preset('factory'),{name:'空白草圖',units:[],links:[]});
     baseline=null;history=[];selected=null;drag=null;orbitDrag=null;
     view='plan';showFlow=false;showClear=true;linking=false;linkFrom=null;snap=true;zoom=1;
     if(typeof LIB!=='undefined'){LIB.mode='normal';LIB.query='';LIB.category='全部';}
@@ -67,6 +77,7 @@
     seen3D=false;prior=sceneLite();reported=0;
   }
   function setPhase(next,doReset){
+    invalidateCaptures();
     if(doReset)reset(next);
     phase=next;recording=['tutorial','practice','task'].includes(phase);prior=sceneLite();
     if(next!=='tutorial')window.LPLabSpotlight?.hide();
@@ -85,14 +96,16 @@
   });
   // Capture at the container layer, not by replacing the product's own controls.
   document.addEventListener('click',e=>{
-    const t=e.target.closest('button,[data-unit]');if(!t)return;
+    const t=e.target.closest?.('button,[data-unit]');if(!t||t.closest('#scene'))return;
     capture('click',t.id||t.getAttribute('data-unit')||t.getAttribute('data-model')||t.getAttribute('aria-label')||t.textContent?.trim().slice(0,45));
   },true);
   document.addEventListener('change',e=>{
     const t=e.target;if(!t.matches('input,select,textarea'))return;
     capture('change',t.id||t.name||t.getAttribute('data-con-dimension')||'form-field');
   },true);
-  document.addEventListener('pointerup',e=>{if(e.target.closest('#scene'))capture('pointerup','canvas-gesture');},true);
+  window.addEventListener('pointerdown',e=>{if(e.target.closest?.('#scene'))canvasPointers.add(e.pointerId);},true);
+  window.addEventListener('pointerup',e=>{const onCanvas=canvasPointers.delete(e.pointerId)||!!e.target.closest?.('#scene');if(onCanvas)capture('pointerup','canvas-gesture');},true);
+  window.addEventListener('pointercancel',e=>canvasPointers.delete(e.pointerId),true);
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z')capture('shortcut','undo')},true);
   document.addEventListener('DOMContentLoaded',()=>{
     try{initialized=true;prior=sceneLite();send('ready',{version:'full-v0.25',capabilities:['2d','2.5d','3d','models','constraints','clearance','rel','flow','compare','height']});}
