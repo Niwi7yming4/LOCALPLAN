@@ -1,0 +1,56 @@
+{
+  "schema": "LOCALPLAN_QA_SUMMARY/v1",
+  "date": "2026-12-12",
+  "tested_commit": "9f9c4c84fdb03ebf8baec6eed77f4979aaaf4167",
+  "surface": "main workspace UX",
+  "environment": {
+    "browser": "Playwright Chromium 1.66 headless",
+    "viewport": "1400x850",
+    "source": "feature/sketch-spotlight-research-20261212"
+  },
+  "results": {
+    "browser": {
+      "passed": 5,
+      "failed": 0
+    },
+    "node": {
+      "suites": 5,
+      "passed": 5
+    }
+  },
+  "checks": [
+    {
+      "id": "default-empty-sketch",
+      "pass": true,
+      "detail": "startup zero units, 12x8 sketch"
+    },
+    {
+      "id": "toolbar-uncluttered",
+      "pass": true,
+      "detail": "no persistent planning/cafe/campus buttons"
+    },
+    {
+      "id": "case-menu",
+      "pass": true,
+      "detail": "factory, cafe and campus entry routes accessible"
+    },
+    {
+      "id": "cafe-case-loaded",
+      "pass": true,
+      "detail": "eight-seat scenario loaded"
+    },
+    {
+      "id": "return-blank",
+      "pass": true,
+      "detail": "new sketch resets layout, can add CNC"
+    }
+  ],
+  "nodeSuites": [
+    "tests/constraints.test.cjs",
+    "tests/integration.test.cjs",
+    "tests/planning.test.cjs",
+    "tests/cafe-story.test.cjs",
+    "tests/campus-story.test.cjs"
+  ],
+  "notes": "main browser tested from staging; Node integration requires full git history to access baseline commit; no site screenshots retained."
+}
