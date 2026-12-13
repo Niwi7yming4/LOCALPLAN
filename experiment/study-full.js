@@ -1,4 +1,4 @@
-/* LOCALPLAN Lab v0.7: three assigned tasks, full product. */
+/* LOCALPLAN Lab v0.8: two assigned tasks, full product. */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
@@ -212,7 +212,7 @@
     showStage('finish');$('fileName').textContent=state.downloadName;
   }
   function payload(){
-    return {schema:'LOCALPLAN-LPX/1',generator:'LOCALPLAN Lab v0.7 (three-task study)',created_at:state.completedAt?.toISOString()||new Date().toISOString(),
+    return {schema:'LOCALPLAN-LPX/1',generator:'LOCALPLAN Lab v0.8 (two-task study)',created_at:state.completedAt?.toISOString()||new Date().toISOString(),
       session:{id:state.session,nickname:state.nickname,started_at:state.startedAt,completed_at:state.completedAt?.toISOString()||null,sharing_consent:state.shared===true,server_receipt:state.uploadReceipt},
       experiment:{id:taskDef?.id||null,group:assignment?.group||null,assignment_method:assignment?.method||null,lab_version:LAB_VERSION,study_design:'full-functional-product',product_version:'v0.24.1',
         note:'Real LOCALPLAN interface is loaded in an isolated experiment frame; all product tools available',

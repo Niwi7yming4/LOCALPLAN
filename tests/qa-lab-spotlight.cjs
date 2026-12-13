@@ -4,7 +4,7 @@ const crc32=bytes=>{let c=0xffffffff;for(const b of bytes){c^=b;for(let j=0;j<8;
 function decode(b){assert.equal(b.toString('ascii',0,4),'LPX1');const raw=b[4]===1?zlib.gunzipSync(b.subarray(16)):Buffer.from(b.subarray(16).map(x=>x^165));assert.equal(raw.length,b.readUInt32LE(8));assert.equal(crc32(raw),b.readUInt32LE(12));return JSON.parse(raw)}
 (async()=>{
 const b=await chromium.launch({headless:true,args:['--no-sandbox']});
-const cases=live?[['size',1440],['height',1440],['route',1440]]:[['size',1440],['height',1440],['route',1440],['size',390],['height',390],['route',390],['route',768],['height',1440,'abandon'],['size',1440,'offline'],['route',390,'decline']];
+const cases=live?[['size',1440],['height',1440]]:[['size',1440],['height',1440],['size',390],['height',390],['size',768],['height',768],['height',1440,'abandon'],['size',1440,'offline'],['height',390,'decline']];
 let failed=0;
 for(const [group,w,mode='normal'] of cases){
  const mobile=w<1000,ctx=await b.newContext({viewport:{width:w,height:w===1440?900:w===768?1024:844},isMobile:mobile,hasTouch:mobile,acceptDownloads:true}),p=await ctx.newPage();
@@ -40,8 +40,8 @@ for(const [group,w,mode='normal'] of cases){
  const setField=async(field,val)=>{await f.locator('#'+field).fill(String(val));await f.locator('#'+field).press('Tab');await p.waitForTimeout(180)};
  try{
    if(!live){await p.route('**/api/status',q=>q.fulfill({json:{ready:true,archive:'LPX1'}}));await p.route('**/api/submit',q=>mode==='offline'?q.abort('failed'):q.fulfill({json:{ok:true,receipt:'QA_MOCK_'+group}}));}
-   await p.goto(base+'/experiment/index.html?group='+group+'&qa=v07',{waitUntil:'domcontentloaded'});await wait('ready',true);
-   await p.locator('#nickname').fill('QA_V07_'+group+'_'+w+'_'+mode);
+   await p.goto(base+'/experiment/index.html?group='+group+'&qa=v08',{waitUntil:'domcontentloaded'});await wait('ready',true);
+   await p.locator('#nickname').fill('QA_V08_'+group+'_'+w+'_'+mode);
    await click(p.locator('#beginBtn'));await wait('stage','tutorial');await p.waitForTimeout(350);
    assert.equal((await state()).group,group);assert.equal(await f.locator('.lab-focus-screen').isVisible(),!mobile);
    if(mode==='abandon'||mode==='decline')await click(p.locator('#skipTutorialBtn'));
@@ -77,7 +77,7 @@ for(const [group,w,mode='normal'] of cases){
    for(let i=0;i<10;i++)await click(p.locator('input[name="q'+i+'"][value="3"]').locator('..'));
    await p.locator('#feedback').fill('QA synthetic test – not a human sample');
    await click(p.locator('#susForm button[type=submit]'));await wait('stage','finish');
-   const data=await pay();assert.equal(data.questionnaire.score,50);assert.ok(data.questionnaire.duration_ms>=0);assert.equal(data.tutorial.mode,mobile?'text':'spotlight');assert.equal(data.experiment.assignment_method,'researcher_link');
+   const data=await pay();assert.equal(data.questionnaire.score,50);assert.ok(data.questionnaire.duration_ms>=0);assert.equal(data.tutorial.mode,mobile?'text':'spotlight');assert.equal(data.experiment.assignment_method,'researcher_link');assert.equal(data.experiment.lab_version,'0.8-two-task');
    r.result={task:data.task.outcome,timeMs:data.task.duration_ms,surveyMs:data.questionnaire.duration_ms,steps:data.tutorial.steps_done,criteria:data.task.criteria,events:data.events.length,routeChanges:data.events.filter(e=>e.phase==='task'&&e.edits?.some(x=>x.change==='route_updated')).length};
    if(mode==='decline'){await click(p.locator('#shareNo'));assert.equal(posts,0);assert.equal(await p.locator('#downloadPanel').isVisible(),false);}
    else{
@@ -89,6 +89,26 @@ for(const [group,w,mode='normal'] of cases){
    assert.deepEqual(errors,[]);r.ok=true;
  }catch(e){failed++;r.ok=false;r.error=e.message.split('\n')[0];r.errors=errors;try{r.state=await state();r.state={stage:r.state.stage,tutorialStep:r.state.tutorialStep,snapshot:r.state.lastSnapshot,taskOutcome:r.state.taskOutcome};r.frame=await f.locator('body').innerText({timeout:500}).then(x=>x.slice(0,700));}catch{}}
  console.log(JSON.stringify(r));await ctx.close();
+}
+if(!live){
+ for(const entry of ['/experiment/index.html','/experiment/index.html?group=route']){
+   const ctx=await b.newContext({viewport:{width:1440,height:900}}),p=await ctx.newPage();
+   try{
+     await p.goto(base+entry,{waitUntil:'domcontentloaded'});
+     await p.waitForFunction(()=>window.LOCALPLAN_LAB_QA?.getState().ready);
+     const sample=await p.evaluate(()=>{const count={size:0,height:0};const methods=new Set();for(let i=0;i<1000;i++){const a=LPLabTasks.assign();if(!(a.group in count))throw Error('Retired group assigned');count[a.group]++;methods.add(a.method)}return {count,methods:[...methods],eligible:Object.keys(LPLabTasks.groups)}});
+     assert.deepEqual(sample.eligible,['size','height']);
+     assert.ok(sample.count.size>350&&sample.count.size<650);
+     assert.deepEqual(sample.methods,[entry.includes('group=route')?'retired_route_link_random':'random_equal_probability']);
+     await p.locator('#beginBtn').click();
+     await p.waitForFunction(()=>LOCALPLAN_LAB_QA.getState().stage==='tutorial');
+     const d=await p.evaluate(()=>LOCALPLAN_LAB_QA.payload());
+     assert.ok(['size','height'].includes(d.experiment.group));assert.equal(d.experiment.lab_version,'0.8-two-task');
+     // Route editing is still part of the full editor.
+     assert.equal(await p.frameLocator('#fullAppFrame').locator('#viaToggle').count(),1);
+     console.log(JSON.stringify({entry,ok:true,randomAssignment:sample,actualGroup:d.experiment.group}));
+   }catch(e){failed++;console.log(JSON.stringify({entry,ok:false,error:e.message}));}finally{await ctx.close();}
+ }
 }
 await b.close();if(failed)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exit(1)});

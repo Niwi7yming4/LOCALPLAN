@@ -1,7 +1,7 @@
 /* Lab-only task definitions; the production editor remains unchanged. */
 (()=>{
   'use strict';
-  const version='0.7-three-task';
+  const version='0.8-two-task';
   const near=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<=0.026;
   const find=(s,id)=>s?.units?.find(u=>u.id===id);
   const dim=(s,id,k,n)=>near(find(s,id)?.[k],n);
@@ -61,13 +61,18 @@
       ],links:[],target:null
     };
   }
+  // The original route fixture remains for historical code review only. It is
+  // not an eligible assignment or accessible through a researcher group link.
+  const activeGroups=Object.freeze(['size','height']);
+  const activeDefs=Object.freeze(Object.fromEntries(activeGroups.map(k=>[k,groups[k]])));
   function assign(){
     const explicit=new URLSearchParams(location.search).get('group');
-    if(Object.hasOwn(groups,explicit))return {group:explicit,method:'researcher_link'};
-    // One approximately 1:1:1 random assignment per session; not a quota allocator.
-    const keys=Object.keys(groups);let x;
-    if(globalThis.crypto?.getRandomValues){const b=new Uint8Array(1);do{crypto.getRandomValues(b)}while(b[0]>=255);x=b[0]%3;}else{x=Math.floor(Math.random()*3)}
-    return {group:keys[x],method:'random_equal_probability'};
+    if(activeGroups.includes(explicit))return {group:explicit,method:'researcher_link'};
+    // Two equally probable groups. The retired route link falls back to A/B.
+    let x;
+    if(globalThis.crypto?.getRandomValues){const b=new Uint8Array(1);crypto.getRandomValues(b);x=b[0]%activeGroups.length;}
+    else x=Math.floor(Math.random()*activeGroups.length);
+    return {group:activeGroups[x],method:explicit==='route'?'retired_route_link_random':'random_equal_probability'};
   }
-  window.LPLabTasks={version,groups,fixture,assign};
+  window.LPLabTasks={version,groups:activeDefs,activeGroups,fixture,assign};
 })();
