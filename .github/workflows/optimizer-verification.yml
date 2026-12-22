@@ -1,0 +1,35 @@
+name: Experimental optimizer verification
+
+on:
+  push:
+    branches: ['test/optimizer-verification']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit, worker and existing case regression tests
+        run: |
+          node --test tests/optimizer.test.cjs tests/optimizer-worker.test.cjs tests/constraints.test.cjs tests/planning.test.cjs
+          node tests/cafe-story.test.cjs
+          node tests/campus-story.test.cjs
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: End-to-end browser test
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/localplan-http.log 2>&1 &
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8765/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/optimizer.browser.cjs
