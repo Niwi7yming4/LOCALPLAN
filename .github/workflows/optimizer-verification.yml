@@ -18,7 +18,7 @@ jobs:
           node-version: '22'
       - name: Unit, worker and existing case regression tests
         run: |
-          node --test tests/optimizer.test.cjs tests/optimizer-worker.test.cjs tests/constraints.test.cjs tests/planning.test.cjs
+          node --test tests/optimizer.test.cjs tests/optimizer-worker.test.cjs tests/constraints.test.cjs tests/planning.test.cjs tests/layout-algorithms.test.cjs
           node tests/cafe-story.test.cjs
           node tests/campus-story.test.cjs
       - name: Install browser test dependency
@@ -33,3 +33,4 @@ jobs:
             sleep 1
           done
           node tests/optimizer.browser.cjs
+          node tests/layout-algorithms.browser.cjs
