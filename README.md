@@ -1,4 +1,4 @@
-# LOCALPLAN v0.24 — 清楚的圖上編輯與校園活動情境
+# LOCALPLAN v0.26 — 入口分流與按需精確分析
 
 以 `index.html` 開啟；網頁部署使用相對路徑，不需要 Node 或 CDN。
 
@@ -133,3 +133,14 @@ node tests/cafe-story.test.cjs
 
 驗證：`node --test tests/layout-heuristics.test.cjs`；`node tests/layout-workbench.vm.cjs`（DOM 模擬流程）；安裝 Playwright 與 Chromium 後可執行 `node tests/layout-workbench.browser.cjs`（本次環境缺少 Chromium 本體，尚未通過真實瀏覽器驗收）。
 
+
+## v0.26｜先選擇目的，再開始配置
+
+- 首頁先選「自己的空間」、「從案例開始」、「精確分析」，或繼續留存草圖／匯入 JSON。建立自己的場地時先指定尺寸；返回首頁不清空草圖。
+- 一般操作仍保留 CAD、2D、2.5D、3D、尺寸、吸附、約束及空間問題提示；加權物流距離、交接高差與模擬儀表不在畫布預設呈現。運作模擬為主動開啟，只有運行／暫停時才呈現運行數據。
+- 「精確分析」先選目的，在執行時才產生數據。實體配置比較保留原案、目前案與最多 8 個工作階段快照（含當時模型）；運行中的「保留運行數據」也能留下實際觀測時刻與數據。停止模擬後再比較；不將未運行當作零。
+- 比較圖共用尺度與四個等角視角，使用 BBMODEL 立方體幾何；可切回平面或目前方案的完整 CAD 3D。等角預覽使用簡化面排序，超過 3500 個立方體時採設備外框預覽。紅線表示空間問題，藍虛線表示計算出的路徑。
+- 實體比較：使用現有避障及淨空分析，不將概念區塊的重心距離當作可通行路徑。完整加權距離 = Σ(避障路徑長 × 頻率)，交接高差 = Σ(|工作高度差| × 頻率)；未知頻率、正流量不可達或沒有物流關係時，完整值不成立，僅另列已知可達部分。不同需求、場地或設備識別不計改善幅度，運行快照也不直接推論改善率。
+- 部門試排新增同一份輸入、共同目標的 BLOCPLAN / SPIRAL 對照；各顯示最佳已搜尋方案、共同三維區塊預覽、REL／距離／形狀與搜尋工作量，可切換詳細候選並匯出完整 JSON。不保證全域最佳，不與實體安全或路徑混算。
+- 靜態及運行快照可匯出 CSV／JSON；快照不跨重新整理持久化，需先匯出。原專案 JSON 及草稿保存機制保持不變。?workspace=1、?lab=1、?demo 可明確跳過入口頁，供已有實驗流程使用。
+- 測試：node --test tests/analysis-review.test.cjs tests/layout-heuristics.test.cjs；node tests/workspace-mode.vm.cjs；node tests/layout-workbench.vm.cjs。瀏覽器煙霧測試需 Playwright 與可用 Chromium：node tests/layout-workbench.browser.cjs。
