@@ -117,3 +117,19 @@ node tests/cafe-story.test.cjs
 空白草圖及案例選單由 `workspace-clean.js` 管理。拖曳時自動吸附其他設備端點、邊緣及中心線、場地原點與首次移動前位置；顯示對齊輔助線，旋轉時提供角度參考線。Alt 暫停吸附、Shift 單軸移動；無合適對齊目標則依 0.1 m 格線微調。可在屬性面板選「擠出高度…」輸入精確高度，原有 2.5D／3D 拖曳控制與離地高度各自獨立。
 
 測試結果（合成資料，不納入正式受試者研究）見 `tests/qa-results/2026-12-12-cad-lab.json`，可使用 `tests/cad-interaction.browser.cjs` 重跑 Chromium 互動測試。
+
+
+## 部門配置演算法｜BLOCPLAN / SPIRAL（v0.25）
+
+從「專案 → 部門配置 → BLOCPLAN / SPIRAL 自動試排」開啟。原有設備試排、REL、From-To 與實際避障路程保持原樣。新工作台為**概念部門區塊配置**，不是把固定尺寸的實體設備任意拉伸。
+
+- 輸入場地尺寸與 2–20 個部門面積、最大長寬比、最大周長比、形狀懲罰係數、外部流量。面積不足場地時增加未分配區塊；超過場地拒絕計算。
+- 支援 REL / 雙向 Flow-between 配對表；亦可貼上有向 From-To 資料合併雙向流量。缺少任一方向為未知，不能當作零；有完整流量時可依最大流量五等分補填空白的 U/O/I/E/A，不取代人工關係，也不自動生成 X。
+- BLOCPLAN：連續矩形 2/3 條帶、依面積重算條帶深度與部門寬度、不同初始排列與方向、最陡下降兩兩交換；單次選擇一種目標。
+- SPIRAL：六角鄰接圖貪婪插入，Null/Unary/Binary/Ternary 關係選擇，沿三個六角軸轉成矩形分層，再作兩兩改善；至局部停滯時、總區塊不超過 12 個可作三部門循環交換。形狀比及周長比按矩形幾何計算，SD = 內外流量距離 + 長寬比超限懲罰。
+- 每個候選方案輸出條帶、矩形尺寸、重心、共邊關係（角接觸不算）、PA/NA/PS/NS、SPIRAL efficiency、BLOCPLAN 正規化鄰接（分母為正 REL 權重總和）、RDS、依本案距離排序的 R-score 上下界、內外流量距離、形狀懲罰、周長比超限、交換數與接受的目標值。
+- 選定候選可下載完整 JSON，或載入新的可編輯 CAD 概念圖；原畫布可復原。完整輸入資料保存在 meta；REL 保存於 planning。概念區塊鋪滿面積，不自動建立可通行的物流路線。實際設備位置、固定設備、障礙與通道須另外規劃，不能把區塊重心距離當成實現後路程。
+- 依 Facilities Planning 課程 CH6 的 BLOCPLAN / SPIRAL 原理實作的可重算教學型啟發式版本。不是原軟體逐行重製；未實作 SPIRAL 的 tiled 轉換、模擬退火，周長比超限另列而不硬性排除；搜尋有輪數上限，無法證明全域最優。假設例題不屬於真實測試資料。
+
+驗證：`node --test tests/layout-heuristics.test.cjs`；`node tests/layout-workbench.vm.cjs`（DOM 模擬流程）；安裝 Playwright 與 Chromium 後可執行 `node tests/layout-workbench.browser.cjs`（本次環境缺少 Chromium 本體，尚未通過真實瀏覽器驗收）。
+
